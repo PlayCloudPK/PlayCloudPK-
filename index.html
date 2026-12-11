@@ -1385,22 +1385,27 @@
       display: none;
     }
     .opacity-corner-bar {
-      position: absolute;
-      bottom: 6px;
-      right: 8px;
-      z-index: 6;
+      position: absolute !important;
+      bottom: 6px !important;
+      right: 8px !important;
+      left: auto !important;
+      top: auto !important;
+      width: auto !important;
+      max-width: 138px;
+      height: 24px;
+      z-index: 12;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 3px 8px;
+      gap: 5px;
+      padding: 2px 7px;
       border-radius: 999px;
-      background: rgba(8, 0, 15, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      font-size: 0.66rem;
+      background: rgba(8, 0, 15, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 0.62rem;
       font-weight: 700;
       color: #E2D9F3;
       user-select: none;
-      touch-action: none;
+      pointer-events: auto;
     }
     .opacity-corner-bar input[type="range"] {
       width: 64px;
@@ -2126,7 +2131,7 @@
     const STORAGE_KEYS = {
       USERS: 'pcpk_users_v3',
       CURRENT_USER: 'pcpk_current_user_v3',
-      GAMES: 'pcpk_games_v5',
+      GAMES: 'pcpk_games_v6',
       BOOKINGS: 'pcpk_bookings_v3',
       NOTIFY: 'pcpk_notify_v3',
       LIVE_SESSIONS: 'pcpk_live_v3',
@@ -2288,7 +2293,19 @@
       { id: 'stickfight', name: 'Stick Fight', category: 'HORROR', emoji: '🥷', photo: STEAM_HDR(674940), active: true, comingSoon: false },
       { id: 'partyanimals', name: 'Party Animals', category: 'HORROR', emoji: '🐶', photo: STEAM_HDR(1260320), active: true, comingSoon: false },
       { id: 'ultimatechickenhorse', name: 'Ultimate Chicken Horse', category: 'HORROR', emoji: '🐔', photo: STEAM_HDR(386940), active: true, comingSoon: false },
-      { id: 'overcooked', name: 'Overcooked', category: 'HORROR', emoji: '🍲', photo: STEAM_HDR(448510), active: true, comingSoon: false }
+      { id: 'overcooked', name: 'Overcooked', category: 'HORROR', emoji: '🍲', photo: STEAM_HDR(448510), active: true, comingSoon: false },
+      { id: 'fifa-25', name: 'FIFA 25', category: 'SPORTS', emoji: '⚽', photo: STEAM_HDR(2669320), active: true, comingSoon: false },
+      { id: 'helldivers-2', name: 'Helldivers 2', category: 'SHOOTER', emoji: '🪖', photo: STEAM_HDR(553850), active: true, comingSoon: false },
+      { id: 'black-myth-wukong', name: 'Black Myth: Wukong', category: 'ACTION', emoji: '🐒', photo: STEAM_HDR(2358720), active: true, comingSoon: false },
+      { id: 'palworld', name: 'Palworld', category: 'OPEN WORLD', emoji: '🦊', photo: STEAM_HDR(1623730), active: true, comingSoon: false },
+      { id: 'baldurs-gate-3', name: "Baldur's Gate 3", category: 'ACTION', emoji: '⚔️', photo: STEAM_HDR(1086940), active: true, comingSoon: false },
+      { id: 'starfield', name: 'Starfield', category: 'OPEN WORLD', emoji: '🚀', photo: STEAM_HDR(1716740), active: true, comingSoon: false },
+      { id: 'hogwarts-legacy', name: 'Hogwarts Legacy', category: 'OPEN WORLD', emoji: '🪄', photo: STEAM_HDR(990080), active: true, comingSoon: false },
+      { id: 'alan-wake-2', name: 'Alan Wake 2', category: 'HORROR', emoji: '🔦', photo: STEAM_HDR(1087100), active: true, comingSoon: false },
+      { id: 'lies-of-p', name: 'Lies of P', category: 'ACTION', emoji: '🗡️', photo: STEAM_HDR(1627720), active: true, comingSoon: false },
+      { id: 'space-marine-2', name: 'Warhammer 40K: Space Marine 2', category: 'SHOOTER', emoji: '🛡️', photo: STEAM_HDR(2183900), active: true, comingSoon: false },
+      { id: 'ghostrunner-2', name: 'Ghostrunner 2', category: 'ACTION', emoji: '🥷', photo: STEAM_HDR(2144740), active: true, comingSoon: false },
+      { id: 'monster-hunter-world', name: 'Monster Hunter: World', category: 'ACTION', emoji: '🐉', photo: STEAM_HDR(582010), active: true, comingSoon: false }
     ];
 
     const ACHIEVEMENTS_LIST = [
@@ -3502,7 +3519,7 @@
       const savedOp = Number(localStorage.getItem('pcpk_ctrl_opacity') || 60);
       const gameObj = getGames().find(g => g.name.toLowerCase() === String(booking.game || '').toLowerCase());
       const coverUrl = gameObj ? (gameObj.photo || coverCache[gameObj.id] || gameObj.image || '') : '';
-      const streamUrl = PLAYIT_STREAM_ORIGIN + '/?game=' + encodeURIComponent(booking.game) + '&app=' + encodeURIComponent(booking.game) + '&mode=' + encodeURIComponent(mode) + '&playType=' + encodeURIComponent(booking.playType || 'SINGLE') + '&fps=60&res=auto' + (booking.isTrial ? '&trial=1' : '');
+      const streamUrl = PLAYIT_STREAM_ORIGIN + '/?host=1r-backend.tun.ply.gg&port=57588&app=' + encodeURIComponent(booking.game) + '&game=' + encodeURIComponent(booking.game) + '&mode=' + encodeURIComponent(mode) + '&playType=' + encodeURIComponent(booking.playType || 'SINGLE') + '&autoconnect=1&nopair=1&fps=60&res=auto' + (booking.isTrial ? '&trial=1' : '');
 
       const psBtnHtml = (txt) => '<button type="button" class="ps-btn" onpointerdown="sendPsInput(\'' + escapeJs(txt) + '\', \'down\')" onpointerup="sendPsInput(\'' + escapeJs(txt) + '\', \'up\')">' + txt + '</button>';
 
@@ -3648,7 +3665,7 @@
         const res = await fetch(PLAYIT_STREAM_ORIGIN + '/api/webrtc/offer', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ sdp: offer.sdp, type: offer.type, game: game, app: game })
+          body: JSON.stringify({ sdp: offer.sdp, type: offer.type, host: '1r-backend.tun.ply.gg', port: 57588, game: game, app: game, autoconnect: true, nopair: true })
         });
         if (res.ok) {
           const ans = await res.json();
