@@ -4507,6 +4507,38 @@
     setInterval(applyEventThemeAndBanner, 1000);
 
   </script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyC74YNB_NSrYBgJ0ha7ogk1M4qJwLAE",
+  authDomain: "playcloudpk.firebaseapp.com",
+  databaseURL: "https://playcloudpk-default-rtdb.firebaseio.com",
+  projectId: "playcloudpk",
+  storageBucket: "playcloudpk.firebasestorage.app",
+  messagingSenderId: "1853980889375",
+  appId: "1:1853980889375:web:c52133e22847d573d8b2aa"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+const myRef = db.ref("online").push();
+myRef.onDisconnect().remove();
+myRef.set(true);
+window.pcpkFirebaseOnline = 1;
+function updateRealOnline(count){
+  window.pcpkFirebaseOnline = count;
+  var h = document.getElementById('headerOnlineCount');
+  if(h) h.textContent = '🟢 ' + count + ' Online';
+  var s1 = document.getElementById('statOnline');
+  if(s1) s1.textContent = count + ' Online';
+  var s2 = document.getElementById('statTotalPlayers');
+  if(s2) s2.textContent = count + ' LIVE';
+}
+db.ref("online").on("value", (s) => {
+  updateRealOnline(Math.max(1, s.numChildren()));
+});
+window.getRealOnlineTabCount = function(){ return window.pcpkFirebaseOnline || 1; };
+</script>
 </body>
 </html>
 <!-- FILE COMPLETE -->
