@@ -1391,6 +1391,15 @@
       pointer-events: none;
       z-index: 0;
     }
+    .playit-stream-iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      z-index: 2;
+      background: transparent;
+    }
     .ps-overlay-wrap {
       position: relative;
       border-radius: 14px;
@@ -2041,6 +2050,7 @@
           <span class="ps-hud-timer" id="streamCountdownTimer">⏰ --:--</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="reloadPlayitStream()">🔄 RELOAD</button>
           <button type="button" class="btn btn-outline btn-sm" id="rotateStreamBtn" onclick="toggleStreamRotate()" style="display:none;">🔄 ROTATE</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="toggleStreamFullscreen()">⛶ FULL SCREEN</button>
           <button type="button" class="btn btn-danger btn-sm" onclick="closePlayerModal()">EXIT</button>
@@ -2054,6 +2064,9 @@
   <div class="toast" id="toastBox"></div>
 
   <script>
+    const PLAYIT_STREAM_HOST = '1r-backend.tun.ply.gg:57588';
+    const PLAYIT_STREAM_ORIGIN = 'https://' + PLAYIT_STREAM_HOST;
+
     const STORAGE_KEYS = {
       USERS: 'pcpk_users_v3',
       CURRENT_USER: 'pcpk_current_user_v3',
@@ -3432,28 +3445,32 @@
       if (rotateBtn) rotateBtn.style.display = isMobile ? 'inline-flex' : 'none';
       const savedOp = Number(localStorage.getItem('pcpk_ctrl_opacity') || 60);
       const gameObj = getGames().find(g => g.name.toLowerCase() === String(booking.game || '').toLowerCase());
-      const coverUrl = gameObj && gameObj.image ? gameObj.image : '';
+      const coverUrl = gameObj ? (gameObj.photo || coverCache[gameObj.id] || gameObj.image || '') : '';
+      const streamUrl = PLAYIT_STREAM_ORIGIN + '/?game=' + encodeURIComponent(booking.game) + '&mode=' + encodeURIComponent(mode) + '&playType=' + encodeURIComponent(booking.playType || 'SINGLE') + (booking.isTrial ? '&trial=1' : '');
+
+      const psBtnHtml = (txt) => '<button type="button" class="ps-btn" onpointerdown="sendPsInput(\'' + escapeJs(txt) + '\', \'down\')" onpointerup="sendPsInput(\'' + escapeJs(txt) + '\', \'up\')">' + txt + '</button>';
 
       const buildStreamStageHtml = (label) => (
-        '<div class="ps-overlay-wrap" style="min-height:' + (isMobile ? '330px' : '420px') + ';">' +
+        '<div class="ps-overlay-wrap" style="min-height:' + (isMobile ? '340px' : '480px') + ';">' +
           (coverUrl ? '<img class="ps-game-cover-bg" src="' + escapeHtml(coverUrl) + '" alt="' + escapeHtml(booking.game) + '" referrerpolicy="no-referrer" />' : '') +
-          '<div class="ps-game-bg">' +
+          '<div id="game-screen" class="ps-game-bg">' +
             '<div style="font-size:2.4rem;">🎮</div>' +
-            '<div style="font-weight:900;letter-spacing:1.2px;font-size:1.15rem;text-align:center;">' + escapeHtml(booking.game) + ' — LIVE IN BROWSER</div>' +
+            '<div id="gameScreenStatus" style="font-weight:900;letter-spacing:1.2px;font-size:1.08rem;text-align:center;">Connecting to ' + escapeHtml(booking.game) + '...<br><span style="color:#FDE047;font-size:0.85rem;">Server: ' + PLAYIT_STREAM_HOST + '</span></div>' +
             '<div style="font-size:0.78rem;color:#FDE68A;font-weight:700;margin-top:4px;">4K 60 FPS &bull; AUTO RESOLUTION &bull; NO DOWNLOAD</div>' +
           '</div>' +
+          '<iframe class="playit-stream-iframe" src="' + escapeHtml(streamUrl) + '" title="' + escapeHtml(booking.game) + ' Cloud Stream" allow="autoplay; fullscreen; gamepad; microphone; camera; clipboard-read; clipboard-write; pointer-lock" allowfullscreen></iframe>' +
           (isMobile
             ? '<div id="psCtrlLayer" class="ps-controller-layer" style="opacity:' + (savedOp / 100) + ';">' +
                 '<div style="font-weight:800;font-size:0.8rem;color:#FDE68A;margin-bottom:8px;">' + escapeHtml(label) + '</div>' +
-                '<div class="ps-shoulder-row"><button type="button" class="ps-btn">L2</button><button type="button" class="ps-btn">L1</button><button type="button" class="ps-btn">R1</button><button type="button" class="ps-btn">R2</button></div>' +
+                '<div class="ps-shoulder-row">' + psBtnHtml('L2') + psBtnHtml('L1') + psBtnHtml('R1') + psBtnHtml('R2') + '</div>' +
                 '<div class="ps-main-row">' +
-                  '<div class="ps-dpad"><span></span><button type="button" class="ps-btn">▲</button><span></span><button type="button" class="ps-btn">◀</button><span></span><button type="button" class="ps-btn">▶</button><span></span><button type="button" class="ps-btn">▼</button><span></span></div>' +
+                  '<div class="ps-dpad"><span></span>' + psBtnHtml('▲') + '<span></span>' + psBtnHtml('◀') + '<span></span>' + psBtnHtml('▶') + '<span></span>' + psBtnHtml('▼') + '<span></span></div>' +
                   '<div class="ps-stick">L3</div><div class="ps-stick">R3</div>' +
-                  '<div class="ps-face"><span></span><button type="button" class="ps-btn">△</button><span></span><button type="button" class="ps-btn">□</button><span></span><button type="button" class="ps-btn">◯</button><span></span><button type="button" class="ps-btn">✕</button><span></span></div>' +
+                  '<div class="ps-face"><span></span>' + psBtnHtml('△') + '<span></span>' + psBtnHtml('□') + '<span></span>' + psBtnHtml('◯') + '<span></span>' + psBtnHtml('✕') + '<span></span></div>' +
                 '</div>' +
               '</div>' +
-              '<div class="opacity-bar"><label for="ctrlOpacitySlider">Controller Opacity: <span id="ctrlOpacityVal">' + savedOp + '%</span></label><input type="range" id="ctrlOpacitySlider" min="40" max="90" value="' + savedOp + '" oninput="setControllerOpacity(this.value)" /></div>'
-            : '<div class="pc-kb-box" style="margin-top:260px;"><div style="font-weight:800;font-size:0.95rem;margin-bottom:4px;">⌨️ PC KEYBOARD + MOUSE ACTIVE (' + escapeHtml(label) + ')</div><div style="color:var(--muted);font-size:0.84rem;">Move: WASD &bull; Jump: Space &bull; Sprint: Shift &bull; Action: Mouse Click (PC par Controller off hai)</div></div>'
+              '<div class="opacity-bar" style="position:relative;z-index:4;"><label for="ctrlOpacitySlider">Controller Opacity: <span id="ctrlOpacityVal">' + savedOp + '%</span></label><input type="range" id="ctrlOpacitySlider" min="40" max="90" value="' + savedOp + '" oninput="setControllerOpacity(this.value)" /></div>'
+            : '<div class="pc-kb-box" style="position:relative;z-index:3;margin-top:385px;opacity:0.82;"><div style="font-weight:800;font-size:0.88rem;">⌨️ PC KEYBOARD + MOUSE ACTIVE (' + escapeHtml(label) + ') — WASD &bull; Space &bull; Shift &bull; Mouse</div></div>'
           ) +
         '</div>'
       );
@@ -3487,6 +3504,7 @@
 
       const modal = document.getElementById('playerModal');
       modal.classList.add('open');
+      connectGame(booking.game);
       if (isMobile) {
         try {
           if (modal.requestFullscreen) modal.requestFullscreen().catch(() => {});
@@ -3538,6 +3556,31 @@
       turnCurrentPlayer = turnCurrentPlayer === 1 ? 2 : 1;
       turnSecondsLeft = 900;
       updateTurnBanner();
+    }
+
+    function connectGame(gameName) {
+      const host = PLAYIT_STREAM_HOST;
+      const game = gameName || 'Game';
+      const statusEl = document.getElementById('gameScreenStatus');
+      if (statusEl) {
+        statusEl.innerHTML = 'Connecting to ' + escapeHtml(game) + '...<br><span style="color:#FDE047;font-size:0.85rem;">Server: ' + escapeHtml(host) + '</span>';
+      }
+      showToast(game + ' shuru ho rahi hai! Server: ' + host);
+    }
+
+    function reloadPlayitStream() {
+      document.querySelectorAll('.playit-stream-iframe').forEach(fr => {
+        fr.src = fr.src;
+      });
+      showToast('Stream reconnect ho raha hai...');
+    }
+
+    function sendPsInput(btn, state) {
+      document.querySelectorAll('.playit-stream-iframe').forEach(fr => {
+        try {
+          if (fr.contentWindow) fr.contentWindow.postMessage({ type: 'pcpk_input', button: btn, state: state }, '*');
+        } catch (e) {}
+      });
     }
 
     function closePlayerModal() {
@@ -4507,38 +4550,6 @@
     setInterval(applyEventThemeAndBanner, 1000);
 
   </script>
-  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
-<script>
-const firebaseConfig = {
-  apiKey: "AIzaSyC74YNB_NSrYBgJ0ha7ogk1M4qJwLAE",
-  authDomain: "playcloudpk.firebaseapp.com",
-  databaseURL: "https://playcloudpk-default-rtdb.firebaseio.com",
-  projectId: "playcloudpk",
-  storageBucket: "playcloudpk.firebasestorage.app",
-  messagingSenderId: "1853980889375",
-  appId: "1:1853980889375:web:c52133e22847d573d8b2aa"
-};
-firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
-const myRef = db.ref("online").push();
-myRef.onDisconnect().remove();
-myRef.set(true);
-window.pcpkFirebaseOnline = 1;
-function updateRealOnline(count){
-  window.pcpkFirebaseOnline = count;
-  var h = document.getElementById('headerOnlineCount');
-  if(h) h.textContent = '🟢 ' + count + ' Online';
-  var s1 = document.getElementById('statOnline');
-  if(s1) s1.textContent = count + ' Online';
-  var s2 = document.getElementById('statTotalPlayers');
-  if(s2) s2.textContent = count + ' LIVE';
-}
-db.ref("online").on("value", (s) => {
-  updateRealOnline(Math.max(1, s.numChildren()));
-});
-window.getRealOnlineTabCount = function(){ return window.pcpkFirebaseOnline || 1; };
-</script>
 </body>
 </html>
 <!-- FILE COMPLETE -->
