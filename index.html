@@ -117,7 +117,7 @@
       flex-wrap: wrap;
     }
 
-    /* STICKY NORMAL PATTI (NO PILL, NO DOT, NO DRAWER) */
+    /* STICKY NORMAL PATTI */
     .nav-bar {
       position: sticky;
       top: 0;
@@ -165,7 +165,7 @@
       box-shadow: inset 0 -3px 0 var(--neon-bright);
     }
 
-    /* BUTTONS - FROST GLASS NORMAL, PURPLE-ORANGE GLOW ON TAP/HOVER */
+    /* BUTTONS */
     .btn {
       font-family: 'Regan', 'Orbitron', sans-serif;
       font-weight: 700;
@@ -687,7 +687,7 @@
       color: #FFFFFF;
     }
 
-    /* TOAST & ACHIEVEMENT POPUP */
+    /* TOAST */
     .toast {
       position: fixed;
       bottom: 22px;
@@ -834,7 +834,7 @@
       color: #FDE68A;
     }
 
-    /* GAME CARD HOVER SHASHKA */
+    /* GAME CARD HOVER */
     .game-card {
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
@@ -963,14 +963,12 @@
       color: #111827;
     }
 
-    /* ORANGE FOCUS GLOW ON INPUTS */
     .input-field:focus {
       outline: none;
       border-color: #F97316;
       box-shadow: 0 0 16px rgba(249, 115, 22, 0.72);
     }
 
-    /* BOUNCING LETTERS FOR SIGN IN TITLE */
     @keyframes letterBounce {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-5px); }
@@ -1012,7 +1010,7 @@
       box-shadow: 0 0 14px rgba(249, 115, 22, 0.45);
     }
 
-    /* PLAY GATE 2-CARD POPUP */
+    /* PLAY GATE */
     .gate-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -1035,7 +1033,6 @@
       line-height: 1.55;
     }
 
-    /* REAL BANK LOGO IMAGE IN WHITE ROUNDED CARD */
     .bank-logo-img {
       width: 44px;
       height: 44px;
@@ -1053,7 +1050,6 @@
       padding: 6px 4px;
     }
 
-    /* PLAY MODE BADGES ON GAME CARDS */
     .mode-badge {
       display: inline-block;
       margin-top: 6px;
@@ -1082,7 +1078,6 @@
       color: #CBD5E1;
     }
 
-    /* SPLIT SCREEN & TURN PLAYER VIEW */
     .split-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -1116,8 +1111,8 @@
       font-size: 0.75rem;
       font-weight: 700;
     }
-  
-    /* EVENT SYSTEM: AUTO THEMES, COUNTDOWN BANNER & AMBIENT FX */
+
+    /* EVENT SYSTEM THEMES */
     body[data-event-theme="christmas"] {
       --bg: #140407;
       --neon1: #EF4444;
@@ -1255,8 +1250,6 @@
       color: #FDBA74;
     }
 
-  
-    /* LUXURY UI: CARD LIFT + GOLDEN GLOW + BUTTON SHINE + FAST GPU PERF */
     .glass-card {
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
       will-change: transform;
@@ -1296,7 +1289,6 @@
       filter: drop-shadow(0 2px 10px rgba(251, 191, 36, 0.35));
     }
 
-    /* EXTRA EVENT THEMES */
     body[data-event-theme="valentine"] {
       --bg: #17040C;
       --neon1: #F43F5E;
@@ -1316,8 +1308,6 @@
       --accent-grad: linear-gradient(135deg, rgba(148, 163, 184, 0.38), rgba(16, 185, 129, 0.35));
     }
 
-  
-    /* AUTO RESOLUTION: IPHONE DYNAMIC ISLAND + TV FULL SCREEN 4K 60 FPS */
     body {
       padding-top: env(safe-area-inset-top);
       padding-bottom: env(safe-area-inset-bottom);
@@ -1333,10 +1323,9 @@
       }
     }
 
-  
-    /* TRANSPARENT FROST GLASS PS CONTROLLER (MOBILE) & PC KEYBOARD */
+    /* DIRECT MOONLIGHT-WEB STREAM PLAYER */
     .stream-modal-box {
-      max-width: 1080px !important;
+      max-width: 1120px !important;
       width: 96vw !important;
       max-height: 94vh;
       overflow-y: auto;
@@ -1374,46 +1363,6 @@
       position: relative;
       z-index: 21;
     }
-    .sunshine-video-el {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: #000;
-      z-index: 2;
-      display: none;
-    }
-    .opacity-corner-bar {
-      position: absolute !important;
-      bottom: 6px !important;
-      right: 8px !important;
-      left: auto !important;
-      top: auto !important;
-      width: auto !important;
-      max-width: 138px;
-      height: 24px;
-      z-index: 12;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(8, 0, 15, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      font-size: 0.62rem;
-      font-weight: 700;
-      color: #E2D9F3;
-      user-select: none;
-      pointer-events: auto;
-    }
-    .opacity-corner-bar input[type="range"] {
-      width: 64px;
-      height: 4px;
-      margin: 0;
-      accent-color: #FB923C;
-      cursor: pointer;
-    }
     .ps-hud-timer {
       position: static;
       display: inline-flex;
@@ -1427,11 +1376,6 @@
       font-weight: 800;
       font-size: 0.85rem;
       color: #FDE047;
-    }
-    .ps-btn:active {
-      transform: scale(0.9);
-      background: rgba(251, 146, 60, 0.55) !important;
-      border-color: #FDE047 !important;
     }
     .ps-game-cover-bg {
       position: absolute;
@@ -1450,18 +1394,18 @@
       width: 100%;
       height: 100%;
       border: 0;
-      z-index: 2;
-      background: transparent;
+      z-index: 3;
+      background: #000;
     }
     .ps-overlay-wrap {
       position: relative;
       border-radius: 14px;
       overflow: hidden;
-      background: radial-gradient(circle at center, rgba(139, 92, 246, 0.25), rgba(8, 0, 15, 0.92));
+      background: radial-gradient(circle at center, rgba(139, 92, 246, 0.25), rgba(8, 0, 15, 0.96));
       border: 1px solid rgba(255, 255, 255, 0.25);
-      min-height: 290px;
+      min-height: 520px;
       padding: 14px;
-      animation: fadeInGame 0.6s ease;
+      animation: fadeInGame 0.4s ease;
     }
     @keyframes fadeInGame {
       from { opacity: 0; transform: scale(0.98); }
@@ -1475,115 +1419,8 @@
       justify-content: center;
       flex-direction: column;
       pointer-events: none;
-      opacity: 0.45;
       z-index: 1;
     }
-    .ps-hud-timer {
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      z-index: 4;
-      padding: 5px 12px;
-      border-radius: 8px;
-      background: rgba(8, 0, 15, 0.72);
-      border: 1px solid rgba(253, 224, 71, 0.55);
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 800;
-      font-size: 0.85rem;
-      color: #FDE047;
-    }
-    .ps-controller-layer {
-      position: absolute;
-      inset: 8px 10px 38px 10px;
-      z-index: 4;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      pointer-events: none;
-      transition: opacity 0.15s ease;
-    }
-    .ps-shoulder-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .ps-main-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .ps-dpad {
-      display: grid;
-      grid-template-columns: repeat(3, 38px);
-      grid-template-rows: repeat(3, 38px);
-      gap: 4px;
-    }
-    .ps-face {
-      display: grid;
-      grid-template-columns: repeat(3, 40px);
-      grid-template-rows: repeat(3, 40px);
-      gap: 4px;
-    }
-    .ps-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      color: rgba(255, 255, 255, 0.9);
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 800;
-      font-size: 0.78rem;
-      cursor: pointer;
-      user-select: none;
-      pointer-events: auto;
-      padding: 6px 11px;
-    }
-    .ps-btn:active {
-      background: linear-gradient(135deg, rgba(139, 92, 246, 0.65), rgba(249, 115, 22, 0.65));
-      transform: scale(0.94);
-    }
-    .ps-stick {
-      pointer-events: auto;
-      background: rgba(255, 255, 255, 0.07);
-      width: 54px;
-      height: 58px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.42);
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.05));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: #FDE68A;
-    }
-    .pc-kb-box {
-      position: relative;
-      z-index: 3;
-      padding: 20px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      text-align: center;
-    }
-    .opacity-bar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 10px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: #E2E8F0;
-    }
-
   </style>
 </head>
 <body>
@@ -1594,7 +1431,7 @@
     <div class="live-ticker-track" id="liveTickerTrack">🟢 SERVER FREE HAI - Abhi koi nahi khel raha - Abhi Book Karo</div>
   </div>
 
-  <!-- UPAR HEADER -->
+  <!-- HEADER -->
   <header class="top-header">
     <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
       <div class="brand-title" onclick="showSection('home')">PLAYCLOUD PK</div>
@@ -1606,7 +1443,7 @@
     </div>
   </header>
 
-  <!-- UPAR NORMAL PATTI (NO PILL, NO DOT, NO DRAWER) -->
+  <!-- NAV BAR -->
   <nav class="nav-bar" aria-label="Main Navigation">
     <button class="nav-btn active" data-section="home" onclick="showSection('home')">HOME</button>
     <button class="nav-btn" data-section="games" onclick="showSection('games')">GAMES</button>
@@ -1638,7 +1475,6 @@
         <button type="button" class="region-btn" data-region="CA" onclick="setRegion('CA')">🇨🇦 Canada</button>
         <button type="button" class="region-btn" data-region="AU" onclick="setRegion('AU')">🇦🇺 Australia</button>
         <button type="button" class="region-btn" data-region="IN" onclick="setRegion('IN')">🇮🇳 India</button>
-        
       </div>
       <div class="glass-card hero-box">
         <div class="streak-badge">🔥 3 Din Lagatar Khelo - 100 Points Free</div>
@@ -1660,7 +1496,7 @@
         </div>
         <div class="glass-card stat-card">
           <div class="stat-label">GAMES</div>
-          <div class="stat-value" id="statGames">100</div>
+          <div class="stat-value" id="statGames">150+</div>
         </div>
         <div class="glass-card stat-card">
           <div class="stat-label">TOTAL PLAYERS</div>
@@ -1709,11 +1545,11 @@
           type="text"
           id="gameSearchInput"
           class="search-box"
-          placeholder="🔍 100+ Games me se dhoondo..."
+          placeholder="🔍 150+ Games me se dhoondo..."
           oninput="onGameSearch()"
         />
         <div class="filter-bar" id="gameModeFilterBar">
-          <button type="button" class="filter-btn active" data-mode="ALL" onclick="setGameModeFilter('ALL')">ALL 100+</button>
+          <button type="button" class="filter-btn active" data-mode="ALL" onclick="setGameModeFilter('ALL')">ALL 150+</button>
           <button type="button" class="filter-btn" data-mode="split" onclick="setGameModeFilter('split')">👥 SPLIT SCREEN</button>
           <button type="button" class="filter-btn" data-mode="turn" onclick="setGameModeFilter('turn')">👥 DUO TURN</button>
           <button type="button" class="filter-btn" data-mode="single" onclick="setGameModeFilter('single')">👤 SINGLE</button>
@@ -1747,8 +1583,7 @@
       <div id="profileContent"></div>
     </section>
 
-    <!-- 5. LEADERBOARD -->
-        <!-- PLAYCLOUD STORE SECTION -->
+    <!-- 5. STORE -->
     <section id="sec-store" class="page-section">
       <div class="section-head">
         <div>
@@ -1760,18 +1595,19 @@
       <div id="storeContent"></div>
     </section>
 
-<section id="sec-leaderboard" class="page-section">
+    <!-- 6. LEADERBOARD -->
+    <section id="sec-leaderboard" class="page-section">
       <h2 class="section-title">TOP PLAYERS - LIVE</h2>
       <div class="glass-card" style="padding: 22px;" id="leaderboardContent"></div>
     </section>
 
-    <!-- 6. ACHIEVEMENTS -->
+    <!-- 7. ACHIEVEMENTS -->
     <section id="sec-achievements" class="page-section">
       <h2 class="section-title">ACHIEVEMENTS</h2>
       <div class="cards-grid" id="achievementsGrid"></div>
     </section>
 
-    <!-- 7. TUTORIAL -->
+    <!-- 8. TUTORIAL -->
     <section id="sec-tutorial" class="page-section">
       <h2 class="section-title">TUTORIAL</h2>
       <div class="cards-grid" style="margin-bottom: 20px;">
@@ -1781,7 +1617,7 @@
         </div>
         <div class="glass-card step-card">
           <div class="game-name">2. Game Chuno</div>
-          <div class="status-text">100+ Games me se apni pasand ki Game select karo.</div>
+          <div class="status-text">150+ Games me se apni pasand ki Game select karo.</div>
         </div>
         <div class="glass-card step-card">
           <div class="game-name">3. Time + Price Chuno</div>
@@ -1802,7 +1638,7 @@
       </div>
     </section>
 
-    <!-- 8. ADMIN -->
+    <!-- 9. ADMIN -->
     <section id="sec-admin" class="page-section">
       <h2 class="section-title">ADMIN PANEL</h2>
       <div class="glass-card" style="padding:14px 16px;margin-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
@@ -1851,7 +1687,7 @@
     <div style="font-weight: 700; color: #FDE68A;">Meezan Bank: ALI AAYAN - IBAN PK97 MEZN **** 0180 - Baaki banks se bhi isi account me bhejo</div>
 
     <div style="margin-top: 6px; font-size: 0.88rem; color: var(--muted);">
-      <div>About: PlayCloudPK Pakistan ka pehla Cloud Gaming Platform hai - 100+ Games - Bina Download ke, Direct Browser me khelo.</div>
+      <div>About: PlayCloudPK Pakistan ka pehla Cloud Gaming Platform hai - 150+ Games - Bina Download ke, Direct Browser me khelo.</div>
       <div>Terms: 1 Time pe 1 User, Payment ke baad Admin Approval zaroori hai, Fake Screenshot pe Account Block hoga.</div>
       <div style="margin-top: 6px; font-weight: 700; color: #FFFFFF;">
         PlayCloud PK © 2026 - Play. Pay. Repeat. -
@@ -1861,7 +1697,7 @@
     </div>
   </footer>
 
-  <!-- AUTH MODAL (SHASHKAY SIGN IN / JOIN) -->
+  <!-- AUTH MODAL -->
   <div class="modal-backdrop" id="authModal">
     <div class="glass-card modal-box" style="background: linear-gradient(135deg, rgba(139,92,246,0.22), rgba(249,115,22,0.16), rgba(20,8,38,0.88));">
       <div class="modal-header">
@@ -1912,7 +1748,7 @@
     </div>
   </div>
 
-  <!-- PLAY GATE MODAL (ACCOUNT VS GUEST + Rs 15 EXTRA) -->
+  <!-- PLAY GATE MODAL -->
   <div class="modal-backdrop" id="playGateModal">
     <div class="glass-card modal-box" style="max-width: 660px; background: linear-gradient(135deg, rgba(139,92,246,0.24), rgba(249,115,22,0.18), rgba(20,8,38,0.9));">
       <div class="modal-header">
@@ -2053,7 +1889,7 @@
     </div>
   </div>
 
-  <!-- SCREENSHOT VIEW MODAL (FOR ADMIN) -->
+  <!-- SCREENSHOT VIEW MODAL -->
   <div class="modal-backdrop" id="screenshotModal">
     <div class="glass-card modal-box">
       <div class="modal-header">
@@ -2102,7 +1938,7 @@
     </div>
   </div>
 
-  <!-- CLOUD PLAYER MODAL (IN-WEBSITE 4K 60 FPS STREAM: SINGLE / SPLIT SCREEN / TURN MODE) -->
+  <!-- CLOUD PLAYER MODAL (DIRECT AUTO-LAUNCH VIA TAILSCALE + SUNSHINE + MOONLIGHT-WEB) -->
   <div class="modal-backdrop" id="playerModal">
     <div class="glass-card modal-box stream-modal-box" id="playerModalBox">
       <div class="modal-header stream-top-bar">
@@ -2125,8 +1961,83 @@
   <div class="toast" id="toastBox"></div>
 
   <script>
-    const PLAYIT_STREAM_HOST = '1r-backend.tun.ply.gg:57588';
-    const PLAYIT_STREAM_ORIGIN = 'https://' + PLAYIT_STREAM_HOST;
+    // ============================================================
+    // PERMANENT TAILSCALE + MOONLIGHT-WEB DIRECT LAUNCH CONFIG
+    // ============================================================
+    const CLOUD_SERVER_ORIGIN = 'https://papu.tailf57b24.ts.net';
+    const CLOUD_HOST_ID = '1575883278';
+    let liveSunshineAppsCache = [];
+
+    // Automatic sync of all installed games & their Sunshine appIds (no manual IDs needed!)
+    async function syncSunshineApps() {
+      const endpoints = [
+        `${CLOUD_SERVER_ORIGIN}/api/host/apps?hostId=${CLOUD_HOST_ID}`,
+        `${CLOUD_SERVER_ORIGIN}/api/apps?hostId=${CLOUD_HOST_ID}`,
+        `${CLOUD_SERVER_ORIGIN}/api/hosts`
+      ];
+      for (const ep of endpoints) {
+        try {
+          const res = await fetch(ep);
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (Array.isArray(data)) {
+            const hostObj = data.find(h => String(h.id || h.hostId) === CLOUD_HOST_ID);
+            if (hostObj && Array.isArray(hostObj.apps)) {
+              liveSunshineAppsCache = hostObj.apps;
+              return liveSunshineAppsCache;
+            }
+            if (data.length && (data[0].name || data[0].title)) {
+              liveSunshineAppsCache = data;
+              return liveSunshineAppsCache;
+            }
+          } else if (data && Array.isArray(data.apps)) {
+            liveSunshineAppsCache = data.apps;
+            return liveSunshineAppsCache;
+          }
+        } catch (e) {}
+      }
+      return liveSunshineAppsCache;
+    }
+
+    function normalizeGameTitle(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/\(free trail\)/g, '')
+        .replace(/\b5\b/g, 'v')
+        .replace(/\b4\b/g, 'iv')
+        .replace(/\b3\b/g, 'iii')
+        .replace(/\b2\b/g, 'ii')
+        .replace(/counter[\s-]*strike/g, 'cs')
+        .replace(/[^a-z0-9]/g, '');
+    }
+
+    async function resolveDirectStreamUrl(gameName) {
+      const apps = await syncSunshineApps();
+      const target = normalizeGameTitle(gameName);
+      const rawTarget = String(gameName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+      const matched = apps.find(app => {
+        const rawApp = String(app.name || app.title || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        const normApp = normalizeGameTitle(app.name || app.title || '');
+        if (!rawApp && !normApp) return false;
+        return (
+          rawApp === rawTarget ||
+          normApp === target ||
+          rawApp.includes(rawTarget) ||
+          rawTarget.includes(rawApp) ||
+          normApp.includes(target) ||
+          target.includes(normApp)
+        );
+      });
+
+      const appId = matched ? (matched.id || matched.appId || matched.app_id) : '';
+      if (appId) {
+        return `${CLOUD_SERVER_ORIGIN}/stream.html?hostId=${CLOUD_HOST_ID}&appId=${encodeURIComponent(appId)}`;
+      }
+      return `${CLOUD_SERVER_ORIGIN}/?hostId=${CLOUD_HOST_ID}&app=${encodeURIComponent(gameName)}`;
+    }
+
+    syncSunshineApps();
 
     const STORAGE_KEYS = {
       USERS: 'pcpk_users_v3',
@@ -2191,7 +2102,7 @@
       { id: 'helldivers2', name: 'Helldivers 2', category: 'SHOOTER', emoji: '🚀', photo: STEAM_HDR(553850), active: true, comingSoon: false },
       { id: 'deltaforce', name: 'Delta Force', category: 'SHOOTER', emoji: '🪖', photo: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2507950/9fc49ea59dfef12281d3c0d5da699f2a2e6dba67/header_alt_assets_17.jpg', active: true, comingSoon: false },
 
-      // SPORTS (20)
+      // SPORTS (25)
       { id: 'fifa19', name: 'FIFA 19', category: 'SPORTS', emoji: '⚽', photo: 'https://thumb.wikimedia.org/wikipedia/en/thumb/7/71/FIFA_19_cover.jpg/250px-FIFA_19_cover.jpg', active: true, comingSoon: false },
       { id: 'fifa18', name: 'FIFA 18', category: 'SPORTS', emoji: '⚽', photo: 'https://thumb.wikimedia.org/wikipedia/en/thumb/d/d4/FIFA18cover.png/250px-FIFA18cover.png', active: true, comingSoon: false },
       { id: 'fifa17', name: 'FIFA 17', category: 'SPORTS', emoji: '⚽', photo: 'https://thumb.wikimedia.org/wikipedia/en/thumb/0/08/FIFA_17_cover.jpeg/250px-FIFA_17_cover.jpeg', active: true, comingSoon: false },
@@ -2235,7 +2146,7 @@
       { id: 'burnoutparadise', name: 'Burnout Paradise Remastered', category: 'RACING', emoji: '💥', photo: STEAM_HDR(1238080), active: true, comingSoon: false },
       { id: 'motogp24', name: 'MotoGP 24', category: 'RACING', emoji: '🏍️', photo: STEAM_HDR(2581700), active: true, comingSoon: false },
 
-      // HORROR / STORY / FUN (20)
+      // HORROR / STORY / FUN
       { id: 'lastofus', name: 'The Last of Us', category: 'HORROR', emoji: '🍄', photo: STEAM_HDR(1888930), active: true, comingSoon: false },
       { id: 'residentevil4', name: 'Resident Evil 4', category: 'HORROR', emoji: '🧟', photo: STEAM_HDR(2050650), active: true, comingSoon: false },
       { id: 'poppyplaytime', name: 'Poppy Playtime', category: 'HORROR', emoji: '🧸', photo: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1721470/00ca34a0c863a8d86c6582904249216d6aa263bd/header.jpg', active: true, comingSoon: false },
@@ -2268,7 +2179,6 @@
       { id: 'splitfiction', name: 'Split Fiction', category: 'ACTION', emoji: '🌀', photo: STEAM_HDR(2001120), active: true, comingSoon: false },
       { id: 'blur', name: 'Blur', category: 'RACING', emoji: '🏎️', photo: STEAM_HDR(42640), active: true, comingSoon: false },
       { id: 'legogames', name: 'Lego Star Wars', category: 'ACTION', emoji: '🧱', photo: STEAM_HDR(920210), active: true, comingSoon: false },
-      // EXTRA SPLIT SCREEN GAMES (SPORTS, FIGHTING, RACING, CO-OP, PARTY)
       { id: 'tennisworldtour', name: 'Tennis World Tour', category: 'SPORTS', emoji: '🎾', photo: STEAM_HDR(692030), active: true, comingSoon: false },
       { id: 'tekken7', name: 'Tekken 7', category: 'SPORTS', emoji: '🥊', photo: STEAM_HDR(389730), active: true, comingSoon: false },
       { id: 'mk11', name: 'Mortal Kombat 11', category: 'SPORTS', emoji: '🐉', photo: STEAM_HDR(976310), active: true, comingSoon: false },
@@ -2297,7 +2207,7 @@
       { id: 'fifa-25', name: 'FIFA 25', category: 'SPORTS', emoji: '⚽', photo: STEAM_HDR(2669320), active: true, comingSoon: false },
       { id: 'helldivers-2', name: 'Helldivers 2', category: 'SHOOTER', emoji: '🪖', photo: STEAM_HDR(553850), active: true, comingSoon: false },
       { id: 'black-myth-wukong', name: 'Black Myth: Wukong', category: 'ACTION', emoji: '🐒', photo: STEAM_HDR(2358720), active: true, comingSoon: false },
-      { id: 'palworld', name: 'Palworld', category: 'OPEN WORLD', emoji: '🦊', photo: STEAM_HDR(1623730), active: true, comingSoon: false },
+      { id: 'palworld-ow', name: 'Palworld Open World', category: 'OPEN WORLD', emoji: '🦊', photo: STEAM_HDR(1623730), active: true, comingSoon: false },
       { id: 'baldurs-gate-3', name: "Baldur's Gate 3", category: 'ACTION', emoji: '⚔️', photo: STEAM_HDR(1086940), active: true, comingSoon: false },
       { id: 'starfield', name: 'Starfield', category: 'OPEN WORLD', emoji: '🚀', photo: STEAM_HDR(1716740), active: true, comingSoon: false },
       { id: 'hogwarts-legacy', name: 'Hogwarts Legacy', category: 'OPEN WORLD', emoji: '🪄', photo: STEAM_HDR(990080), active: true, comingSoon: false },
@@ -2893,7 +2803,7 @@
       renderGames();
     }
 
-    const OPEN_WORLD_TITLES = ['GTA 5', 'GTA 6', 'Cyberpunk 2077', 'Spider-Man', 'Red Dead Redemption 2', 'Elden Ring', 'Ghost of Tsushima', "Assassin's Creed Valhalla", 'Watch Dogs 2', 'Hogwarts Legacy', 'The Witcher 3: Wild Hunt', 'Horizon Zero Dawn', 'Forza Horizon 5', 'Minecraft', 'Palworld', 'GTA Vice City Definitive', 'GTA San Andreas Definitive'];
+    const OPEN_WORLD_TITLES = ['GTA 5', 'GTA 6', 'Cyberpunk 2077', 'Spider-Man', 'Red Dead Redemption 2', 'Elden Ring', 'Ghost of Tsushima', "Assassin's Creed Valhalla", 'Watch Dogs 2', 'Hogwarts Legacy', 'The Witcher 3: Wild Hunt', 'Horizon Zero Dawn', 'Forza Horizon 5', 'Minecraft', 'Palworld', 'Palworld Open World', 'GTA Vice City Definitive', 'GTA San Andreas Definitive'];
 
     let coverObserver = null;
     const coverCache = {};
@@ -2933,9 +2843,7 @@
             applyCoverUrl(containerEl, url, gameName, emoji);
           }
         }
-      } catch (e) {
-        // Keep clean emoji+name fallback silently
-      }
+      } catch (e) {}
     }
 
     function applyCoverUrl(containerEl, url, gameName, emoji) {
@@ -3505,7 +3413,7 @@
       }
     }
 
-    function openPlayerModal(booking) {
+    async function openPlayerModal(booking) {
       const mode = booking.gameMode || getGamePlayMode(booking.game);
       const isDuo = booking.playType === 'DUO' && mode !== 'single';
       const titleEl = document.getElementById('playerModalTitle');
@@ -3516,70 +3424,23 @@
 
       const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 900;
       if (rotateBtn) rotateBtn.style.display = isMobile ? 'inline-flex' : 'none';
-      const savedOp = Number(localStorage.getItem('pcpk_ctrl_opacity') || 60);
       const gameObj = getGames().find(g => g.name.toLowerCase() === String(booking.game || '').toLowerCase());
       const coverUrl = gameObj ? (gameObj.photo || coverCache[gameObj.id] || gameObj.image || '') : '';
-      const streamUrl = PLAYIT_STREAM_ORIGIN + '/?host=1r-backend.tun.ply.gg&port=57588&app=' + encodeURIComponent(booking.game) + '&game=' + encodeURIComponent(booking.game) + '&mode=' + encodeURIComponent(mode) + '&playType=' + encodeURIComponent(booking.playType || 'SINGLE') + '&autoconnect=1&nopair=1&fps=60&res=auto' + (booking.isTrial ? '&trial=1' : '');
 
-      const psBtnHtml = (txt) => '<button type="button" class="ps-btn" onpointerdown="sendPsInput(\'' + escapeJs(txt) + '\', \'down\')" onpointerup="sendPsInput(\'' + escapeJs(txt) + '\', \'up\')">' + txt + '</button>';
-
-      const buildStreamStageHtml = (label) => (
-        '<div class="ps-overlay-wrap" style="min-height:' + (isMobile ? '72vh' : '500px') + ';">' +
+      titleEl.textContent = booking.isTrial ? (booking.game + ' — 🎁 FREE 10 MIN TRAIL') : (booking.game + ' — LIVE STREAM');
+      bodyEl.innerHTML =
+        '<div class="ps-overlay-wrap" style="min-height:' + (isMobile ? '75vh' : '540px') + ';">' +
           (coverUrl ? '<img class="ps-game-cover-bg" src="' + escapeHtml(coverUrl) + '" alt="' + escapeHtml(booking.game) + '" referrerpolicy="no-referrer" />' : '') +
           '<div id="game-screen" class="ps-game-bg">' +
-            '<div style="font-size:2.2rem;">🎮</div>' +
-            '<div id="gameScreenStatus" style="font-weight:900;letter-spacing:1.1px;font-size:1rem;text-align:center;">Connecting to ' + escapeHtml(booking.game) + '...<br><span style="color:#FDE047;font-size:0.82rem;">Sunshine Server: ' + PLAYIT_STREAM_HOST + '</span></div>' +
-            '<div id="sunshineFallbackHint" style="display:none;margin-top:10px;text-align:center;pointer-events:auto;">' +
-              '<a class="btn btn-sm" href="' + escapeHtml(streamUrl) + '" target="_blank" rel="noopener">⚡ DIRECT SUNSHINE OPEN</a>' +
-            '</div>' +
+            '<div style="font-size:2.4rem;">🎮</div>' +
+            '<div id="gameScreenStatus" style="font-weight:900;letter-spacing:1.1px;font-size:1.05rem;text-align:center;">Launching ' + escapeHtml(booking.game) + ' Directly...<br><span style="color:#FDE047;font-size:0.84rem;">PlayCloudPK Direct Stream</span></div>' +
           '</div>' +
-          '<video id="sunshineVideo" class="sunshine-video-el" autoplay playsinline></video>' +
-          '<iframe class="playit-stream-iframe" src="' + escapeHtml(streamUrl) + '" onload="onPlayitStreamLoad(this)" title="' + escapeHtml(booking.game) + ' Cloud Stream" allow="autoplay; fullscreen; gamepad; microphone; camera; clipboard-read; clipboard-write; pointer-lock" allowfullscreen></iframe>' +
-          (isMobile
-            ? '<div id="psCtrlLayer" class="ps-controller-layer" style="opacity:' + (savedOp / 100) + ';">' +
-                '<div class="ps-shoulder-row">' + psBtnHtml('L2') + psBtnHtml('L1') + psBtnHtml('R1') + psBtnHtml('R2') + '</div>' +
-                '<div class="ps-main-row">' +
-                  '<div class="ps-dpad"><span></span>' + psBtnHtml('▲') + '<span></span>' + psBtnHtml('◀') + '<span></span>' + psBtnHtml('▶') + '<span></span>' + psBtnHtml('▼') + '<span></span></div>' +
-                  '<div class="ps-stick">L3</div><div class="ps-stick">R3</div>' +
-                  '<div class="ps-face"><span></span>' + psBtnHtml('△') + '<span></span>' + psBtnHtml('□') + '<span></span>' + psBtnHtml('◯') + '<span></span>' + psBtnHtml('✕') + '<span></span></div>' +
-                '</div>' +
-              '</div>' +
-              '<div class="opacity-corner-bar"><label for="ctrlOpacitySlider" style="margin:0;">Op <span id="ctrlOpacityVal">' + savedOp + '%</span></label><input type="range" id="ctrlOpacitySlider" min="40" max="90" value="' + savedOp + '" oninput="setControllerOpacity(this.value)" /></div>'
-            : '<div class="pc-kb-box" style="position:absolute;bottom:8px;left:12px;right:12px;z-index:4;margin:0;padding:7px 12px;opacity:0.78;pointer-events:none;"><div style="font-weight:700;font-size:0.8rem;">⌨️ PC KEYBOARD + MOUSE (' + escapeHtml(label) + ') — WASD &bull; Space &bull; Shift &bull; Mouse</div></div>'
-          ) +
-        '</div>'
-      );
-
-      if (isDuo && mode === 'split') {
-        titleEl.textContent = booking.game + ' — SPLIT SCREEN';
-        bodyEl.innerHTML =
-          '<div style="font-weight:700;color:#FDE68A;margin-bottom:8px;">ROOM CODE: ' + escapeHtml(booking.roomCode || 'LIVE') + ' | 2 Mobile Split Screen Active</div>' +
-          '<div class="split-grid">' +
-            buildStreamStageHtml('P1: ' + (booking.p1 || booking.userName)) +
-            buildStreamStageHtml('P2: ' + (booking.p2 || 'Player 2')) +
-          '</div>';
-      } else if (isDuo && mode === 'turn') {
-        turnCurrentPlayer = 1;
-        turnSecondsLeft = 900;
-        titleEl.textContent = booking.game + ' — DUO TURN MODE';
-        bodyEl.innerHTML =
-          '<div class="glass-card" style="padding:12px 16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">' +
-            '<div id="turnModeBanner" class="font-orbitron" style="font-size:0.98rem;color:#FDE68A;">TURN MODE - P1 ki Bari - 15:00</div>' +
-            '<button type="button" class="btn btn-sm" onclick="switchTurnPlayer()">BARI BADLO</button>' +
-          '</div>' +
-          buildStreamStageHtml('P1 / P2 Turn Stream');
-        turnTimerInterval = setInterval(() => {
-          if (turnSecondsLeft > 0) turnSecondsLeft--;
-          updateTurnBanner();
-        }, 1000);
-      } else {
-        titleEl.textContent = booking.isTrial ? (booking.game + ' — 🎁 FREE 10 MIN TRAIL') : (booking.game + ' — LIVE STREAM');
-        bodyEl.innerHTML = buildStreamStageHtml(booking.userName + ' — Single Player');
-      }
+          '<iframe id="directCloudFrame" class="playit-stream-iframe" src="about:blank" onload="onPlayitStreamLoad(this)" title="' + escapeHtml(booking.game) + ' Direct Cloud Stream" allow="autoplay; fullscreen; gamepad; microphone; camera; clipboard-read; clipboard-write; pointer-lock" allowfullscreen></iframe>' +
+        '</div>';
 
       const modal = document.getElementById('playerModal');
       modal.classList.add('open');
-      connectGame(booking.game);
+
       if (isMobile) {
         try {
           if (modal.requestFullscreen) modal.requestFullscreen().catch(() => {});
@@ -3588,6 +3449,13 @@
             screen.orientation.lock('landscape').catch(() => {});
           }
         } catch (e) {}
+      }
+
+      // Resolve exact appId automatically & launch direct game stream
+      const directUrl = await resolveDirectStreamUrl(booking.game);
+      const frame = document.getElementById('directCloudFrame');
+      if (frame) {
+        frame.src = directUrl;
       }
 
       const tickStreamTimer = () => {
@@ -3619,99 +3487,26 @@
       streamCountdownInterval = setInterval(tickStreamTimer, 1000);
     }
 
-    function updateTurnBanner() {
-      const el = document.getElementById('turnModeBanner');
-      if (!el) return;
-      const m = String(Math.floor(turnSecondsLeft / 60)).padStart(2, '0');
-      const sec = String(turnSecondsLeft % 60).padStart(2, '0');
-      el.textContent = 'TURN MODE - P' + turnCurrentPlayer + ' ki Bari - ' + m + ':' + sec;
-    }
-
-    function switchTurnPlayer() {
-      turnCurrentPlayer = turnCurrentPlayer === 1 ? 2 : 1;
-      turnSecondsLeft = 900;
-      updateTurnBanner();
-    }
-
-    let sunshinePeer = null;
-    let streamFallbackTimer = null;
-
     function onPlayitStreamLoad(iframeEl) {
+      if (!iframeEl || iframeEl.src === 'about:blank') return;
       const bg = document.getElementById('game-screen');
       if (bg) bg.style.display = 'none';
-      if (streamFallbackTimer) clearTimeout(streamFallbackTimer);
-      if (iframeEl) iframeEl.style.opacity = '1';
-    }
-
-    async function connectSunshineWebRTC(game) {
-      const videoEl = document.getElementById('sunshineVideo');
-      if (!videoEl || typeof RTCPeerConnection === 'undefined') return;
-      try {
-        if (sunshinePeer) { sunshinePeer.close(); sunshinePeer = null; }
-        const pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
-        sunshinePeer = pc;
-        pc.addTransceiver('video', { direction: 'recvonly' });
-        pc.addTransceiver('audio', { direction: 'recvonly' });
-        pc.ontrack = (ev) => {
-          if (ev.streams && ev.streams[0]) {
-            videoEl.srcObject = ev.streams[0];
-            videoEl.style.display = 'block';
-            const bg = document.getElementById('game-screen');
-            if (bg) bg.style.display = 'none';
-          }
-        };
-        const offer = await pc.createOffer();
-        await pc.setLocalDescription(offer);
-        const res = await fetch(PLAYIT_STREAM_ORIGIN + '/api/webrtc/offer', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ sdp: offer.sdp, type: offer.type, host: '1r-backend.tun.ply.gg', port: 57588, game: game, app: game, autoconnect: true, nopair: true })
-        });
-        if (res.ok) {
-          const ans = await res.json();
-          if (ans && ans.sdp) await pc.setRemoteDescription(new RTCSessionDescription(ans));
-        }
-      } catch (e) {
-        // Fallback to iframe stream cleanly
-      }
-    }
-
-    function connectGame(gameName) {
-      const host = PLAYIT_STREAM_HOST;
-      const game = gameName || 'Game';
-      const statusEl = document.getElementById('gameScreenStatus');
-      if (statusEl) {
-        statusEl.innerHTML = 'Connecting to ' + escapeHtml(game) + '...<br><span style="color:#FDE047;font-size:0.82rem;">Sunshine Server: ' + escapeHtml(host) + '</span>';
-      }
-      connectSunshineWebRTC(game);
-      if (streamFallbackTimer) clearTimeout(streamFallbackTimer);
-      streamFallbackTimer = setTimeout(() => {
-        const hint = document.getElementById('sunshineFallbackHint');
-        if (hint) hint.style.display = 'block';
-      }, 5000);
-      showToast(game + ' shuru ho rahi hai! Server: ' + host);
+      iframeEl.style.opacity = '1';
     }
 
     function reloadPlayitStream() {
-      document.querySelectorAll('.playit-stream-iframe').forEach(fr => {
+      const fr = document.getElementById('directCloudFrame');
+      if (fr && fr.src !== 'about:blank') {
         fr.src = fr.src;
-      });
-      showToast('Stream reconnect ho raha hai...');
-    }
-
-    function sendPsInput(btn, state) {
-      document.querySelectorAll('.playit-stream-iframe').forEach(fr => {
-        try {
-          if (fr.contentWindow) fr.contentWindow.postMessage({ type: 'pcpk_input', button: btn, state: state }, '*');
-        } catch (e) {}
-      });
+        showToast('Game reconnect ho rahi hai...');
+      }
     }
 
     function closePlayerModal() {
-      if (sunshinePeer) { try { sunshinePeer.close(); } catch(e) {} sunshinePeer = null; }
-      if (streamFallbackTimer) clearTimeout(streamFallbackTimer);
       if (turnTimerInterval) clearInterval(turnTimerInterval);
       if (streamCountdownInterval) clearInterval(streamCountdownInterval);
+      const fr = document.getElementById('directCloudFrame');
+      if (fr) fr.src = 'about:blank';
       const modal = document.getElementById('playerModal');
       modal.classList.remove('open', 'is-fullscreen');
       const box = document.getElementById('playerModalBox');
@@ -4079,14 +3874,6 @@
       document.getElementById('screenshotModal').classList.add('open');
     }
 
-    function setControllerOpacity(val) {
-      const v = Math.max(40, Math.min(90, Number(val) || 60));
-      localStorage.setItem('pcpk_ctrl_opacity', String(v));
-      document.querySelectorAll('.ps-controller-layer').forEach(el => { el.style.opacity = String(v / 100); });
-      const lbl = document.getElementById('ctrlOpacityVal');
-      if (lbl) lbl.textContent = v + '%';
-    }
-
     function adminToggleBlockUser(userId) {
       const users = getUsers();
       const u = users.find(x => x.id === userId);
@@ -4417,9 +4204,7 @@
         gain.connect(audioCtx.destination);
         osc.start();
         osc.stop(audioCtx.currentTime + 0.06);
-      } catch (e) {
-        // Ignore audio errors
-      }
+      } catch (e) {}
     }
 
     document.addEventListener('click', (e) => {
@@ -4445,237 +4230,264 @@
     }
 
     window.addEventListener('DOMContentLoaded', renderAll);
-  
-    /* ============================================================
-       EVENT SYSTEM: AUTO THEME + COUNTDOWN + DISCOUNT + STORE + PASS
-       ============================================================ */
+
+    /* EVENT SYSTEM */
     const EVENT_CALENDAR = [
       { key: 'newyear', theme: 'newyear', title: '🎆 NEW YEAR', badge: '🎆 NEW YEAR OFFER - 30% OFF Sab Games Pe', discount: 30, fx: ['🎆', '✨', '🎊'], start: '2026-01-01', end: '2026-01-02', nextStart: '2027-01-01', nextEnd: '2027-01-02' },
       { key: 'shabemeraj', theme: 'newyear', title: '🌙 SHAB-E-MERAJ', badge: '🌙 SHAB-E-MERAJ - 20% OFF', discount: 20, fx: ['🌙', '⭐', '✨'], start: '2026-01-16', end: '2026-01-17', nextStart: '2027-01-06', nextEnd: '2027-01-07' },
       { key: 'shabebarat', theme: 'eid', title: '🌙 SHAB-E-BARAT', badge: '🌙 SHAB-E-BARAT - 20% OFF', discount: 20, fx: ['🌙', '⭐', '✨'], start: '2026-02-03', end: '2026-02-04', nextStart: '2027-01-24', nextEnd: '2027-01-25' },
-      { key: 'kashmir', theme: 'pakistan', title: '🇵🇰 YOUM-E-KASHMIR', badge: '🇵🇰 YOUM-E-KASHMIR 5 FEB - 30% OFF', discount: 30, fx: ['🇵🇰', '💚', '⭐'], start: '2026-02-05', end: '2026-02-05', nextStart: '2027-02-05', nextEnd: '2027-02-05' },
-      { key: 'valentine', theme: 'valentine', title: '❤️ VALENTINE DAY', badge: '❤️ VALENTINE DUO SPECIAL - 25% OFF', discount: 25, fx: ['❤️', '💖', '✨'], start: '2026-02-14', end: '2026-02-14', nextStart: '2027-02-14', nextEnd: '2027-02-14' },
-      { key: 'ramzan', theme: 'ramzan', title: '🌙 RAMZAN', badge: '🌙 RAMZAN SEHRI PACK - Raat 12 se Sehri tak 50% OFF', discount: 50, sehriOnly: true, fx: ['🌙', '⭐', '✨'], start: '2026-02-18', end: '2026-03-19', nextStart: '2027-02-08', nextEnd: '2027-03-09' },
-      { key: 'eid', theme: 'eid', title: '🌙 EID-UL-FITR', badge: '🌙 EIDI OFFER - 1 Ghanta FREE / 40% OFF', discount: 40, fx: ['🌙', '⭐', '🎉'], start: '2026-03-19', end: '2026-03-22', nextStart: '2027-03-09', nextEnd: '2027-03-12' },
-      { key: 'pakistan23', theme: 'pakistan', title: '🇵🇰 23 MARCH PAKISTAN DAY', badge: '🇵🇰 PAKISTAN DAY - 30% OFF', discount: 30, fx: ['🇵🇰', '⭐', '💚'], start: '2026-03-23', end: '2026-03-23', nextStart: '2027-03-23', nextEnd: '2027-03-23' },
-      { key: 'easter', theme: 'easter', title: '🐣 EASTER', badge: '🐣 EASTER OFFER - 20% OFF', discount: 20, fx: ['🥚', '🐣', '🌸'], start: '2026-04-05', end: '2026-04-05', nextStart: '2027-03-28', nextEnd: '2027-03-28' },
-      { key: 'mothers', theme: 'easter', title: '💐 MOTHERS DAY', badge: '💐 MOTHERS DAY SPECIAL - 25% OFF', discount: 25, fx: ['💐', '❤️', '✨'], start: '2026-05-10', end: '2026-05-10', nextStart: '2027-05-09', nextEnd: '2027-05-09' },
-      { key: 'eidazha', theme: 'eidazha', title: '🐐 EID-UL-AZHA', badge: '🐐 BAKRA EID OFFER - 35% OFF', discount: 35, fx: ['🌙', '⭐', '✨'], start: '2026-05-26', end: '2026-05-29', nextStart: '2027-05-16', nextEnd: '2027-05-19' },
-      { key: 'fathers', theme: 'fathers', title: '👔 FATHERS DAY', badge: '👔 FATHERS DAY SPECIAL - 25% OFF', discount: 25, fx: ['👔', '⭐', '💙'], start: '2026-06-21', end: '2026-06-21', nextStart: '2027-06-20', nextEnd: '2027-06-20' },
-      { key: 'ashura', theme: 'ashura', title: '🖤 MUHARRAM - YOUM-E-ASHURA', badge: '🖤 YOUM-E-ASHURA - 15% OFF', discount: 15, fx: ['🖤', '🌙', '🕊️'], start: '2026-06-25', end: '2026-06-26', nextStart: '2027-06-15', nextEnd: '2027-06-16' },
-      { key: 'friendship', theme: 'newyear', title: '🤝 FRIENDSHIP DAY', badge: '🤝 FRIENDSHIP DAY DUO - 30% OFF', discount: 30, fx: ['🤝', '🔥', '🎮'], start: '2026-08-02', end: '2026-08-02', nextStart: '2027-08-01', nextEnd: '2027-08-01' },
-      { key: 'pakistan', theme: 'pakistan', title: '🇵🇰 14 AUGUST AZADI DAY', badge: '🇵🇰 AZADI OFFER - 50% OFF', discount: 50, fx: ['🇵🇰', '⭐', '💚'], start: '2026-08-14', end: '2026-08-14', nextStart: '2027-08-14', nextEnd: '2027-08-14' },
-      { key: 'rabi', theme: 'rabi', title: '🕌 12 RABI-UL-AWWAL', badge: '🕌 12 RABI-UL-AWWAL - 20% OFF', discount: 20, fx: ['🌙', '⭐', '✨'], start: '2026-08-25', end: '2026-08-25', nextStart: '2027-08-15', nextEnd: '2027-08-15' },
-      { key: 'birthday', theme: 'newyear', title: '🎂 PLAYCLOUD BIRTHDAY', badge: '🎂 PLAYCLOUD BIRTHDAY BASH - 50% OFF', discount: 50, fx: ['🎂', '🎉', '🎈'], start: '2026-09-15', end: '2026-09-16', nextStart: '2027-09-15', nextEnd: '2027-09-16' },
-      { key: 'pakwin', theme: 'pakistan', title: '🏏 PAKISTAN JEET EVENT', badge: '🏏 PAKISTAN JEET CELEBRATION - 40% OFF', discount: 40, fx: ['🇵🇰', '🏆', '🔥'], start: '2026-10-15', end: '2026-10-16', nextStart: '2027-10-15', nextEnd: '2027-10-16' },
-      { key: 'halloween', theme: 'halloween', title: '🎃 HALLOWEEN', badge: '🎃 HALLOWEEN OFFER - 25% OFF', discount: 25, fx: ['🎃', '🦇', '🕷️'], start: '2026-10-31', end: '2026-10-31', nextStart: '2027-10-31', nextEnd: '2027-10-31' },
-      { key: 'blackfriday', theme: 'blackfriday', title: '⚡ BLACK FRIDAY', badge: '⚡ BLACK FRIDAY - 50% OFF Sab Se Bara', discount: 50, fx: ['⚡', '🔥', '💥'], start: '2026-11-27', end: '2026-11-29', nextStart: '2027-11-26', nextEnd: '2027-11-28' },
-      { key: 'christmas', theme: 'christmas', title: '🎄 CHRISTMAS', badge: '🎄 CHRISTMAS - 25% OFF + 1 Free Spin', discount: 25, fx: ['❄️', '❄️', '🎄'], start: '2026-12-25', end: '2026-12-26', nextStart: '2027-12-25', nextEnd: '2027-12-26' }
+      { key: 'kashmir', theme: 'pakistan', title: '🇵🇰 YOUM-E-KASHMIR', badge: '🇵🇰 YOUM-E-KASHMIR - 30% OFF', discount: 30, fx: ['🇵🇰', '💚', '⭐'], start: '2026-02-05', end: '2026-02-05', nextStart: '2027-02-05', nextEnd: '2027-02-05' },
+      { key: 'valentine', theme: 'valentine', title: '❤️ VALENTINE DAY', badge: '❤️ VALENTINE DAY - 25% OFF', discount: 25, fx: ['❤️', '💖', '🌹'], start: '2026-02-14', end: '2026-02-14', nextStart: '2027-02-14', nextEnd: '2027-02-14' },
+      { key: 'ramzan', theme: 'ramzan', title: '🌙 RAMZAN MUBARAK', badge: '🌙 RAMZAN SEHRI PACK - 50% OFF', discount: 50, fx: ['🌙', '⭐', '✨'], start: '2026-02-18', end: '2026-03-19', nextStart: '2027-02-08', nextEnd: '2027-03-09' },
+      { key: 'eid', theme: 'eid', title: '🌙 EID-UL-FITR MUBARAK', badge: '🌙 EID OFFER - 40% OFF Sab Games Pe', discount: 40, fx: ['🌙', '⭐', '✨'], start: '2026-03-20', end: '2026-03-22', nextStart: '2027-03-10', nextEnd: '2027-03-12' },
+      { key: 'pakistan23', theme: 'pakistan', title: '🇵🇰 23 MARCH PAKISTAN DAY', badge: '🇵🇰 PAKISTAN DAY - 30% OFF', discount: 30, fx: ['🇵🇰', '💚', '⭐'], start: '2026-03-23', end: '2026-03-23', nextStart: '2027-03-23', nextEnd: '2027-03-23' },
+      { key: 'easter', theme: 'easter', title: '🐣 HAPPY EASTER', badge: '🐣 EASTER SPECIAL - 20% OFF', discount: 20, fx: ['🐣', '🥚', '🌸'], start: '2026-04-05', end: '2026-04-05', nextStart: '2027-03-28', nextEnd: '2027-03-28' },
+      { key: 'mothers', theme: 'easter', title: '💐 MOTHERS DAY', badge: '💐 MOTHERS DAY - 25% OFF', discount: 25, fx: ['💐', '🌸', '💖'], start: '2026-05-10', end: '2026-05-10', nextStart: '2027-05-09', nextEnd: '2027-05-09' },
+      { key: 'eidazha', theme: 'eidazha', title: '🐐 EID-UL-AZHA MUBARAK', badge: '🐐 EID-UL-AZHA - 35% OFF', discount: 35, fx: ['🐐', '🌙', '✨'], start: '2026-05-27', end: '2026-05-29', nextStart: '2027-05-16', nextEnd: '2027-05-18' },
+      { key: 'fathers', theme: 'fathers', title: '👔 FATHERS DAY', badge: '👔 FATHERS DAY - 25% OFF', discount: 25, fx: ['👔', '🏆', '⭐'], start: '2026-06-21', end: '2026-06-21', nextStart: '2027-06-20', nextEnd: '2027-06-20' },
+      { key: 'ashura', theme: 'ashura', title: '🖤 MUHARRAM - YOUM-E-ASHURA', badge: '🖤 MUHARRAM - 15% OFF', discount: 15, fx: ['🌙', '✨'], start: '2026-06-26', end: '2026-06-26', nextStart: '2027-06-15', nextEnd: '2027-06-15' },
+      { key: 'friendship', theme: 'newyear', title: '🤝 FRIENDSHIP DAY - DUO SPECIAL', badge: '🤝 FRIENDSHIP DAY - 30% OFF', discount: 30, fx: ['🤝', '🎮', '🔥'], start: '2026-08-02', end: '2026-08-02', nextStart: '2027-08-01', nextEnd: '2027-08-01' },
+      { key: 'pakistan', theme: 'pakistan', title: '🇵🇰 14 AUGUST AZADI MUBARAK', badge: '🇵🇰 14 AUGUST AZADI - 50% OFF', discount: 50, fx: ['🇵🇰', '💚', '⭐'], start: '2026-08-14', end: '2026-08-14', nextStart: '2027-08-14', nextEnd: '2027-08-14' },
+      { key: 'rabi', theme: 'rabi', title: '🕌 12 RABI-UL-AWWAL', badge: '🕌 12 RABI-UL-AWWAL - 20% OFF', discount: 20, fx: ['🕌', '🌙', '✨'], start: '2026-08-26', end: '2026-08-26', nextStart: '2027-08-15', nextEnd: '2027-08-15' },
+      { key: 'pakwin', theme: 'pakistan', title: '🏏 PAKISTAN JEET EVENT', badge: '🏏 PAKISTAN JEET - 40% OFF', discount: 40, fx: ['🏏', '🇵🇰', '🏆'], start: '2026-09-20', end: '2026-09-20', nextStart: '2027-09-20', nextEnd: '2027-09-20' },
+      { key: 'birthday', theme: 'newyear', title: '🎂 PLAYCLOUD BIRTHDAY', badge: '🎂 PLAYCLOUD BIRTHDAY - 50% OFF', discount: 50, fx: ['🎂', '🎉', '🎆'], start: '2026-10-10', end: '2026-10-10', nextStart: '2027-10-10', nextEnd: '2027-10-10' },
+      { key: 'halloween', theme: 'halloween', title: '🎃 HALLOWEEN NIGHT', badge: '🎃 HALLOWEEN - 25% OFF', discount: 25, fx: ['🎃', '👻', '🦇'], start: '2026-10-31', end: '2026-10-31', nextStart: '2027-10-31', nextEnd: '2027-10-31' },
+      { key: 'blackfriday', theme: 'blackfriday', title: '⚡ BLACK FRIDAY MEGA SALE', badge: '⚡ BLACK FRIDAY - 50% OFF Sab Games Pe', discount: 50, fx: ['⚡', '🔥', '💥'], start: '2026-11-27', end: '2026-11-29', nextStart: '2027-11-26', nextEnd: '2027-11-28' },
+      { key: 'christmas', theme: 'christmas', title: '🎄 MERRY CHRISTMAS', badge: '🎄 CHRISTMAS OFFER - 25% OFF Sab Games Pe', discount: 25, fx: ['❄️', '🎄', '✨'], start: '2026-12-24', end: '2026-12-26', nextStart: '2027-12-24', nextEnd: '2027-12-26' }
     ];
 
-    const EVENT_PREVIEW_KEY = 'pcpk_event_preview_v1';
-
-    function setAdminEventPreview(key) {
-      if (key) localStorage.setItem(EVENT_PREVIEW_KEY, key);
-      else localStorage.removeItem(EVENT_PREVIEW_KEY);
-      applyEventThemeAndBanner();
-      renderGames();
-      renderAll();
+    function getAdminEventPreviewKey() {
+      return localStorage.getItem('pcpk_event_preview_v1') || '';
     }
 
-    function getEventWindow(now) {
-      const previewKey = localStorage.getItem(EVENT_PREVIEW_KEY);
-      if (previewKey) {
-        const pEv = EVENT_CALENDAR.find(e => e.key === previewKey);
-        if (pEv) return { mode: 'active', event: pEv, msLeft: 0 };
-      }
+    function setAdminEventPreview(val) {
+      localStorage.setItem('pcpk_event_preview_v1', val || '');
+      applyEventThemeAndBanner();
+      renderGames();
+    }
 
-      let nearestUpcoming = null;
-      let nearestDiffMs = Infinity;
+    function resolveEventState() {
+      const previewKey = getAdminEventPreviewKey();
+      if (previewKey) {
+        const found = EVENT_CALENDAR.find(e => e.key === previewKey);
+        if (found) {
+          return { mode: 'ACTIVE', event: found, daysLeft: 1, preview: true };
+        }
+      }
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const dayMs = 86400000;
 
       for (const ev of EVENT_CALENDAR) {
-        const pairs = [[ev.start, ev.end], [ev.nextStart, ev.nextEnd]];
-        for (const [sStr, eStr] of pairs) {
-          const [sy, sm, sd] = sStr.split('-').map(Number);
-          const [ey, em, ed] = eStr.split('-').map(Number);
-          const sTime = new Date(sy, sm - 1, sd, 0, 0, 0).getTime();
-          const eTime = new Date(ey, em - 1, ed, 23, 59, 59).getTime();
-          const curTime = now.getTime();
-          if (curTime >= sTime && curTime <= eTime) {
-            return { mode: 'active', event: ev, msLeft: eTime - curTime };
-          }
-          if (sTime > curTime) {
-            const diff = sTime - curTime;
-            if (diff < nearestDiffMs) {
-              nearestDiffMs = diff;
-              nearestUpcoming = { event: ev, diffMs: diff };
-            }
-          }
+        const s1 = new Date(ev.start + 'T00:00:00').getTime();
+        const e1 = new Date(ev.end + 'T23:59:59').getTime();
+        if (now.getTime() >= s1 && now.getTime() <= e1) {
+          return { mode: 'ACTIVE', event: ev, daysLeft: 0, preview: false };
+        }
+        const s2 = new Date(ev.nextStart + 'T00:00:00').getTime();
+        const e2 = new Date(ev.nextEnd + 'T23:59:59').getTime();
+        if (now.getTime() >= s2 && now.getTime() <= e2) {
+          return { mode: 'ACTIVE', event: ev, daysLeft: 0, preview: false };
         }
       }
 
-      if (nearestUpcoming) {
-        const daysLeft = nearestUpcoming.diffMs / (1000 * 60 * 60 * 24);
-        return {
-          mode: daysLeft <= 7 ? 'soon' : 'upcoming',
-          event: nearestUpcoming.event,
-          msLeft: nearestUpcoming.diffMs
-        };
+      let nearest = null;
+      let minDays = 9999;
+      for (const ev of EVENT_CALENDAR) {
+        const candidates = [new Date(ev.start + 'T00:00:00').getTime(), new Date(ev.nextStart + 'T00:00:00').getTime()];
+        for (const ts of candidates) {
+          const diffDays = Math.ceil((ts - todayMidnight) / dayMs);
+          if (diffDays > 0 && diffDays <= 14 && diffDays < minDays) {
+            minDays = diffDays;
+            nearest = ev;
+          }
+        }
       }
-      return { mode: 'none', event: null, msLeft: 0 };
+      if (nearest) {
+        return { mode: 'UPCOMING', event: nearest, daysLeft: minDays, preview: false };
+      }
+      return { mode: 'NONE', event: null, daysLeft: 0, preview: false };
     }
 
     function getActiveEventDiscount() {
-      const win = getEventWindow(new Date());
-      if ((win.mode !== 'active' && win.mode !== 'soon') || !win.event) return { pct: 0, label: '' };
-      const ev = win.event;
-      if (ev.sehriOnly) {
-        const hr = new Date().getHours();
-        const isPreview = Boolean(localStorage.getItem(EVENT_PREVIEW_KEY));
-        if (!isPreview && hr >= 5) {
-          return { pct: 25, label: '🌙 RAMZAN OFFER - 25% OFF (Sehri me 50% OFF)' };
-        }
+      const st = resolveEventState();
+      if (st.mode === 'ACTIVE' && st.event) {
+        return { pct: st.event.discount, label: st.event.badge };
       }
-      return { pct: ev.discount, label: ev.badge };
+      return { pct: 0, label: '' };
     }
 
-    let lastAppliedFxTheme = '';
+    let lastRenderedFxTheme = '__init__';
     function applyEventThemeAndBanner() {
-      const now = new Date();
-      const win = getEventWindow(now);
-      const shouldTheme = win.mode === 'active' || win.mode === 'soon';
-      const themeName = shouldTheme && win.event ? win.event.theme : '';
-
-      if (themeName) document.body.setAttribute('data-event-theme', themeName);
-      else document.body.removeAttribute('data-event-theme');
-
-      const statusEl = document.getElementById('adminEventStatus');
-      if (statusEl) {
-        const prev = localStorage.getItem(EVENT_PREVIEW_KEY);
-        statusEl.textContent = prev ? ('PREVIEW: ' + (win.event ? win.event.title : prev)) : 'AUTO (Real Date)';
-      }
-
-      if (lastAppliedFxTheme !== themeName) {
-        lastAppliedFxTheme = themeName;
-        const fxLayer = document.getElementById('eventFxLayer');
-        if (fxLayer) {
-          if (!themeName || !win.event) {
-            fxLayer.innerHTML = '';
-          } else {
-            const icons = win.event.fx || ['✨'];
-            let html = '';
-            for (let i = 0; i < 12; i++) {
-              const icon = icons[i % icons.length];
-              const left = Math.round((i * 6.3 + (i % 3) * 2) % 96);
-              const dur = (6 + (i % 5) * 1.4).toFixed(1);
-              const delay = ((i % 6) * 0.9).toFixed(1);
-              html += '<span class="event-fx-item" style="left:' + left + '%;animation-duration:' + dur + 's;animation-delay:' + delay + 's;">' + icon + '</span>';
-            }
-            fxLayer.innerHTML = html;
-          }
-        }
-      }
-
+      const st = resolveEventState();
       const banner = document.getElementById('eventCountdownBanner');
-      if (!banner) return;
-      if (!win.event) {
-        banner.style.display = 'none';
-        return;
-      }
+      const fxLayer = document.getElementById('eventFxLayer');
+      const sel = document.getElementById('adminEventPreviewSelect');
+      const statusEl = document.getElementById('adminEventStatus');
+      if (sel) sel.value = getAdminEventPreviewKey();
 
-      banner.style.display = 'block';
-      const totalSec = Math.max(0, Math.floor(win.msLeft / 1000));
-      const d = Math.floor(totalSec / 86400);
-      const h = Math.floor((totalSec % 86400) / 3600);
-      const m = Math.floor((totalSec % 3600) / 60);
-      const s = totalSec % 60;
-
-      if (win.mode === 'active') {
-        banner.innerHTML =
-          '<div class="event-countdown-title">🔥 ' + escapeHtml(win.event.badge) + ' — LIVE HAI!</div>' +
-          '<div class="event-countdown-sub">Offer Khatam Hone Me: ' + d + ' Din - ' + h + ' Ghante - ' + m + ' Min - ' + s + ' Sec</div>';
+      if (st.mode === 'ACTIVE' && st.event) {
+        document.body.setAttribute('data-event-theme', st.event.theme);
+        if (statusEl) statusEl.textContent = (st.preview ? 'PREVIEW: ' : 'LIVE EVENT: ') + st.event.badge;
+        if (banner) {
+          banner.style.display = 'block';
+          banner.innerHTML =
+            '<div class="event-countdown-title">' + escapeHtml(st.event.badge) + '</div>' +
+            '<div class="event-countdown-sub">🔥 Special Event Offer Chal Raha Hai — Sab Games Par ' + st.event.discount + '% Discount!</div>';
+        }
+        if (fxLayer && lastRenderedFxTheme !== st.event.key) {
+          lastRenderedFxTheme = st.event.key;
+          const items = [];
+          for (let i = 0; i < 16; i++) {
+            const sym = st.event.fx[i % st.event.fx.length];
+            const left = (i * 6.3 + 2) % 96;
+            const dur = 8 + (i % 5) * 1.8;
+            const delay = (i % 7) * 1.1;
+            items.push('<span class="event-fx-item" style="left:' + left + '%;animation-duration:' + dur + 's;animation-delay:' + delay + 's;">' + sym + '</span>');
+          }
+          fxLayer.innerHTML = items.join('');
+        }
+      } else if (st.mode === 'UPCOMING' && st.event) {
+        document.body.removeAttribute('data-event-theme');
+        if (statusEl) statusEl.textContent = 'COUNTDOWN: ' + st.event.title + ' (' + st.daysLeft + ' Din Baqi)';
+        if (banner) {
+          banner.style.display = 'block';
+          banner.innerHTML =
+            '<div class="event-countdown-title">' + escapeHtml(st.event.title) + ' MEIN ' + st.daysLeft + ' DIN BAQI — ' + st.event.discount + '% OFF OFFER AANE WALA HAI!</div>' +
+            '<div class="event-countdown-sub">⏳ Taiyar Ho Jao! Event Shuru Hote Hi Theme Aur ' + st.event.discount + '% Discount Auto On Ho Jayega</div>';
+        }
+        if (fxLayer && lastRenderedFxTheme !== 'none') {
+          lastRenderedFxTheme = 'none';
+          fxLayer.innerHTML = '';
+        }
       } else {
-        banner.innerHTML =
-          '<div class="event-countdown-title">' + escapeHtml(win.event.title) + ' AANE ME: ' + d + ' Din - ' + h + ' Ghante - ' + m + ' Min - ' + s + ' Sec Bache Hain!</div>' +
-          '<div class="event-countdown-sub">' + escapeHtml(win.event.badge) + (win.mode === 'soon' ? ' (Theme Active!)' : ' (Theme &amp; Discount 7 Din Pehle Auto-On Hoga)') + '</div>';
+        document.body.removeAttribute('data-event-theme');
+        if (statusEl) statusEl.textContent = 'AUTO (Normal Purple Theme)';
+        if (banner) banner.style.display = 'none';
+        if (fxLayer && lastRenderedFxTheme !== 'none') {
+          lastRenderedFxTheme = 'none';
+          fxLayer.innerHTML = '';
+        }
       }
     }
 
     function bookGamePass(passName, priceRs) {
       const user = getCurrentUser();
       if (!user) {
-        openPlayGateModal();
-        showToast('Game Pass lene ke liye pehle Login ya Guest select karo');
+        showToast('Game Pass khareedne ke liye pehle Login / Account Banao');
+        openAuthModal('login');
         return;
       }
-      openBookingModalDirect('🎟️ ' + passName + ' (All Games)');
+      pendingGameToBook = passName + ' (Unlimited)';
+      openBookingModalDirect(pendingGameToBook);
       setTimeout(() => {
-        bookingState.hours = passName.includes('Daily') ? 24 : (passName.includes('Weekly') ? 168 : 720);
         bookingState.price = priceRs;
+        bookingState.hours = passName === 'Daily Pass' ? 24 : (passName === 'Weekly Pass' ? 168 : 720);
         bookingState.timeLabel = passName + ' - Rs ' + priceRs;
+        bookingState.slot = 'ANYTIME VIP';
         const timeOpts = document.getElementById('timeOptions');
-        if (timeOpts) timeOpts.innerHTML = '<button type="button" class="choice-btn selected">' + escapeHtml(passName + ' - Rs ' + priceRs) + '</button>';
-      }, 60);
+        if (timeOpts) {
+          timeOpts.innerHTML = '<button type="button" class="choice-btn selected" data-hours="' + bookingState.hours + '" data-price="' + priceRs + '" data-label="' + escapeHtml(bookingState.timeLabel) + '">' + escapeHtml(bookingState.timeLabel) + '</button>';
+        }
+        const firstSlot = document.querySelector('#slotOptions .choice-btn');
+        if (firstSlot) selectSlot(firstSlot);
+      }, 40);
     }
 
+    /* PLAYCLOUD STORE */
     const STORE_ITEMS = [
-      { id: 'free15', name: '⏱️ FREE 15 Min Extra', desc: 'Agli booking par 15 Min muft', cost: 150, rewardType: 'coupon', val: 'FREE 15 Min' },
-      { id: 'free30', name: '🎮 FREE 30 Min Play', desc: 'Kisi bhi game par 30 Min free', cost: 300, rewardType: 'coupon', val: 'FREE 30 Min' },
-      { id: 'disc15', name: '💸 15% OFF Coupon', desc: 'Agli booking par 15% discount', cost: 200, rewardType: 'coupon', val: '15% OFF' },
-      { id: 'free60', name: '👑 FREE 1 Hour VIP', desc: 'Full 1 Hour cloud gaming free', cost: 550, rewardType: 'coupon', val: 'FREE 1 Hour' }
+      { id: 'free_30m', title: '⏱️ FREE 30 MIN GAMING', cost: 200, desc: '30 Minute Free Cloud Session', badge: 'POPULAR' },
+      { id: 'free_1h', title: '🔥 FREE 1 HOUR GAMING', cost: 400, desc: '1 Ghanta Full 4K 60 FPS Session', badge: 'BEST VALUE' },
+      { id: 'disc_20', title: '🎟️ 20% DISCOUNT COUPON', cost: 150, desc: 'Agli Booking par 20% OFF', badge: 'COUPON' },
+      { id: 'vip_gold', title: '👑 VIP GOLD BADGE', cost: 500, desc: 'Profile aur Leaderboard par Gold Crown', badge: 'VIP' }
     ];
+
+    function getStoreInventory(userId) {
+      const map = readStore('pcpk_store_inv_v1', {});
+      return Array.isArray(map[userId]) ? map[userId] : [];
+    }
+
+    function redeemStoreItem(itemId) {
+      const user = getCurrentUser();
+      if (!user) {
+        showToast('Store use karne ke liye pehle Login karo!');
+        openAuthModal('login');
+        return;
+      }
+      const item = STORE_ITEMS.find(x => x.id === itemId);
+      if (!item) return;
+      const st = getUserStats(user);
+      if (st.points < item.cost) {
+        showToast('Points kam hain! Tumhare paas ' + st.points + ' Pts hain, ' + item.cost + ' Pts chahiye.');
+        return;
+      }
+      const bonusMap = readStore('pcpk_spin_pts_v1', {});
+      bonusMap[user.id] = (Number(bonusMap[user.id]) || 0) - item.cost;
+      writeStore('pcpk_spin_pts_v1', bonusMap);
+
+      const invMap = readStore('pcpk_store_inv_v1', {});
+      const list = Array.isArray(invMap[user.id]) ? invMap[user.id] : [];
+      list.unshift({
+        id: item.id,
+        title: item.title,
+        cost: item.cost,
+        date: new Date().toLocaleDateString('en-PK')
+      });
+      invMap[user.id] = list;
+      writeStore('pcpk_store_inv_v1', invMap);
+
+      if (item.id === 'vip_gold') {
+        const users = getUsers();
+        const u = users.find(x => x.id === user.id);
+        if (u) {
+          u.vipGold = true;
+          writeStore(STORAGE_KEYS.USERS, users);
+        }
+      }
+      fireFullConfetti();
+      showToast('🎉 Redeem Ho Gaya: ' + item.title + '!');
+      renderAll();
+    }
 
     function renderStore() {
       const box = document.getElementById('storeContent');
       const badge = document.getElementById('storePointsBadge');
       if (!box) return;
       const user = getCurrentUser();
-      const pts = user && !user.isGuest ? (user.points || 0) : 0;
+      const pts = user ? getUserStats(user).points : 0;
       if (badge) badge.textContent = pts + ' Pts';
 
-      if (!user || user.isGuest) {
-        box.innerHTML = '<div class="glass-card" style="padding:26px;text-align:center;"><p style="margin-bottom:14px;font-weight:700;">Points se khareedne ke liye apna Account Login / Join karo</p><button type="button" class="btn" onclick="openAuthModal(\'join\')">JOIN FREE</button></div>';
-        return;
+      const cardsHtml = STORE_ITEMS.map(item => {
+        const canBuy = user && pts >= item.cost;
+        return (
+          '<div class="glass-card store-card">' +
+            '<span class="discount-offer-pill">' + escapeHtml(item.badge) + '</span>' +
+            '<div style="font-weight:900;font-size:1.05rem;">' + escapeHtml(item.title) + '</div>' +
+            '<div style="color:var(--muted);font-size:0.86rem;">' + escapeHtml(item.desc) + '</div>' +
+            '<div class="pass-price">' + item.cost + ' Points</div>' +
+            '<button type="button" class="btn btn-sm" ' + (user && !canBuy ? 'style="opacity:0.65;"' : '') + ' onclick="redeemStoreItem(\'' + escapeJs(item.id) + '\')">REDEEM NOW</button>' +
+          '</div>'
+        );
+      }).join('');
+
+      let invHtml = '';
+      if (user) {
+        const inv = getStoreInventory(user.id);
+        if (inv.length) {
+          invHtml =
+            '<div class="glass-card" style="padding:18px;margin-top:18px;">' +
+              '<h3 style="margin-bottom:10px;font-size:1rem;">🎁 TUMHARE REDEEMED REWARDS</h3>' +
+              inv.map(r => '<div style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.1);font-size:0.9rem;">✅ <strong>' + escapeHtml(r.title) + '</strong> &mdash; ' + escapeHtml(r.date) + '</div>').join('') +
+            '</div>';
+        }
       }
 
       box.innerHTML =
-        '<div class="store-grid">' +
-        STORE_ITEMS.map(item =>
-          '<div class="glass-card store-card">' +
-            '<div style="font-weight:800;font-size:1.05rem;">' + escapeHtml(item.name) + '</div>' +
-            '<div style="color:var(--muted);font-size:0.86rem;">' + escapeHtml(item.desc) + '</div>' +
-            '<div class="pass-price" style="font-size:1.2rem;">' + item.cost + ' Pts</div>' +
-            '<button type="button" class="btn btn-sm" data-item-id="' + escapeHtml(item.id) + '" onclick="buyStoreItem(this.getAttribute(\'data-item-id\'))">REDEEM</button>' +
-          '</div>'
-        ).join('') +
-        '</div>';
+        (!user ? '<div class="glass-card" style="padding:14px;margin-bottom:14px;text-align:center;">Login karo aur apne Points se Free Gaming Time &amp; Coupons khareedo!</div>' : '') +
+        '<div class="store-grid">' + cardsHtml + '</div>' +
+        invHtml;
     }
-
-    function buyStoreItem(itemId) {
-      const user = getCurrentUser();
-      if (!user || user.isGuest) return;
-      const item = STORE_ITEMS.find(x => x.id === itemId);
-      if (!item) return;
-      if ((user.points || 0) < item.cost) {
-        showToast('Points kam hain! Is reward ke liye ' + item.cost + ' Pts chahiye.');
-        return;
-      }
-      const users = getUsers();
-      const u = users.find(x => x.id === user.id);
-      if (!u) return;
-      u.points = (u.points || 0) - item.cost;
-      u.storeRewards = u.storeRewards || [];
-      u.storeRewards.push({ name: item.val, at: Date.now() });
-      writeStore(STORAGE_KEYS.USERS, users);
-      if (typeof firePurpleOrangeConfetti === 'function') firePurpleOrangeConfetti(60);
-      showToast('Mubarak! ' + item.name + ' aapke account mein add ho gaya!');
-      renderAll();
-    }
-
-    applyEventThemeAndBanner();
-    setInterval(applyEventThemeAndBanner, 1000);
 
   </script>
 </body>
 </html>
-<!-- FILE COMPLETE -->
