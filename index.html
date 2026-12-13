@@ -2217,41 +2217,14 @@
     const CLOUD_HOST_ID = '1575883278';
     let liveSunshineAppsCache = [];
 
-    const GAME_EXE_PATHS = {
-      'gta 5': 'D:\\Games\\GTA V\\GTA5.exe',
-      'fifa 19': 'D:\\Games\\FIFA 19\\FIFA19.exe',
-      'fifa 18': 'D:\\Games\\FIFA 18\\FIFA18.exe',
-      'fifa 17': 'D:\\Games\\FIFA 17\\FIFA17.exe',
-      'fifa 16': 'D:\\Games\\FIFA 16\\FIFA16.exe',
-      'fifa 14': 'D:\\Games\\FIFA 14\\fifa14.exe',
-      'tekken 8': 'D:\\Games\\Tekken 8\\TEKKEN 8.exe',
-      'tekken 7': 'D:\\Games\\Tekken 7\\TekkenGame.exe',
-      'red dead redemption 2': 'D:\\Games\\Red Dead Redemption 2\\RDR2.exe',
-      'cyberpunk 2077': 'D:\\Games\\Cyberpunk 2077\\bin\\x64\\Cyberpunk2077.exe',
-      'spider-man': 'D:\\Games\\Spider-Man\\Spider-Man.exe',
-      'god of war': 'D:\\Games\\God of War\\GoW.exe',
-      'elden ring': 'D:\\Games\\Elden Ring\\eldenring.exe',
-      'forza horizon 5': 'D:\\Games\\Forza Horizon 5\\ForzaHorizon5.exe',
-      'fortnite': 'D:\\Games\\Fortnite\\FortniteClient-Win64-Shipping.exe',
-      'valorant': 'D:\\Games\\Valorant\\VALORANT.exe',
-      'pubg': 'D:\\Games\\PUBG\\TslGame.exe',
-      'cs2': 'D:\\Games\\CS2\\cs2.exe',
-      'cricket 24': 'D:\\Games\\Cricket 24\\Cricket24.exe',
-      'mortal kombat 1': 'D:\\Games\\Mortal Kombat 1\\MK12.exe',
-      'wwe 2k24': 'D:\\Games\\WWE 2K24\\WWE2K24_x64.exe',
-      'rocket league': 'D:\\Games\\Rocket League\\RocketLeague.exe',
-      'minecraft': 'D:\\Games\\Minecraft\\Minecraft.exe',
-      'it takes two': 'D:\\Games\\It Takes Two\\ItTakesTwo.exe',
-      'a way out': 'D:\\Games\\A Way Out\\AWayOut.exe'
+    // Tumhari server se nikali gayi exact App IDs (bina CORS ke bhi 100% chalengi)
+    const DIRECT_APP_IDS = {
+      'fortnite': '1474468720',
+      'gta v': '239787045',
+      'gta 5': '239787045',
+      'rocket league': '609899051',
+      'valorant': '1656559006'
     };
-
-    function getGameExePath(gameName) {
-      const clean = String(gameName || '').replace(/\(free trail\)/gi, '').trim();
-      const key = clean.toLowerCase();
-      if (GAME_EXE_PATHS[key]) return GAME_EXE_PATHS[key];
-      const exeName = clean.replace(/[^A-Za-z0-9]/g, '') + '.exe';
-      return 'D:\\Games\\' + clean + '\\' + exeName;
-    }
 
     function getAutoStreamResolution() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -2270,37 +2243,15 @@
       return { width: w, height: h };
     }
 
-    function isDesktopApp(app) {
-      const label = String((app && (app.name || app.title || app.cmd)) || '').toLowerCase();
-      return /\bdesktop\b|mstsc|explorer\.exe/.test(label);
-    }
-
-    // Automatic sync of installed games from Sunshine (Desktop excluded, .exe & name matched)
+    // Nayi games add karne par automatic fetch bhi karega (exact host_id route ke saath)
     async function syncSunshineApps() {
-      const endpoints = [
-        `${CLOUD_SERVER_ORIGIN}/api/host/apps?hostId=${CLOUD_HOST_ID}`,
-        `${CLOUD_SERVER_ORIGIN}/api/apps?hostId=${CLOUD_HOST_ID}`,
-        `${CLOUD_SERVER_ORIGIN}/api/hosts`
-      ];
-      for (const ep of endpoints) {
-        try {
-          const res = await fetch(ep);
-          if (!res.ok) continue;
+      try {
+        const res = await fetch(`${CLOUD_SERVER_ORIGIN}/api/apps?host_id=${CLOUD_HOST_ID}`);
+        if (res.ok) {
           const data = await res.json();
-          let rawApps = [];
-          if (Array.isArray(data)) {
-            const hostObj = data.find(h => String(h.id || h.hostId) === CLOUD_HOST_ID);
-            if (hostObj && Array.isArray(hostObj.apps)) rawApps = hostObj.apps;
-            else if (data.length && (data[0].name || data[0].title)) rawApps = data;
-          } else if (data && Array.isArray(data.apps)) {
-            rawApps = data.apps;
-          }
-          if (rawApps.length) {
-            liveSunshineAppsCache = rawApps.filter(a => !isDesktopApp(a));
-            return liveSunshineAppsCache;
-          }
-        } catch (e) {}
-      }
+          liveSunshineAppsCache = Array.isArray(data) ? data : (data.apps || []);
+        }
+      } catch (e) {}
       return liveSunshineAppsCache;
     }
 
@@ -2317,49 +2268,37 @@
     }
 
     async function resolveDirectStreamUrl(gameName) {
-      const cleanName = String(gameName || '').replace(/\(free trail\)/gi, '').trim();
-      const exePath = getGameExePath(cleanName);
-      const exeBase = exePath.split('\\').pop().toLowerCase().replace(/\.exe$/, '');
-      const apps = await syncSunshineApps();
-      const target = normalizeGameTitle(cleanName);
-      const rawTarget = cleanName.toLowerCase().replace(/[^a-z0-9]/g, '');
+      const cleanName = String(gameName || '').replace(/\(free trail\)/gi, '').trim().toLowerCase();
 
-      const matched = apps.find(app => {
-        if (isDesktopApp(app)) return false;
-        const rawApp = String(app.name || app.title || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-        const normApp = normalizeGameTitle(app.name || app.title || '');
-        const cmdStr = String(app.cmd || app.exe || '').toLowerCase();
-        if (cmdStr && cmdStr.includes(exeBase)) return true;
-        if (!rawApp && !normApp) return false;
-        return (
-          rawApp === rawTarget ||
-          normApp === target ||
-          rawApp.includes(rawTarget) ||
-          rawTarget.includes(rawApp) ||
-          normApp.includes(target) ||
-          target.includes(normApp)
-        );
-      });
-
-      const res = getAutoStreamResolution();
-      const params = new URLSearchParams({
-        hostId: CLOUD_HOST_ID,
-        app: cleanName,
-        exe: exePath,
-        width: String(res.width),
-        height: String(res.height),
-        fps: '60',
-        stretchVideo: 'true',
-        stretch: 'true',
-        fullscreen: 'true',
-        autoLaunch: '1',
-        hideMenu: '1'
-      });
-      if (matched) {
-        const resolvedId = matched.id || matched.appId || matched.app_id;
-        if (resolvedId) params.set('appId', String(resolvedId));
+      // 1. Direct App ID se seedha stream.html kholein (Zero PC/Menu access, zero error)
+      if (DIRECT_APP_IDS[cleanName]) {
+        return `${CLOUD_SERVER_ORIGIN}/stream.html?hostId=${CLOUD_HOST_ID}&appId=${encodeURIComponent(DIRECT_APP_IDS[cleanName])}`;
       }
-      return `${CLOUD_SERVER_ORIGIN}/stream.html?${params.toString()}`;
+
+      // 2. Normalized match check in DIRECT_APP_IDS
+      const target = normalizeGameTitle(gameName);
+      for (const [k, v] of Object.entries(DIRECT_APP_IDS)) {
+        const normKey = normalizeGameTitle(k);
+        if (normKey && (normKey === target || normKey.includes(target) || target.includes(normKey))) {
+          return `${CLOUD_SERVER_ORIGIN}/stream.html?hostId=${CLOUD_HOST_ID}&appId=${encodeURIComponent(v)}`;
+        }
+      }
+
+      // 3. Live API fallback (/api/apps?host_id=1575883278)
+      const apps = await syncSunshineApps();
+      const matched = apps.find(app => {
+        const normApp = normalizeGameTitle(app.title || app.name || '');
+        return normApp && (normApp === target || normApp.includes(target) || target.includes(normApp));
+      });
+
+      const appId = matched ? (matched.app_id ?? matched.id ?? matched.appId) : '';
+      if (appId !== '' && appId !== undefined) {
+        return `${CLOUD_SERVER_ORIGIN}/stream.html?hostId=${CLOUD_HOST_ID}&appId=${encodeURIComponent(appId)}`;
+      }
+
+      // 4. Agar game server par nahi hai to PC/Menu kholne ke bajaye rok dein
+      showToast('Yeh game abhi server par add nahi hai!');
+      return 'about:blank';
     }
 
     syncSunshineApps();
@@ -3768,7 +3707,6 @@
       const gameObj = getGames().find(g => g.name.toLowerCase() === String(booking.game || '').toLowerCase());
       const coverUrl = gameObj ? (gameObj.photo || coverCache[gameObj.id] || gameObj.image || '') : '';
       const autoRes = getAutoStreamResolution();
-      const exePath = getGameExePath(booking.game);
 
       titleEl.textContent = booking.isTrial ? (booking.game + ' — 🎁 FREE TRAIL') : (booking.game + ' — PLAYCLOUD LAUNCHER');
       bodyEl.innerHTML =
