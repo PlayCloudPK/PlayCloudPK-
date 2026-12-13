@@ -1463,7 +1463,8 @@
       pointer-events: none;
       z-index: 0;
     }
-    .playit-stream-iframe {
+    .playit-stream-iframe,
+    .playcloud-native-video {
       position: absolute;
       inset: 0;
       width: 100% !important;
@@ -1472,6 +1473,24 @@
       z-index: 3;
       background: #000;
       object-fit: fill;
+    }
+    .pc-live-hud {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      z-index: 12;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(8, 0, 15, 0.72);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #86EFAC;
+      pointer-events: none;
     }
     .ps-overlay-wrap {
       position: relative;
@@ -2211,20 +2230,18 @@
 
   <script>
     // ============================================================
-    // PLAYCLOUD EMBEDDED STREAM CONFIG (NO MANUAL APP ID, NO DESKTOP, AUTO RES + STRETCH)
+    // PLAYCLOUD ENTERPRISE WEBRTC ENGINE CONFIG (CLOUDFLARE TUNNEL + AUTO GAMES)
     // ============================================================
-    const CLOUD_SERVER_ORIGIN = 'https://papu.tailf57b24.ts.net';
-    const CLOUD_HOST_ID = '1575883278';
-    let liveSunshineAppsCache = [];
+    let CLOUD_SERVER_ORIGIN = localStorage.getItem('pcpk_cloud_url_v1') || 'https://together-marble-summer-suggest.trycloudflare.com';
+    let liveEnterpriseGamesCache = [];
 
-    // Tumhari server se nikali gayi exact App IDs (bina CORS ke bhi 100% chalengi)
-    const DIRECT_APP_IDS = {
-      'fortnite': '1474468720',
-      'gta v': '239787045',
-      'gta 5': '239787045',
-      'rocket league': '609899051',
-      'valorant': '1656559006'
-    };
+    function setCloudServerUrl(newUrl) {
+      const clean = String(newUrl || '').trim().replace(/\/+$/, '');
+      if (!clean) return;
+      CLOUD_SERVER_ORIGIN = clean;
+      try { localStorage.setItem('pcpk_cloud_url_v1', clean); } catch (e) {}
+      syncEnterpriseGames();
+    }
 
     function getAutoStreamResolution() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -2243,22 +2260,25 @@
       return { width: w, height: h };
     }
 
-    // Nayi games add karne par automatic fetch bhi karega (exact host_id route ke saath)
-    async function syncSunshineApps() {
+    async function syncEnterpriseGames() {
       try {
-        const res = await fetch(`${CLOUD_SERVER_ORIGIN}/api/apps?host_id=${CLOUD_HOST_ID}`);
+        const res = await fetch(`${CLOUD_SERVER_ORIGIN}/api/games`, { cache: 'no-store' });
         if (res.ok) {
           const data = await res.json();
-          liveSunshineAppsCache = Array.isArray(data) ? data : (data.apps || []);
+          liveEnterpriseGamesCache = Array.isArray(data) ? data : (data.games || []);
+          if (liveEnterpriseGamesCache.length && typeof renderGames === 'function') {
+            renderGames();
+          }
         }
       } catch (e) {}
-      return liveSunshineAppsCache;
+      return liveEnterpriseGamesCache;
     }
 
     function normalizeGameTitle(str) {
       return String(str || '')
         .toLowerCase()
         .replace(/\(free trail\)/g, '')
+        .replace(/legacy/g, '')
         .replace(/\b5\b/g, 'v')
         .replace(/\b4\b/g, 'iv')
         .replace(/\b3\b/g, 'iii')
@@ -2267,41 +2287,7 @@
         .replace(/[^a-z0-9]/g, '');
     }
 
-    async function resolveDirectStreamUrl(gameName) {
-      const cleanName = String(gameName || '').replace(/\(free trail\)/gi, '').trim().toLowerCase();
-
-      // 1. Direct App ID se seedha stream.html kholein (Zero PC/Menu access, zero error)
-      if (DIRECT_APP_IDS[cleanName]) {
-        return `${CLOUD_SERVER_ORIGIN}/stream.html?hostId=${CLOUD_HOST_ID}&appId=${encodeURIComponent(DIRECT_APP_IDS[cleanName])}`;
-      }
-
-      // 2. Normalized match check in DIRECT_APP_IDS
-      const target = normalizeGameTitle(gameName);
-      for (const [k, v] of Object.entries(DIRECT_APP_IDS)) {
-        const normKey = normalizeGameTitle(k);
-        if (normKey && (normKey === target || normKey.includes(target) || target.includes(normKey))) {
-          return `${CLOUD_SERVER_ORIGIN}/stream.html?hostId=${CLOUD_HOST_ID}&appId=${encodeURIComponent(v)}`;
-        }
-      }
-
-      // 3. Live API fallback (/api/apps?host_id=1575883278)
-      const apps = await syncSunshineApps();
-      const matched = apps.find(app => {
-        const normApp = normalizeGameTitle(app.title || app.name || '');
-        return normApp && (normApp === target || normApp.includes(target) || target.includes(normApp));
-      });
-
-      const appId = matched ? (matched.app_id ?? matched.id ?? matched.appId) : '';
-      if (appId !== '' && appId !== undefined) {
-        return `${CLOUD_SERVER_ORIGIN}/stream.html?hostId=${CLOUD_HOST_ID}&appId=${encodeURIComponent(appId)}`;
-      }
-
-      // 4. Agar game server par nahi hai to PC/Menu kholne ke bajaye rok dein
-      showToast('Yeh game abhi server par add nahi hai!');
-      return 'about:blank';
-    }
-
-    syncSunshineApps();
+    syncEnterpriseGames();
 
     const STORAGE_KEYS = {
       USERS: 'pcpk_users_v3',
@@ -3694,13 +3680,220 @@
       }
     }
 
+    let activePcPeer = null;
+    let activePcControlChannel = null;
+    let activePcPollTimer = null;
+    let activePcStatsTimer = null;
+    let activePcGamepadRaf = null;
+    let activePcSessionId = null;
+
+    function sendPcControlPayload(payload) {
+      if (activePcControlChannel && activePcControlChannel.readyState === 'open') {
+        try {
+          activePcControlChannel.send(JSON.stringify(payload));
+        } catch (e) {}
+      }
+    }
+
+    function startHardwareGamepadLoop() {
+      if (activePcGamepadRaf) cancelAnimationFrame(activePcGamepadRaf);
+      const loop = () => {
+        const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+        const gp = pads && (pads[0] || pads[1] || pads[2] || pads[3]);
+        if (gp && activePcControlChannel && activePcControlChannel.readyState === 'open') {
+          sendPcControlPayload({
+            type: 'gamepad',
+            buttons: Array.from(gp.buttons).map(b => (b && b.pressed) ? 1 : 0),
+            axes: Array.from(gp.axes).map(a => Math.abs(a) < 0.08 ? 0 : Number(a.toFixed(3)))
+          });
+        }
+        activePcGamepadRaf = requestAnimationFrame(loop);
+      };
+      activePcGamepadRaf = requestAnimationFrame(loop);
+    }
+
+    function bindPcKeyboardAndMouse(videoEl) {
+      if (!videoEl) return;
+      const onKeyDown = (e) => {
+        if (!document.getElementById('playerModal').classList.contains('open')) return;
+        sendPcControlPayload({ type: 'keydown', code: e.code, key: e.key });
+      };
+      const onKeyUp = (e) => {
+        if (!document.getElementById('playerModal').classList.contains('open')) return;
+        sendPcControlPayload({ type: 'keyup', code: e.code, key: e.key });
+      };
+      window.addEventListener('keydown', onKeyDown);
+      window.addEventListener('keyup', onKeyUp);
+      videoEl._cleanupKeys = () => {
+        window.removeEventListener('keydown', onKeyDown);
+        window.removeEventListener('keyup', onKeyUp);
+      };
+
+      videoEl.addEventListener('click', () => {
+        if (videoEl.requestPointerLock) {
+          try { videoEl.requestPointerLock(); } catch (e) {}
+        }
+      });
+      videoEl.addEventListener('mousemove', (e) => {
+        if (document.pointerLockElement === videoEl) {
+          sendPcControlPayload({ type: 'mousemove', dx: e.movementX, dy: e.movementY });
+        } else {
+          const rect = videoEl.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            sendPcControlPayload({
+              type: 'mouseabs',
+              x: Number(((e.clientX - rect.left) / rect.width).toFixed(4)),
+              y: Number(((e.clientY - rect.top) / rect.height).toFixed(4))
+            });
+          }
+        }
+      });
+      videoEl.addEventListener('mousedown', (e) => {
+        sendPcControlPayload({ type: 'mousedown', button: e.button });
+      });
+      videoEl.addEventListener('mouseup', (e) => {
+        sendPcControlPayload({ type: 'mouseup', button: e.button });
+      });
+      videoEl.addEventListener('wheel', (e) => {
+        sendPcControlPayload({ type: 'wheel', dy: e.deltaY });
+      }, { passive: true });
+    }
+
+    async function connectEnterpriseWebRTC(booking, autoRes) {
+      const pFill = document.getElementById('launcherProgressFill');
+      const pStatus = document.getElementById('gameScreenStatus');
+      const videoEl = document.getElementById('playcloudNativeVideo');
+      const hudEl = document.getElementById('pcLiveHud');
+
+      try {
+        if (pFill) pFill.style.width = '40%';
+        if (pStatus) pStatus.textContent = 'PlayCloud Server se connect ho raha hai...';
+
+        const games = await syncEnterpriseGames();
+        const target = normalizeGameTitle(booking.game);
+        const matched = games.find(g => {
+          const n = normalizeGameTitle(g.name || g.title || g.id || '');
+          return n && (n === target || n.includes(target) || target.includes(n));
+        });
+        const gameId = matched ? (matched.id || matched.name) : String(booking.game || '').replace(/\(free trail\)/gi, '').trim();
+
+        const startRes = await fetch(`${CLOUD_SERVER_ORIGIN}/api/session/start`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            game: gameId,
+            user: booking.userName || 'Player',
+            width: autoRes.width,
+            height: autoRes.height
+          })
+        });
+        const startData = await startRes.json();
+
+        if (startData.status === 'queued') {
+          if (pFill) pFill.style.width = '55%';
+          if (pStatus) pStatus.textContent = `⏳ Queue Position #${startData.position || 1} — Server free hote hi auto start hoga...`;
+          activePcPollTimer = setTimeout(() => connectEnterpriseWebRTC(booking, autoRes), 3000);
+          return;
+        }
+
+        if (!startRes.ok && startData.error) {
+          throw new Error(startData.error);
+        }
+
+        activePcSessionId = startData.session_id || 'default';
+        if (pFill) pFill.style.width = '75%';
+        if (pStatus) pStatus.textContent = 'WebRTC 60 FPS Video + Audio Stream ban raha hai...';
+
+        const pc = new RTCPeerConnection({
+          iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]
+        });
+        activePcPeer = pc;
+
+        pc.addTransceiver('video', { direction: 'recvonly' });
+        pc.addTransceiver('audio', { direction: 'recvonly' });
+
+        const dc = pc.createDataChannel('controls', { ordered: false, maxRetransmits: 0 });
+        activePcControlChannel = dc;
+        dc.onopen = () => {
+          startHardwareGamepadLoop();
+        };
+
+        pc.ontrack = (event) => {
+          if (videoEl && event.streams && event.streams[0]) {
+            videoEl.srcObject = event.streams[0];
+            videoEl.play().catch(() => {});
+            const bg = document.getElementById('game-screen');
+            if (bg) bg.style.display = 'none';
+            if (pFill) pFill.style.width = '100%';
+          }
+        };
+
+        const offer = await pc.createOffer();
+        await pc.setLocalDescription(offer);
+
+        await new Promise((resolve) => {
+          if (pc.iceGatheringState === 'complete') return resolve();
+          const check = () => {
+            if (pc.iceGatheringState === 'complete') {
+              pc.removeEventListener('icegatheringstatechange', check);
+              resolve();
+            }
+          };
+          pc.addEventListener('icegatheringstatechange', check);
+          setTimeout(resolve, 1800);
+        });
+
+        const offerRes = await fetch(`${CLOUD_SERVER_ORIGIN}/api/webrtc/offer`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            sdp: pc.localDescription.sdp,
+            type: pc.localDescription.type,
+            game: gameId,
+            width: autoRes.width,
+            height: autoRes.height
+          })
+        });
+
+        if (!offerRes.ok) {
+          throw new Error('WebRTC Offer failed (' + offerRes.status + ')');
+        }
+        const answer = await offerRes.json();
+        await pc.setRemoteDescription(new RTCSessionDescription(answer));
+
+        if (activePcStatsTimer) clearInterval(activePcStatsTimer);
+        activePcStatsTimer = setInterval(async () => {
+          if (!activePcPeer || !hudEl) return;
+          try {
+            const stats = await activePcPeer.getStats();
+            let fps = 60;
+            let rttMs = 12;
+            stats.forEach(report => {
+              if (report.type === 'inbound-rtp' && report.kind === 'video' && report.framesPerSecond) {
+                fps = Math.round(report.framesPerSecond);
+              }
+              if (report.type === 'candidate-pair' && report.state === 'succeeded' && report.currentRoundTripTime) {
+                rttMs = Math.round(report.currentRoundTripTime * 1000);
+              }
+            });
+            hudEl.textContent = `🟢 LIVE • ${fps} FPS • ${rttMs}ms`;
+          } catch (e) {}
+        }, 1500);
+
+      } catch (err) {
+        if (pStatus) {
+          pStatus.innerHTML = '⚠️ Server se connect nahi ho saka: ' + escapeHtml(err.message || 'Offline') + '<br><span style="font-size:0.78rem;color:#FDE047;">Check karo ke PC par playcloud_engine.py aur Cloudflare Tunnel chal raha hai!</span>';
+        }
+      }
+    }
+
     async function openPlayerModal(booking) {
-      const mode = booking.gameMode || getGamePlayMode(booking.game);
       const titleEl = document.getElementById('playerModalTitle');
       const bodyEl = document.getElementById('playerModalBody');
       const rotateBtn = document.getElementById('rotateStreamBtn');
       if (turnTimerInterval) clearInterval(turnTimerInterval);
       if (streamCountdownInterval) clearInterval(streamCountdownInterval);
+      cleanupEnterpriseWebRTC();
 
       const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 900;
       if (rotateBtn) rotateBtn.style.display = isMobile ? 'inline-flex' : 'none';
@@ -3708,27 +3901,28 @@
       const coverUrl = gameObj ? (gameObj.photo || coverCache[gameObj.id] || gameObj.image || '') : '';
       const autoRes = getAutoStreamResolution();
 
-      titleEl.textContent = booking.isTrial ? (booking.game + ' — 🎁 FREE TRAIL') : (booking.game + ' — PLAYCLOUD LAUNCHER');
+      titleEl.textContent = booking.isTrial ? (booking.game + ' — 🎁 FREE TRAIL') : (booking.game + ' — PLAYCLOUD LIVE');
       bodyEl.innerHTML =
         '<div class="ps-overlay-wrap" oncontextmenu="return false;">' +
           (coverUrl ? '<img class="ps-game-cover-bg" src="' + escapeHtml(coverUrl) + '" alt="' + escapeHtml(booking.game) + '" referrerpolicy="no-referrer" />' : '') +
+          '<div class="pc-live-hud" id="pcLiveHud">🟢 LIVE • 60 FPS • 12ms</div>' +
           '<div id="game-screen" class="launcher-card">' +
             (coverUrl ? '<img class="launcher-cover" src="' + escapeHtml(coverUrl) + '" alt="' + escapeHtml(booking.game) + '" referrerpolicy="no-referrer" />' : '<div style="font-size:2.8rem;margin-bottom:8px;">🎮</div>') +
             '<div style="font-family:Orbitron,sans-serif;font-weight:900;font-size:1.15rem;color:#FFF;">' + escapeHtml(booking.game) + '</div>' +
-            '<div style="font-size:0.82rem;color:#FDE047;font-weight:700;margin-top:4px;">Auto Resolution: ' + autoRes.width + '×' + autoRes.height + ' • Stretch Video ON</div>' +
+            '<div style="font-size:0.82rem;color:#FDE047;font-weight:700;margin-top:4px;">Direct WebRTC Stream • ' + autoRes.width + '×' + autoRes.height + ' • 60 FPS</div>' +
             '<div class="launcher-progress-bar"><div class="launcher-progress-fill" id="launcherProgressFill"></div></div>' +
-            '<div id="gameScreenStatus" style="font-weight:700;font-size:0.92rem;color:#E2D9F3;">PlayCloud Launcher tayyar ho raha hai...</div>' +
-            '<div style="font-size:0.74rem;color:rgba(255,255,255,0.55);margin-top:6px;">Sirf ' + escapeHtml(booking.game) + ' launch ho rahi hai (No Desktop Access)</div>' +
+            '<div id="gameScreenStatus" style="font-weight:700;font-size:0.92rem;color:#E2D9F3;">PlayCloud Enterprise Engine se connect ho raha hai...</div>' +
+            '<div style="font-size:0.74rem;color:rgba(255,255,255,0.55);margin-top:6px;">No Sunshine • No Tailscale • Direct Browser Stream</div>' +
           '</div>' +
-          '<iframe id="directCloudFrame" class="playit-stream-iframe" src="about:blank" onload="onPlayitStreamLoad(this)" title="PlayCloud Game Stream" allow="autoplay; fullscreen; gamepad; microphone; camera; clipboard-read; clipboard-write; pointer-lock" allowfullscreen referrerpolicy="no-referrer"></iframe>' +
+          '<video id="playcloudNativeVideo" class="playcloud-native-video" autoplay playsinline></video>' +
           buildMobileTouchControllerHtml(booking.game) +
         '</div>';
 
       const modal = document.getElementById('playerModal');
       modal.classList.add('open', 'is-fullscreen');
       initMobileTouchController(booking.game);
+      bindPcKeyboardAndMouse(document.getElementById('playcloudNativeVideo'));
 
-      // Always force Full Screen on Mobile & PC
       try {
         if (modal.requestFullscreen) modal.requestFullscreen().catch(() => {});
         else if (modal.webkitRequestFullscreen) modal.webkitRequestFullscreen();
@@ -3737,20 +3931,9 @@
         }
       } catch (e) {}
 
-      const pFill = document.getElementById('launcherProgressFill');
-      const pStatus = document.getElementById('gameScreenStatus');
-      setTimeout(() => { if (pFill) pFill.style.width = '65%'; if (pStatus) pStatus.textContent = 'Game (.exe) direct launch ho rahi hai...'; }, 350);
-
       if (window.pcpkFirebase) window.pcpkFirebase.log('game_stream_opened', { game: booking.game, is_trial: Boolean(booking.isTrial) });
-      const directUrl = await resolveDirectStreamUrl(booking.game);
-      if (pFill) pFill.style.width = '92%';
-      if (pStatus) pStatus.textContent = 'Full Screen & Stretch Video connect ho raha hai...';
-
-      const frame = document.getElementById('directCloudFrame');
-      if (frame) {
-        frame.setAttribute('data-res', autoRes.width + 'x' + autoRes.height);
-        frame.src = directUrl;
-      }
+      window._lastActiveBooking = booking;
+      connectEnterpriseWebRTC(booking, autoRes);
 
       const tickStreamTimer = () => {
         const timerEl = document.getElementById('streamCountdownTimer');
@@ -3763,6 +3946,7 @@
           clearInterval(streamCountdownInterval);
           const remLive = getLiveSessions().filter(s => s.userId !== booking.userId);
           writeStore(STORAGE_KEYS.LIVE_SESSIONS, remLive);
+          cleanupEnterpriseWebRTC();
           renderAll();
           if (booking.isTrial) {
             bodyEl.innerHTML =
@@ -3770,7 +3954,7 @@
                 '<div style="font-size:2.4rem;margin-bottom:10px;">⏰</div>' +
                 '<h3 class="font-orbitron" style="color:#FDE68A;margin-bottom:10px;">Trail Khatam!</h3>' +
                 '<p style="font-size:1.05rem;font-weight:700;margin-bottom:18px;">Ab Booking Karo - 1 Ghanta Sirf 250 Rs</p>' +
-                '<button type="button" class="btn" onclick="closePlayerModal();openBookingModal(\'' + escapeJs(booking.game) + '\')">BOOK NOW</button>' +
+                '<button type="button" class="btn" onclick="closePlayerModal();openBookingModal('' + escapeJs(booking.game) + '')">BOOK NOW</button>' +
               '</div>';
           } else {
             showToast('Session time khatam ho gaya!');
@@ -3781,32 +3965,40 @@
       streamCountdownInterval = setInterval(tickStreamTimer, 1000);
     }
 
-    function onPlayitStreamLoad(iframeEl) {
-      if (!iframeEl || iframeEl.src === 'about:blank') return;
-      const bg = document.getElementById('game-screen');
-      if (bg) bg.style.display = 'none';
-      iframeEl.style.opacity = '1';
-      try {
-        iframeEl.focus();
-        const res = getAutoStreamResolution();
-        iframeEl.contentWindow.postMessage({
-          type: 'playcloud_stream_config',
-          width: res.width,
-          height: res.height,
-          stretchVideo: true,
-          fullscreen: true
-        }, CLOUD_SERVER_ORIGIN);
-      } catch (e) {}
-    }
-
-    function reloadPlayitStream() {
-      const fr = document.getElementById('directCloudFrame');
-      if (fr && fr.src !== 'about:blank') {
-        fr.src = fr.src;
-        showToast('Game reconnect ho rahi hai...');
+    function cleanupEnterpriseWebRTC() {
+      if (activePcPollTimer) { clearTimeout(activePcPollTimer); activePcPollTimer = null; }
+      if (activePcStatsTimer) { clearInterval(activePcStatsTimer); activePcStatsTimer = null; }
+      if (activePcGamepadRaf) { cancelAnimationFrame(activePcGamepadRaf); activePcGamepadRaf = null; }
+      const videoEl = document.getElementById('playcloudNativeVideo');
+      if (videoEl) {
+        if (videoEl._cleanupKeys) videoEl._cleanupKeys();
+        videoEl.srcObject = null;
+      }
+      if (activePcControlChannel) {
+        try { activePcControlChannel.close(); } catch (e) {}
+        activePcControlChannel = null;
+      }
+      if (activePcPeer) {
+        try { activePcPeer.close(); } catch (e) {}
+        activePcPeer = null;
+      }
+      if (activePcSessionId) {
+        fetch(`${CLOUD_SERVER_ORIGIN}/api/session/stop`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ session_id: activePcSessionId })
+        }).catch(() => {});
+        activePcSessionId = null;
       }
     }
 
+    function reloadPlayitStream() {
+      if (window._lastActiveBooking) {
+        cleanupEnterpriseWebRTC();
+        connectEnterpriseWebRTC(window._lastActiveBooking, getAutoStreamResolution());
+        showToast('WebRTC Stream reconnect ho raha hai...');
+      }
+    }
 
     // ============================================================
     // PROFESSIONAL MOBILE TOUCH CONTROLLER (PS5 / XBOX + GTA 5 AUTO)
@@ -3856,16 +4048,12 @@
     }
 
     function postGamepadInstant() {
-      const frame = document.getElementById('directCloudFrame');
-      if (!frame || !frame.contentWindow) return;
-      try {
-        frame.contentWindow.postMessage({
-          type: 'playcloud_gamepad',
-          buttons: virtualPadState.buttons.slice(),
-          axes: virtualPadState.axes.slice(),
-          ts: performance.now()
-        }, CLOUD_SERVER_ORIGIN);
-      } catch (e) {}
+      sendPcControlPayload({
+        type: 'gamepad',
+        buttons: virtualPadState.buttons.slice(),
+        axes: virtualPadState.axes.slice(),
+        ts: performance.now()
+      });
     }
 
     function setPadButton(btnIdx, isDown, el) {
@@ -3873,16 +4061,13 @@
       if (el) el.classList.toggle('pressed', isDown);
       postGamepadInstant();
       const map = BTN_KEY_MAP[btnIdx];
-      const frame = document.getElementById('directCloudFrame');
-      if (map && frame && frame.contentWindow) {
-        try {
-          frame.contentWindow.postMessage({
-            type: isDown ? 'playcloud_keydown' : 'playcloud_keyup',
-            code: map.code,
-            key: map.key,
-            button: btnIdx
-          }, CLOUD_SERVER_ORIGIN);
-        } catch (e) {}
+      if (map) {
+        sendPcControlPayload({
+          type: isDown ? 'keydown' : 'keyup',
+          code: map.code,
+          key: map.key,
+          button: btnIdx
+        });
       }
     }
 
@@ -4044,8 +4229,7 @@
     function closePlayerModal() {
       if (turnTimerInterval) clearInterval(turnTimerInterval);
       if (streamCountdownInterval) clearInterval(streamCountdownInterval);
-      const fr = document.getElementById('directCloudFrame');
-      if (fr) fr.src = 'about:blank';
+      cleanupEnterpriseWebRTC();
       const modal = document.getElementById('playerModal');
       modal.classList.remove('open', 'is-fullscreen');
       const box = document.getElementById('playerModalBox');
@@ -4370,8 +4554,15 @@
         : '<tr><td colspan="11">Koi Player match nahi hua</td></tr>';
 
       box.innerHTML =
-        '<div style="margin-bottom:16px;display:flex;justify-content:flex-end;">' +
-          '<button class="btn btn-outline btn-sm" onclick="lockAdmin()">LOCK ADMIN</button>' +
+        '<div class="glass-card" style="padding:14px 16px;margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">' +
+          '<div style="flex:1;min-width:240px;">' +
+            '<div style="font-size:0.78rem;color:#FDE047;font-weight:800;margin-bottom:4px;">🌐 CLOUDFLARE TUNNEL SERVER URL (Live Stream Link)</div>' +
+            '<input type="text" id="adminCloudUrlInput" class="input-field" value="' + escapeHtml(CLOUD_SERVER_ORIGIN) + '" placeholder="https://xxxx.trycloudflare.com" />' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;align-items:center;">' +
+            '<button class="btn btn-sm" onclick="setCloudServerUrl(document.getElementById(\'adminCloudUrlInput\').value);showToast(\'Cloud Tunnel Link Save Ho Gaya!\');">SAVE SERVER URL</button>' +
+            '<button class="btn btn-outline btn-sm" onclick="lockAdmin()">LOCK ADMIN</button>' +
+          '</div>' +
         '</div>' +
         '<div class="stats-grid" style="margin-bottom:20px;">' +
           '<div class="glass-card stat-card"><div class="stat-label">LIVE NOW</div><div style="font-size:0.95rem;">' + liveHtml + '</div></div>' +
