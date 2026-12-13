@@ -1500,6 +1500,173 @@
       pointer-events: none;
       z-index: 1;
     }
+
+    /* PROFESSIONAL MOBILE TOUCH CONTROLLER (PS5 / XBOX STYLE) */
+    :root {
+      --ctrl-scale: 1;
+    }
+    .mobile-ctrl-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      pointer-events: none;
+      display: none;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    /* Show ONLY on Mobile AND ONLY when Full Screen AND active */
+    @media (pointer: coarse), (max-width: 920px) {
+      #playerModal.is-fullscreen .mobile-ctrl-overlay.ctrl-active {
+        display: block;
+      }
+    }
+    /* Force hide on PC (fine pointer & wide screen) */
+    @media (hover: hover) and (pointer: fine) and (min-width: 921px) {
+      .mobile-ctrl-overlay {
+        display: none !important;
+      }
+      .mobile-only-ctrl-btn {
+        display: none !important;
+      }
+    }
+    .ctrl-btn {
+      pointer-events: auto;
+      opacity: 0.5;
+      background: rgba(15, 6, 32, 0.72);
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      color: #FFFFFF;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.05;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      transition: none;
+      cursor: pointer;
+    }
+    .ctrl-btn.pressed {
+      opacity: 0.88;
+      transform: scale(0.93);
+      border-color: #F97316;
+      box-shadow: 0 0 18px rgba(249, 115, 22, 0.8);
+    }
+    .ctrl-sub {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: calc(9px * var(--ctrl-scale));
+      font-weight: 700;
+      opacity: 0.9;
+      margin-top: 1px;
+      letter-spacing: 0.02em;
+    }
+    /* Top Bar: L1, SELECT, START, R1 */
+    .ctrl-top-left {
+      position: absolute;
+      top: 12px;
+      left: 16px;
+      display: flex;
+      gap: calc(10px * var(--ctrl-scale));
+      align-items: center;
+    }
+    .ctrl-top-right {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      display: flex;
+      gap: calc(10px * var(--ctrl-scale));
+      align-items: center;
+    }
+    .ctrl-bumper {
+      width: calc(64px * var(--ctrl-scale));
+      height: calc(36px * var(--ctrl-scale));
+      border-radius: 10px;
+      font-size: calc(12px * var(--ctrl-scale));
+    }
+    .ctrl-meta {
+      width: calc(66px * var(--ctrl-scale));
+      height: calc(30px * var(--ctrl-scale));
+      border-radius: 99px;
+      font-size: calc(9px * var(--ctrl-scale));
+    }
+    /* Left Side: Smooth Virtual Joystick */
+    .ctrl-left-zone {
+      position: absolute;
+      left: 18px;
+      bottom: 22px;
+      width: calc(134px * var(--ctrl-scale));
+      height: calc(134px * var(--ctrl-scale));
+      border-radius: 50%;
+      background: rgba(15, 6, 32, 0.48);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      opacity: 0.5;
+      pointer-events: auto;
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 22px rgba(139, 92, 246, 0.35);
+    }
+    .ctrl-left-zone.active {
+      opacity: 0.82;
+      border-color: #A855F7;
+    }
+    .ctrl-stick-puck {
+      width: calc(56px * var(--ctrl-scale));
+      height: calc(56px * var(--ctrl-scale));
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #A855F7, #4C1D95);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.7);
+      pointer-events: none;
+      will-change: transform;
+    }
+    /* Right Side: Diamond A/B/X/Y + Big LT/RT */
+    .ctrl-right-zone {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: calc(10px * var(--ctrl-scale));
+    }
+    .ctrl-diamond {
+      position: relative;
+      width: calc(156px * var(--ctrl-scale));
+      height: calc(146px * var(--ctrl-scale));
+    }
+    .ctrl-face {
+      position: absolute;
+      width: calc(52px * var(--ctrl-scale));
+      height: calc(52px * var(--ctrl-scale));
+      border-radius: 50%;
+      font-size: calc(15px * var(--ctrl-scale));
+    }
+    .ctrl-y { top: 0; left: 50%; transform: translateX(-50%); border-color: rgba(250, 204, 21, 0.85); color: #FDE047; }
+    .ctrl-x { top: 50%; left: 0; transform: translateY(-50%); border-color: rgba(56, 189, 248, 0.85); color: #7DD3FC; }
+    .ctrl-b { top: 50%; right: 0; transform: translateY(-50%); border-color: rgba(248, 113, 113, 0.85); color: #FCA5A5; }
+    .ctrl-a { bottom: 0; left: 50%; transform: translateX(-50%); border-color: rgba(74, 222, 128, 0.85); color: #86EFAC; }
+    .ctrl-y.pressed { transform: translateX(-50%) scale(0.92); }
+    .ctrl-x.pressed { transform: translateY(-50%) scale(0.92); }
+    .ctrl-b.pressed { transform: translateY(-50%) scale(0.92); }
+    .ctrl-a.pressed { transform: translateX(-50%) scale(0.92); }
+    .ctrl-triggers-row {
+      display: flex;
+      gap: calc(12px * var(--ctrl-scale));
+    }
+    .ctrl-trigger {
+      width: calc(78px * var(--ctrl-scale));
+      height: calc(50px * var(--ctrl-scale));
+      border-radius: 12px;
+      font-size: calc(13px * var(--ctrl-scale));
+      background: rgba(249, 115, 22, 0.32);
+      border-color: rgba(251, 146, 60, 0.85);
+    }
   </style>
 </head>
 <body>
@@ -2026,6 +2193,9 @@
           <span class="ps-hud-timer" id="streamCountdownTimer">⏰ --:--</span>
         </div>
         <div class="stream-top-actions">
+          <button type="button" class="btn btn-outline btn-sm mobile-only-ctrl-btn" onclick="adjustControllerScale(-0.12)" title="Button Chota Karo">🎮 -</button>
+          <button type="button" class="btn btn-outline btn-sm mobile-only-ctrl-btn" onclick="adjustControllerScale(0.12)" title="Button Bara Karo">🎮 +</button>
+          <button type="button" class="btn btn-outline btn-sm mobile-only-ctrl-btn" id="toggleCtrlBtn" onclick="toggleMobileController()">🎮 PAD: ON</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="reloadPlayitStream()">🔄 RELOAD</button>
           <button type="button" class="btn btn-outline btn-sm" id="rotateStreamBtn" onclick="toggleStreamRotate()" style="display:none;">🔄 ROTATE</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="toggleStreamFullscreen()">⛶ FULL SCREEN</button>
@@ -3613,10 +3783,12 @@
             '<div style="font-size:0.74rem;color:rgba(255,255,255,0.55);margin-top:6px;">Sirf ' + escapeHtml(booking.game) + ' launch ho rahi hai (No Desktop Access)</div>' +
           '</div>' +
           '<iframe id="directCloudFrame" class="playit-stream-iframe" src="about:blank" onload="onPlayitStreamLoad(this)" title="PlayCloud Game Stream" allow="autoplay; fullscreen; gamepad; microphone; camera; clipboard-read; clipboard-write; pointer-lock" allowfullscreen referrerpolicy="no-referrer"></iframe>' +
+          buildMobileTouchControllerHtml(booking.game) +
         '</div>';
 
       const modal = document.getElementById('playerModal');
       modal.classList.add('open', 'is-fullscreen');
+      initMobileTouchController(booking.game);
 
       // Always force Full Screen on Mobile & PC
       try {
@@ -3696,6 +3868,240 @@
         showToast('Game reconnect ho rahi hai...');
       }
     }
+
+
+    // ============================================================
+    // PROFESSIONAL MOBILE TOUCH CONTROLLER (PS5 / XBOX + GTA 5 AUTO)
+    // ============================================================
+    let ctrlScale = Number(localStorage.getItem('pcpk_ctrl_scale_v1') || 1);
+    let mobileCtrlEnabled = true;
+    const virtualPadState = {
+      buttons: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+      axes: [0, 0, 0, 0]
+    };
+    const BTN_KEY_MAP = {
+      0: { code: 'Space', key: ' ', label: 'A' },
+      1: { code: 'KeyQ', key: 'q', label: 'B' },
+      2: { code: 'KeyF', key: 'f', label: 'X' },
+      3: { code: 'Tab', key: 'Tab', label: 'Y' },
+      4: { code: 'Digit1', key: '1', label: 'L1' },
+      5: { code: 'Digit2', key: '2', label: 'R1' },
+      6: { code: 'Mouse2', key: 'RightClick', label: 'LT' },
+      7: { code: 'Mouse0', key: 'LeftClick', label: 'RT' },
+      8: { code: 'KeyM', key: 'm', label: 'SELECT' },
+      9: { code: 'Escape', key: 'Escape', label: 'START' }
+    };
+
+    function isMobileTouchDevice() {
+      return window.matchMedia('(pointer: coarse)').matches || /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    }
+
+    function applyControllerScale() {
+      ctrlScale = Math.max(0.7, Math.min(1.5, Number(ctrlScale.toFixed(2))));
+      document.documentElement.style.setProperty('--ctrl-scale', String(ctrlScale));
+      try { localStorage.setItem('pcpk_ctrl_scale_v1', String(ctrlScale)); } catch (e) {}
+    }
+    applyControllerScale();
+
+    function adjustControllerScale(delta) {
+      ctrlScale += delta;
+      applyControllerScale();
+      showToast('Controller Size: ' + Math.round(ctrlScale * 100) + '%');
+    }
+
+    function toggleMobileController() {
+      mobileCtrlEnabled = !mobileCtrlEnabled;
+      const overlay = document.getElementById('mobileTouchController');
+      const btn = document.getElementById('toggleCtrlBtn');
+      if (overlay) overlay.classList.toggle('ctrl-active', mobileCtrlEnabled);
+      if (btn) btn.textContent = mobileCtrlEnabled ? '🎮 PAD: ON' : '🎮 PAD: OFF';
+    }
+
+    function postGamepadInstant() {
+      const frame = document.getElementById('directCloudFrame');
+      if (!frame || !frame.contentWindow) return;
+      try {
+        frame.contentWindow.postMessage({
+          type: 'playcloud_gamepad',
+          buttons: virtualPadState.buttons.slice(),
+          axes: virtualPadState.axes.slice(),
+          ts: performance.now()
+        }, CLOUD_SERVER_ORIGIN);
+      } catch (e) {}
+    }
+
+    function setPadButton(btnIdx, isDown, el) {
+      virtualPadState.buttons[btnIdx] = isDown ? 1 : 0;
+      if (el) el.classList.toggle('pressed', isDown);
+      postGamepadInstant();
+      const map = BTN_KEY_MAP[btnIdx];
+      const frame = document.getElementById('directCloudFrame');
+      if (map && frame && frame.contentWindow) {
+        try {
+          frame.contentWindow.postMessage({
+            type: isDown ? 'playcloud_keydown' : 'playcloud_keyup',
+            code: map.code,
+            key: map.key,
+            button: btnIdx
+          }, CLOUD_SERVER_ORIGIN);
+        } catch (e) {}
+      }
+    }
+
+    function buildMobileTouchControllerHtml(gameName) {
+      const isGta = /gta/i.test(String(gameName || ''));
+      const aSub = isGta ? 'Jump/Exit' : 'Jump';
+      const bSub = isGta ? 'Punch/Brake' : 'Back';
+      const xSub = isGta ? 'Reload/Car' : 'Action';
+      const ySub = isGta ? 'Weapon' : 'Switch';
+      return (
+        '<div id="mobileTouchController" class="mobile-ctrl-overlay" oncontextmenu="return false;">' +
+          '<div class="ctrl-top-left">' +
+            '<div class="ctrl-btn ctrl-bumper" data-btn="4">L1<span class="ctrl-sub">Weapon</span></div>' +
+            '<div class="ctrl-btn ctrl-meta" data-btn="8">SELECT<span class="ctrl-sub">Phone/Menu</span></div>' +
+          '</div>' +
+          '<div class="ctrl-top-right">' +
+            '<div class="ctrl-btn ctrl-meta" data-btn="9">START<span class="ctrl-sub">Pause/Map</span></div>' +
+            '<div class="ctrl-btn ctrl-bumper" data-btn="5">R1<span class="ctrl-sub">Weapon</span></div>' +
+          '</div>' +
+          '<div class="ctrl-left-zone" id="vJoystickZone">' +
+            '<div class="ctrl-stick-puck" id="vJoystickPuck"></div>' +
+          '</div>' +
+          '<div class="ctrl-right-zone">' +
+            '<div class="ctrl-diamond">' +
+              '<div class="ctrl-btn ctrl-face ctrl-y" data-btn="3">Y<span class="ctrl-sub">' + ySub + '</span></div>' +
+              '<div class="ctrl-btn ctrl-face ctrl-x" data-btn="2">X<span class="ctrl-sub">' + xSub + '</span></div>' +
+              '<div class="ctrl-btn ctrl-face ctrl-b" data-btn="1">B<span class="ctrl-sub">' + bSub + '</span></div>' +
+              '<div class="ctrl-btn ctrl-face ctrl-a" data-btn="0">A<span class="ctrl-sub">' + aSub + '</span></div>' +
+            '</div>' +
+            '<div class="ctrl-triggers-row">' +
+              '<div class="ctrl-btn ctrl-trigger" data-btn="6">LT<span class="ctrl-sub">AIM</span></div>' +
+              '<div class="ctrl-btn ctrl-trigger" data-btn="7">RT<span class="ctrl-sub">FIRE</span></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    function initMobileTouchController(gameName) {
+      const overlay = document.getElementById('mobileTouchController');
+      const toggleBtn = document.getElementById('toggleCtrlBtn');
+      if (!overlay) return;
+
+      // Auto ON on Mobile (especially GTA 5), hidden on PC via CSS + check
+      const isGta = /gta/i.test(String(gameName || ''));
+      mobileCtrlEnabled = isMobileTouchDevice() || isGta;
+      if (!isMobileTouchDevice()) {
+        overlay.classList.remove('ctrl-active');
+        return;
+      }
+      overlay.classList.toggle('ctrl-active', mobileCtrlEnabled);
+      if (toggleBtn) toggleBtn.textContent = mobileCtrlEnabled ? '🎮 PAD: ON' : '🎮 PAD: OFF';
+      applyControllerScale();
+
+      // Bind 0-delay pointer events to all console buttons
+      overlay.querySelectorAll('.ctrl-btn[data-btn]').forEach(btn => {
+        const idx = Number(btn.getAttribute('data-btn'));
+        btn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (btn.setPointerCapture) {
+            try { btn.setPointerCapture(e.pointerId); } catch (err) {}
+          }
+          setPadButton(idx, true, btn);
+        }, { passive: false });
+
+        const release = (e) => {
+          e.preventDefault();
+          setPadButton(idx, false, btn);
+        };
+        btn.addEventListener('pointerup', release, { passive: false });
+        btn.addEventListener('pointercancel', release, { passive: false });
+      });
+
+      // Smooth Virtual Joystick (Left Thumb: Walk, Run, Drive/Steer)
+      const zone = document.getElementById('vJoystickZone');
+      const puck = document.getElementById('vJoystickPuck');
+      if (zone && puck) {
+        let activePointerId = null;
+        let rafPending = false;
+        let targetDx = 0;
+        let targetDy = 0;
+
+        const updateStick = (clientX, clientY) => {
+          const rect = zone.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const maxR = (rect.width / 2) * 0.72;
+          let dx = clientX - cx;
+          let dy = clientY - cy;
+          const dist = Math.hypot(dx, dy);
+          if (dist > maxR) {
+            dx = (dx / dist) * maxR;
+            dy = (dy / dist) * maxR;
+          }
+          const nx = Number((dx / maxR).toFixed(3));
+          const ny = Number((dy / maxR).toFixed(3));
+          virtualPadState.axes[0] = Math.abs(nx) < 0.06 ? 0 : nx;
+          virtualPadState.axes[1] = Math.abs(ny) < 0.06 ? 0 : ny;
+          postGamepadInstant();
+
+          targetDx = dx;
+          targetDy = dy;
+          if (!rafPending) {
+            rafPending = true;
+            requestAnimationFrame(() => {
+              puck.style.transform = `translate3d(${targetDx}px, ${targetDy}px, 0)`;
+              rafPending = false;
+            });
+          }
+        };
+
+        const resetStick = () => {
+          activePointerId = null;
+          zone.classList.remove('active');
+          virtualPadState.axes[0] = 0;
+          virtualPadState.axes[1] = 0;
+          postGamepadInstant();
+          puck.style.transform = 'translate3d(0px, 0px, 0)';
+        };
+
+        zone.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          activePointerId = e.pointerId;
+          zone.classList.add('active');
+          if (zone.setPointerCapture) {
+            try { zone.setPointerCapture(e.pointerId); } catch (err) {}
+          }
+          updateStick(e.clientX, e.clientY);
+        }, { passive: false });
+
+        zone.addEventListener('pointermove', (e) => {
+          if (activePointerId !== e.pointerId) return;
+          e.preventDefault();
+          updateStick(e.clientX, e.clientY);
+        }, { passive: false });
+
+        zone.addEventListener('pointerup', (e) => {
+          if (activePointerId !== e.pointerId) return;
+          e.preventDefault();
+          resetStick();
+        }, { passive: false });
+
+        zone.addEventListener('pointercancel', (e) => {
+          if (activePointerId !== e.pointerId) return;
+          resetStick();
+        }, { passive: false });
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const modal = document.getElementById('playerModal');
+      if (!modal || !modal.classList.contains('open')) return;
+      const isFs = Boolean(document.fullscreenElement) || modal.classList.contains('force-landscape');
+      modal.classList.toggle('is-fullscreen', isFs);
+    });
 
     function closePlayerModal() {
       if (turnTimerInterval) clearInterval(turnTimerInterval);
