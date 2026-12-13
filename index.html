@@ -1330,36 +1330,104 @@
       }
     }
 
-    /* DIRECT MOONLIGHT-WEB STREAM PLAYER */
+    /* DIRECT MOONLIGHT-WEB STREAM PLAYER (FULLSCREEN + STRETCH VIDEO) */
+    #playerModal {
+      padding: 0 !important;
+    }
     .stream-modal-box {
-      max-width: 1120px !important;
-      width: 96vw !important;
-      max-height: 94vh;
-      overflow-y: auto;
-      padding: 14px !important;
-      background: rgba(8, 0, 15, 0.96) !important;
-      border: 1px solid rgba(251, 146, 60, 0.45) !important;
+      max-width: 100vw !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      overflow: hidden !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      background: #05000A !important;
+      border: none !important;
+      display: flex;
+      flex-direction: column;
     }
     #playerModal.is-fullscreen .stream-modal-box,
     .stream-modal-box.force-landscape {
       width: 100vw !important;
       max-width: 100vw !important;
-      height: 100vh !important;
-      max-height: 100vh !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
       border-radius: 0 !important;
       margin: 0 !important;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
     }
     .stream-top-bar {
-      position: sticky;
-      top: 0;
+      position: relative;
       z-index: 20;
-      background: rgba(8, 0, 15, 0.94);
-      margin-bottom: 10px !important;
-      padding: 6px 4px 8px 4px;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
+      background: rgba(8, 0, 15, 0.88);
+      backdrop-filter: blur(10px);
+      margin-bottom: 0 !important;
+      padding: 6px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+      flex-shrink: 0;
+    }
+    #playerModalBody {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .top3-podium {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .podium-card {
+      padding: 18px;
+      text-align: center;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: linear-gradient(135deg, rgba(139,92,246,0.18), rgba(249,115,22,0.14));
+    }
+    .podium-1 { border-color: #FACC15; box-shadow: 0 0 22px rgba(250,204,21,0.3); }
+    .podium-2 { border-color: #CBD5E1; }
+    .podium-3 { border-color: #FB923C; }
+    .launcher-card {
+      position: relative;
+      z-index: 2;
+      max-width: 440px;
+      width: 90%;
+      margin: auto;
+      padding: 24px 20px;
+      border-radius: 16px;
+      background: rgba(10, 2, 22, 0.86);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(168, 85, 247, 0.55);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+      text-align: center;
+    }
+    .launcher-cover {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .launcher-progress-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.12);
+      overflow: hidden;
+      margin: 12px 0;
+    }
+    .launcher-progress-fill {
+      height: 100%;
+      width: 30%;
+      background: linear-gradient(90deg, #8B5CF6, #F97316);
+      border-radius: 99px;
+      transition: width 0.5s ease;
     }
     .stream-top-actions {
       display: flex;
@@ -1398,21 +1466,25 @@
     .playit-stream-iframe {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
+      width: 100% !important;
+      height: 100% !important;
       border: 0;
       z-index: 3;
       background: #000;
+      object-fit: fill;
     }
     .ps-overlay-wrap {
       position: relative;
-      border-radius: 14px;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
       overflow: hidden;
-      background: radial-gradient(circle at center, rgba(139, 92, 246, 0.25), rgba(8, 0, 15, 0.96));
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      min-height: 520px;
-      padding: 14px;
-      animation: fadeInGame 0.4s ease;
+      background: radial-gradient(circle at center, rgba(139, 92, 246, 0.25), rgba(8, 0, 15, 0.98));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fadeInGame 0.35s ease;
     }
     @keyframes fadeInGame {
       from { opacity: 0; transform: scale(0.98); }
@@ -1969,13 +2041,71 @@
 
   <script>
     // ============================================================
-    // PERMANENT TAILSCALE + MOONLIGHT-WEB DIRECT LAUNCH CONFIG
+    // PLAYCLOUD EMBEDDED STREAM CONFIG (NO MANUAL APP ID, NO DESKTOP, AUTO RES + STRETCH)
     // ============================================================
     const CLOUD_SERVER_ORIGIN = 'https://papu.tailf57b24.ts.net';
     const CLOUD_HOST_ID = '1575883278';
     let liveSunshineAppsCache = [];
 
-    // Automatic sync of all installed games & their Sunshine appIds (no manual IDs needed!)
+    const GAME_EXE_PATHS = {
+      'gta 5': 'D:\\Games\\GTA V\\GTA5.exe',
+      'fifa 19': 'D:\\Games\\FIFA 19\\FIFA19.exe',
+      'fifa 18': 'D:\\Games\\FIFA 18\\FIFA18.exe',
+      'fifa 17': 'D:\\Games\\FIFA 17\\FIFA17.exe',
+      'fifa 16': 'D:\\Games\\FIFA 16\\FIFA16.exe',
+      'fifa 14': 'D:\\Games\\FIFA 14\\fifa14.exe',
+      'tekken 8': 'D:\\Games\\Tekken 8\\TEKKEN 8.exe',
+      'tekken 7': 'D:\\Games\\Tekken 7\\TekkenGame.exe',
+      'red dead redemption 2': 'D:\\Games\\Red Dead Redemption 2\\RDR2.exe',
+      'cyberpunk 2077': 'D:\\Games\\Cyberpunk 2077\\bin\\x64\\Cyberpunk2077.exe',
+      'spider-man': 'D:\\Games\\Spider-Man\\Spider-Man.exe',
+      'god of war': 'D:\\Games\\God of War\\GoW.exe',
+      'elden ring': 'D:\\Games\\Elden Ring\\eldenring.exe',
+      'forza horizon 5': 'D:\\Games\\Forza Horizon 5\\ForzaHorizon5.exe',
+      'fortnite': 'D:\\Games\\Fortnite\\FortniteClient-Win64-Shipping.exe',
+      'valorant': 'D:\\Games\\Valorant\\VALORANT.exe',
+      'pubg': 'D:\\Games\\PUBG\\TslGame.exe',
+      'cs2': 'D:\\Games\\CS2\\cs2.exe',
+      'cricket 24': 'D:\\Games\\Cricket 24\\Cricket24.exe',
+      'mortal kombat 1': 'D:\\Games\\Mortal Kombat 1\\MK12.exe',
+      'wwe 2k24': 'D:\\Games\\WWE 2K24\\WWE2K24_x64.exe',
+      'rocket league': 'D:\\Games\\Rocket League\\RocketLeague.exe',
+      'minecraft': 'D:\\Games\\Minecraft\\Minecraft.exe',
+      'it takes two': 'D:\\Games\\It Takes Two\\ItTakesTwo.exe',
+      'a way out': 'D:\\Games\\A Way Out\\AWayOut.exe'
+    };
+
+    function getGameExePath(gameName) {
+      const clean = String(gameName || '').replace(/\(free trail\)/gi, '').trim();
+      const key = clean.toLowerCase();
+      if (GAME_EXE_PATHS[key]) return GAME_EXE_PATHS[key];
+      const exeName = clean.replace(/[^A-Za-z0-9]/g, '') + '.exe';
+      return 'D:\\Games\\' + clean + '\\' + exeName;
+    }
+
+    function getAutoStreamResolution() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rawW = Math.round((window.innerWidth || screen.width || 1280) * dpr);
+      const rawH = Math.round((window.innerHeight || screen.height || 720) * dpr);
+      const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      let w = isMobile ? Math.max(rawW, rawH) : rawW;
+      let h = isMobile ? Math.min(rawW, rawH) : rawH;
+      if (w > 1920) {
+        const ratio = 1920 / w;
+        w = 1920;
+        h = Math.round(h * ratio);
+      }
+      w = Math.max(854, Math.floor(w / 2) * 2);
+      h = Math.max(480, Math.floor(h / 2) * 2);
+      return { width: w, height: h };
+    }
+
+    function isDesktopApp(app) {
+      const label = String((app && (app.name || app.title || app.cmd)) || '').toLowerCase();
+      return /\bdesktop\b|mstsc|explorer\.exe/.test(label);
+    }
+
+    // Automatic sync of installed games from Sunshine (Desktop excluded, .exe & name matched)
     async function syncSunshineApps() {
       const endpoints = [
         `${CLOUD_SERVER_ORIGIN}/api/host/apps?hostId=${CLOUD_HOST_ID}`,
@@ -1987,18 +2117,16 @@
           const res = await fetch(ep);
           if (!res.ok) continue;
           const data = await res.json();
+          let rawApps = [];
           if (Array.isArray(data)) {
             const hostObj = data.find(h => String(h.id || h.hostId) === CLOUD_HOST_ID);
-            if (hostObj && Array.isArray(hostObj.apps)) {
-              liveSunshineAppsCache = hostObj.apps;
-              return liveSunshineAppsCache;
-            }
-            if (data.length && (data[0].name || data[0].title)) {
-              liveSunshineAppsCache = data;
-              return liveSunshineAppsCache;
-            }
+            if (hostObj && Array.isArray(hostObj.apps)) rawApps = hostObj.apps;
+            else if (data.length && (data[0].name || data[0].title)) rawApps = data;
           } else if (data && Array.isArray(data.apps)) {
-            liveSunshineAppsCache = data.apps;
+            rawApps = data.apps;
+          }
+          if (rawApps.length) {
+            liveSunshineAppsCache = rawApps.filter(a => !isDesktopApp(a));
             return liveSunshineAppsCache;
           }
         } catch (e) {}
@@ -2019,13 +2147,19 @@
     }
 
     async function resolveDirectStreamUrl(gameName) {
+      const cleanName = String(gameName || '').replace(/\(free trail\)/gi, '').trim();
+      const exePath = getGameExePath(cleanName);
+      const exeBase = exePath.split('\\').pop().toLowerCase().replace(/\.exe$/, '');
       const apps = await syncSunshineApps();
-      const target = normalizeGameTitle(gameName);
-      const rawTarget = String(gameName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const target = normalizeGameTitle(cleanName);
+      const rawTarget = cleanName.toLowerCase().replace(/[^a-z0-9]/g, '');
 
       const matched = apps.find(app => {
+        if (isDesktopApp(app)) return false;
         const rawApp = String(app.name || app.title || '').toLowerCase().replace(/[^a-z0-9]/g, '');
         const normApp = normalizeGameTitle(app.name || app.title || '');
+        const cmdStr = String(app.cmd || app.exe || '').toLowerCase();
+        if (cmdStr && cmdStr.includes(exeBase)) return true;
         if (!rawApp && !normApp) return false;
         return (
           rawApp === rawTarget ||
@@ -2037,11 +2171,25 @@
         );
       });
 
-      const appId = matched ? (matched.id || matched.appId || matched.app_id) : '';
-      if (appId) {
-        return `${CLOUD_SERVER_ORIGIN}/stream.html?hostId=${CLOUD_HOST_ID}&appId=${encodeURIComponent(appId)}`;
+      const res = getAutoStreamResolution();
+      const params = new URLSearchParams({
+        hostId: CLOUD_HOST_ID,
+        app: cleanName,
+        exe: exePath,
+        width: String(res.width),
+        height: String(res.height),
+        fps: '60',
+        stretchVideo: 'true',
+        stretch: 'true',
+        fullscreen: 'true',
+        autoLaunch: '1',
+        hideMenu: '1'
+      });
+      if (matched) {
+        const resolvedId = matched.id || matched.appId || matched.app_id;
+        if (resolvedId) params.set('appId', String(resolvedId));
       }
-      return `${CLOUD_SERVER_ORIGIN}/?hostId=${CLOUD_HOST_ID}&app=${encodeURIComponent(gameName)}`;
+      return `${CLOUD_SERVER_ORIGIN}/stream.html?${params.toString()}`;
     }
 
     syncSunshineApps();
@@ -2621,13 +2769,16 @@
         const bonusMap = readStore('pcpk_spin_pts_v1', {});
         let startPts = 100;
         if (refInput) {
-          const referrer = users.find(u => !u.isGuest && u.id !== newUser.id && u.name.toLowerCase().replace(/\s+/g, '-') === refInput || u.name.toLowerCase() === refInput);
+          const referrer = users.find(u => !u.isGuest && u.id !== newUser.id && (u.name.toLowerCase().replace(/\s+/g, '-') === refInput || u.name.toLowerCase() === refInput));
           if (referrer) {
             startPts += 100;
             bonusMap[referrer.id] = (Number(bonusMap[referrer.id]) || 0) + 100;
             const refCounts = readStore('pcpk_ref_counts_v1', {});
             refCounts[referrer.id] = (Number(refCounts[referrer.id]) || 0) + 1;
             writeStore('pcpk_ref_counts_v1', refCounts);
+            const freeMins = readStore('pcpk_free_minutes_v1', {});
+            freeMins[referrer.id] = (Number(freeMins[referrer.id]) || 0) + 30;
+            writeStore('pcpk_free_minutes_v1', freeMins);
           }
         }
         bonusMap[newUser.id] = (Number(bonusMap[newUser.id]) || 0) + startPts;
@@ -3436,7 +3587,6 @@
 
     async function openPlayerModal(booking) {
       const mode = booking.gameMode || getGamePlayMode(booking.game);
-      const isDuo = booking.playType === 'DUO' && mode !== 'single';
       const titleEl = document.getElementById('playerModalTitle');
       const bodyEl = document.getElementById('playerModalBody');
       const rotateBtn = document.getElementById('rotateStreamBtn');
@@ -3447,36 +3597,48 @@
       if (rotateBtn) rotateBtn.style.display = isMobile ? 'inline-flex' : 'none';
       const gameObj = getGames().find(g => g.name.toLowerCase() === String(booking.game || '').toLowerCase());
       const coverUrl = gameObj ? (gameObj.photo || coverCache[gameObj.id] || gameObj.image || '') : '';
+      const autoRes = getAutoStreamResolution();
+      const exePath = getGameExePath(booking.game);
 
-      titleEl.textContent = booking.isTrial ? (booking.game + ' — 🎁 FREE 10 MIN TRAIL') : (booking.game + ' — LIVE STREAM');
+      titleEl.textContent = booking.isTrial ? (booking.game + ' — 🎁 FREE TRAIL') : (booking.game + ' — PLAYCLOUD LAUNCHER');
       bodyEl.innerHTML =
-        '<div class="ps-overlay-wrap" style="min-height:' + (isMobile ? '75vh' : '540px') + ';">' +
+        '<div class="ps-overlay-wrap" oncontextmenu="return false;">' +
           (coverUrl ? '<img class="ps-game-cover-bg" src="' + escapeHtml(coverUrl) + '" alt="' + escapeHtml(booking.game) + '" referrerpolicy="no-referrer" />' : '') +
-          '<div id="game-screen" class="ps-game-bg">' +
-            '<div style="font-size:2.4rem;">🎮</div>' +
-            '<div id="gameScreenStatus" style="font-weight:900;letter-spacing:1.1px;font-size:1.05rem;text-align:center;">Launching ' + escapeHtml(booking.game) + ' Directly...<br><span style="color:#FDE047;font-size:0.84rem;">PlayCloudPK Direct Stream</span></div>' +
+          '<div id="game-screen" class="launcher-card">' +
+            (coverUrl ? '<img class="launcher-cover" src="' + escapeHtml(coverUrl) + '" alt="' + escapeHtml(booking.game) + '" referrerpolicy="no-referrer" />' : '<div style="font-size:2.8rem;margin-bottom:8px;">🎮</div>') +
+            '<div style="font-family:Orbitron,sans-serif;font-weight:900;font-size:1.15rem;color:#FFF;">' + escapeHtml(booking.game) + '</div>' +
+            '<div style="font-size:0.82rem;color:#FDE047;font-weight:700;margin-top:4px;">Auto Resolution: ' + autoRes.width + '×' + autoRes.height + ' • Stretch Video ON</div>' +
+            '<div class="launcher-progress-bar"><div class="launcher-progress-fill" id="launcherProgressFill"></div></div>' +
+            '<div id="gameScreenStatus" style="font-weight:700;font-size:0.92rem;color:#E2D9F3;">PlayCloud Launcher tayyar ho raha hai...</div>' +
+            '<div style="font-size:0.74rem;color:rgba(255,255,255,0.55);margin-top:6px;">Sirf ' + escapeHtml(booking.game) + ' launch ho rahi hai (No Desktop Access)</div>' +
           '</div>' +
-          '<iframe id="directCloudFrame" class="playit-stream-iframe" src="about:blank" onload="onPlayitStreamLoad(this)" title="' + escapeHtml(booking.game) + ' Direct Cloud Stream" allow="autoplay; fullscreen; gamepad; microphone; camera; clipboard-read; clipboard-write; pointer-lock" allowfullscreen></iframe>' +
+          '<iframe id="directCloudFrame" class="playit-stream-iframe" src="about:blank" onload="onPlayitStreamLoad(this)" title="PlayCloud Game Stream" allow="autoplay; fullscreen; gamepad; microphone; camera; clipboard-read; clipboard-write; pointer-lock" allowfullscreen referrerpolicy="no-referrer"></iframe>' +
         '</div>';
 
       const modal = document.getElementById('playerModal');
-      modal.classList.add('open');
+      modal.classList.add('open', 'is-fullscreen');
 
-      if (isMobile) {
-        try {
-          if (modal.requestFullscreen) modal.requestFullscreen().catch(() => {});
-          modal.classList.add('is-fullscreen');
-          if (screen && screen.orientation && screen.orientation.lock) {
-            screen.orientation.lock('landscape').catch(() => {});
-          }
-        } catch (e) {}
-      }
+      // Always force Full Screen on Mobile & PC
+      try {
+        if (modal.requestFullscreen) modal.requestFullscreen().catch(() => {});
+        else if (modal.webkitRequestFullscreen) modal.webkitRequestFullscreen();
+        if (isMobile && screen && screen.orientation && screen.orientation.lock) {
+          screen.orientation.lock('landscape').catch(() => {});
+        }
+      } catch (e) {}
 
-      // Resolve exact appId automatically & launch direct game stream
+      const pFill = document.getElementById('launcherProgressFill');
+      const pStatus = document.getElementById('gameScreenStatus');
+      setTimeout(() => { if (pFill) pFill.style.width = '65%'; if (pStatus) pStatus.textContent = 'Game (.exe) direct launch ho rahi hai...'; }, 350);
+
       if (window.pcpkFirebase) window.pcpkFirebase.log('game_stream_opened', { game: booking.game, is_trial: Boolean(booking.isTrial) });
       const directUrl = await resolveDirectStreamUrl(booking.game);
+      if (pFill) pFill.style.width = '92%';
+      if (pStatus) pStatus.textContent = 'Full Screen & Stretch Video connect ho raha hai...';
+
       const frame = document.getElementById('directCloudFrame');
       if (frame) {
+        frame.setAttribute('data-res', autoRes.width + 'x' + autoRes.height);
         frame.src = directUrl;
       }
 
@@ -3514,6 +3676,17 @@
       const bg = document.getElementById('game-screen');
       if (bg) bg.style.display = 'none';
       iframeEl.style.opacity = '1';
+      try {
+        iframeEl.focus();
+        const res = getAutoStreamResolution();
+        iframeEl.contentWindow.postMessage({
+          type: 'playcloud_stream_config',
+          width: res.width,
+          height: res.height,
+          stretchVideo: true,
+          fullscreen: true
+        }, CLOUD_SERVER_ORIGIN);
+      } catch (e) {}
     }
 
     function reloadPlayitStream() {
@@ -3621,7 +3794,7 @@
         '<div class="glass-card" style="padding:20px;margin-top:18px;margin-bottom:18px;">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">' +
             '<div><div class="stat-label">Daily Streak</div><div style="font-weight:900;font-size:1.15rem;color:#FDE68A;">🔥 ' + getStreakCount(user.id) + ' Din Streak' + (getStreakCount(user.id) >= 7 ? ' — 🏆 LEGEND' : '') + '</div></div>' +
-            '<div><div class="stat-label">Referral</div><div style="font-weight:700;">Tune ' + getReferralCount(user.id) + ' dost bulaye - ' + (getReferralCount(user.id) * 100) + ' Points kamaye</div><div style="display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap;"><code style="color:#C4B5FD;">playcloudpk.github.io/?ref=' + escapeHtml(user.name.trim().replace(/\s+/g, '-')) + '</code><button type="button" class="btn btn-outline btn-sm" onclick="copyText(\'playcloudpk.github.io/?ref=' + escapeJs(user.name.trim().replace(/\s+/g, '-')) + '\', \'Referral Link Copy ho gaya!\')">COPY LINK</button></div></div>' +
+            '<div><div class="stat-label">Referral (Har Dost = 30 Min Free)</div><div style="font-weight:700;">Tune ' + getReferralCount(user.id) + ' dost bulaye &bull; <span style="color:#4ADE80;">' + getFreeReferralMinutes(user.id) + ' Min Free Available</span></div><div style="display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap;"><code style="color:#C4B5FD;">playcloudpk.github.io/?ref=' + escapeHtml(user.name.trim().replace(/\s+/g, '-')) + '</code><button type="button" class="btn btn-outline btn-sm" onclick="copyText(\'playcloudpk.github.io/?ref=' + escapeJs(user.name.trim().replace(/\s+/g, '-')) + '\', \'Referral Link Copy ho gaya!\')">COPY LINK</button>' + (getFreeReferralMinutes(user.id) >= 30 ? '<button type="button" class="btn btn-sm" onclick="redeemReferralFreeTime()">🎁 30 MIN FREE KHELO</button>' : '') + '</div></div>' +
           '</div>' +
         '</div>' +
         '<div class="glass-card" style="padding:20px;margin-bottom:18px;">' +
@@ -3709,7 +3882,7 @@
       renderAll();
     }
 
-    /* LEADERBOARD */
+    /* LEADERBOARD (TOP 3 PLAYERS) */
     function renderLeaderboard() {
       const box = document.getElementById('leaderboardContent');
       const list = getLeaderboardList();
@@ -3722,10 +3895,21 @@
           '</div>';
         return;
       }
+      const top3 = list.slice(0, 3);
+      const medals = ['🥇 #1 KING', '🥈 #2 PRO', '🥉 #3 STAR'];
+      const podiumHtml = '<div class="top3-podium">' + top3.map((p, idx) =>
+        '<div class="podium-card podium-' + (idx + 1) + '">' +
+          '<div style="font-family:Orbitron,sans-serif;font-weight:900;font-size:0.95rem;color:#FDE047;margin-bottom:6px;">' + medals[idx] + '</div>' +
+          '<div style="font-weight:900;font-size:1.2rem;color:#FFF;">' + escapeHtml(p.name) + '</div>' +
+          '<div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">' + p.points + ' Points &bull; ' + p.bookingsCount + ' Games</div>' +
+        '</div>'
+      ).join('') + '</div>';
+
       box.innerHTML =
-        '<div style="font-size:0.82rem;color:var(--muted);font-weight:700;margin-bottom:8px;">REAL DATA - Live Update Hoga</div>' +
+        '<div style="font-size:0.82rem;color:var(--muted);font-weight:700;margin-bottom:12px;">🏆 TOP 3 PLAYERS - LIVE RANKING</div>' +
+        podiumHtml +
         '<div class="table-wrap"><table><thead><tr><th>Rank</th><th>Player</th><th>ID</th><th>Bookings</th><th>Kharcha</th><th>Points</th></tr></thead><tbody>' +
-        list.map((p, idx) =>
+        top3.map((p, idx) =>
           '<tr><td>#' + (idx + 1) + '</td><td>' + escapeHtml(p.name) + '</td><td>' + escapeHtml(p.id) + '</td><td>' + p.bookingsCount + '</td><td>Rs ' + p.spent + '</td><td>' + p.points + '</td></tr>'
         ).join('') +
         '</tbody></table></div>';
@@ -4070,6 +4254,51 @@
     function getReferralCount(userId) {
       const map = readStore('pcpk_ref_counts_v1', {});
       return Number(map[userId]) || 0;
+    }
+
+    function getFreeReferralMinutes(userId) {
+      const map = readStore('pcpk_free_minutes_v1', {});
+      return Number(map[userId]) || 0;
+    }
+
+    function redeemReferralFreeTime() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const mins = getFreeReferralMinutes(user.id);
+      if (mins < 30) {
+        showToast('Kam az kam 30 Min Free Time chahiye — dost ko invite karo!');
+        return;
+      }
+      const live = getLiveSessions();
+      if (live.some(s => s.userId !== user.id)) {
+        showToast('Server abhi busy hai — thori der baad try karo!');
+        return;
+      }
+      const map = readStore('pcpk_free_minutes_v1', {});
+      map[user.id] = mins - 30;
+      writeStore('pcpk_free_minutes_v1', map);
+      const games = getGames().filter(g => g.active && !g.comingSoon);
+      const chosenGame = (games[0] && games[0].name) || 'GTA 5';
+      writeStore(STORAGE_KEYS.LIVE_SESSIONS, [{
+        userId: user.id,
+        userName: user.name,
+        game: chosenGame + ' (30 MIN REFERRAL FREE)',
+        slot: '30 Min Referral Reward',
+        startedAt: new Date().toLocaleTimeString(),
+        endsAtMs: Date.now() + (30 * 60 * 1000)
+      }]);
+      showToast('🎁 30 Min FREE Referral Session Shuru!');
+      renderAll();
+      openPlayerModal({
+        id: 'REF-' + Date.now(),
+        userId: user.id,
+        userName: user.name,
+        game: chosenGame,
+        hours: 0.5,
+        isTrial: false,
+        playType: 'SINGLE',
+        gameMode: getGamePlayMode(chosenGame)
+      });
     }
 
     function applyDailyStreak(userId) {
@@ -4545,6 +4774,7 @@
       "pcpk_free_trials_v1",
       "pcpk_spin_pts_v1",
       "pcpk_ref_counts_v1",
+      "pcpk_free_minutes_v1",
       "pcpk_game_votes_v1",
       "pcpk_voted_users_v1",
       "pcpk_store_inv_v1",
