@@ -2275,9 +2275,12 @@
       }
     }
 
-    function writeStore(key, value) {
+    function writeStore(key, value, skipCloud) {
       try {
         localStorage.setItem(key, encryptPayload(JSON.stringify(value)));
+        if (!skipCloud && window.pcpkFirebase && typeof window.pcpkFirebase.syncKeyToCloud === 'function') {
+          window.pcpkFirebase.syncKeyToCloud(key, value);
+        }
         return true;
       } catch (e) {
         return false;
@@ -2552,6 +2555,7 @@
         startedAt: new Date().toLocaleTimeString(),
         endsAtMs: Date.now() + trialMs
       }]);
+      if (window.pcpkFirebase) window.pcpkFirebase.log('free_trial_started', { game: gameName });
       showToast('🎁 10 Min FREE Trail shuru! Enjoy ' + gameName);
       renderAll();
       openPlayerModal({
@@ -2630,6 +2634,7 @@
         writeStore('pcpk_spin_pts_v1', bonusMap);
         applyDailyStreak(newUser.id);
         fireFullConfetti();
+        if (window.pcpkFirebase) window.pcpkFirebase.log('sign_up', { country: country });
         closeAuthModal();
         showToast(hasUsedFreeTrial(newUser) ? ('Account ban gaya! +' + startPts + ' Points Free!') : '🎁 Mubarak Ho! Tumhe 10 Min FREE Trail Mila Hai!');
         if (pendingGameToBook) {
@@ -2657,6 +2662,7 @@
           showToast('Welcome back, Gamer!');
         }
         fireFullConfetti();
+        if (window.pcpkFirebase) window.pcpkFirebase.log('login', { method: 'pin' });
         closeAuthModal();
         if (pendingGameToBook) {
           const gName = pendingGameToBook;
@@ -2682,11 +2688,18 @@
         sessionStorage.setItem('pcpk_tab_id', tabId);
         const now = Date.now();
         const map = readStore(key, {});
-        map[tabId] = now;
+        const lastBeat = Number(map[tabId] || 0);
+        let expiredRemoved = false;
         Object.keys(map).forEach(k => {
-          if (now - map[k] > 30000) delete map[k];
+          if (now - map[k] > 30000) {
+            delete map[k];
+            expiredRemoved = true;
+          }
         });
-        writeStore(key, map);
+        if (now - lastBeat >= 10000 || expiredRemoved) {
+          map[tabId] = now;
+          writeStore(key, map);
+        }
         return Math.max(1, Object.keys(map).length);
       } catch (e) {
         return 1;
@@ -3257,6 +3270,7 @@
         const waText = 'Assalam-o-Alaikum PlayCloudPK, Maine payment bhej di hai, Game: ' + newBooking.game + ', Hours: ' + newBooking.hours + ', Please approve karo';
         document.getElementById('whatsappConfirmLink').href = 'https://wa.me/923103046660?text=' + encodeURIComponent(waText);
         document.getElementById('whatsappModal').classList.add('open');
+        if (window.pcpkFirebase) window.pcpkFirebase.log('booking_submitted', { game: newBooking.game, price: newBooking.price, hours: newBooking.hours });
         showToast('Payment Sent! 🎉');
         checkAchievementPopup(user);
         renderAll();
@@ -3459,6 +3473,7 @@
       }
 
       // Resolve exact appId automatically & launch direct game stream
+      if (window.pcpkFirebase) window.pcpkFirebase.log('game_stream_opened', { game: booking.game, is_trial: Boolean(booking.isTrial) });
       const directUrl = await resolveDirectStreamUrl(booking.game);
       const frame = document.getElementById('directCloudFrame');
       if (frame) {
@@ -4495,6 +4510,111 @@
         invHtml;
     }
 
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
+    import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAwik2keXY25s2BHBg9HwdNrsdkT_YvEl8",
+      authDomain: "playcloudpk-d2861.firebaseapp.com",
+      projectId: "playcloudpk-d2861",
+      storageBucket: "playcloudpk-d2861.firebasestorage.app",
+      messagingSenderId: "159496676428",
+      appId: "1:159496676428:web:72e98195bd1984cf2ec0e9",
+      measurementId: "G-KKCT3W5PNB"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    let analytics = null;
+    try {
+      analytics = getAnalytics(app);
+    } catch (e) {
+      console.warn("Firebase Analytics init skipped:", e);
+    }
+    const db = getFirestore(app);
+
+    const SHARED_CLOUD_KEYS = new Set([
+      "pcpk_users_v3",
+      "pcpk_bookings_v3",
+      "pcpk_games_v6",
+      "pcpk_live_v3",
+      "pcpk_notify_v3",
+      "pcpk_free_trials_v1",
+      "pcpk_spin_pts_v1",
+      "pcpk_ref_counts_v1",
+      "pcpk_game_votes_v1",
+      "pcpk_voted_users_v1",
+      "pcpk_store_inv_v1",
+      "pcpk_active_tabs_v1",
+      "pcpk_streak_v1",
+      "pcpk_spin_usage_v2",
+      "pcpk_spin_rewards_v1",
+      "pcpk_queue_v3"
+    ]);
+
+    const pendingWrites = new Set();
+
+    async function syncKeyToCloud(key, value) {
+      if (!SHARED_CLOUD_KEYS.has(key)) return;
+      try {
+        const serialized = JSON.stringify(value);
+        pendingWrites.add(key + ":" + serialized.length);
+        await setDoc(doc(db, "playcloud_state", key), {
+          key,
+          payload: serialized,
+          updatedAt: Date.now()
+        });
+      } catch (e) {
+        console.warn("Firestore sync skipped for", key, e);
+      }
+    }
+
+    function log(eventName, params = {}) {
+      if (!analytics) return;
+      try {
+        logEvent(analytics, eventName, params);
+      } catch (e) {}
+    }
+
+    window.pcpkFirebase = { app, analytics, db, syncKeyToCloud, log };
+
+    // Real-time Firestore listener to keep all users & Admin Panel in sync
+    try {
+      onSnapshot(collection(db, "playcloud_state"), (snapshot) => {
+        let changed = false;
+        snapshot.docChanges().forEach((change) => {
+          if (change.type === "removed") return;
+          const data = change.doc.data();
+          const key = data && data.key;
+          if (!key || !SHARED_CLOUD_KEYS.has(key) || typeof data.payload !== "string") return;
+          const sig = key + ":" + data.payload.length;
+          if (pendingWrites.has(sig)) {
+            pendingWrites.delete(sig);
+            return;
+          }
+          try {
+            const parsed = JSON.parse(data.payload);
+            const currentVal = typeof readStore === "function" ? readStore(key, null) : null;
+            if (JSON.stringify(currentVal) !== data.payload) {
+              if (typeof writeStore === "function") {
+                writeStore(key, parsed, true);
+                changed = true;
+              }
+            }
+          } catch (e) {}
+        });
+        if (changed && typeof renderAll === "function") {
+          renderAll();
+        }
+      }, (err) => {
+        console.warn("Firestore listener paused:", err);
+      });
+    } catch (e) {
+      console.warn("Firestore setup warning:", e);
+    }
   </script>
 </body>
 </html>
