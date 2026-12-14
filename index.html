@@ -1555,6 +1555,153 @@
       background: rgba(249, 115, 22, 0.32);
       border-color: rgba(251, 146, 60, 0.85);
     }
+  
+    /* ROOM CODE JOIN SYSTEM (HOME PAGE + VERIFICATION MODAL) */
+    .room-code-hub {
+      margin: 22px auto 24px;
+      padding: 28px 22px;
+      text-align: center;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.24), rgba(249, 115, 22, 0.18), rgba(12, 4, 26, 0.92));
+      border: 1.5px solid rgba(250, 204, 21, 0.58);
+      box-shadow: 0 12px 38px rgba(139, 92, 246, 0.28), 0 0 28px rgba(249, 115, 22, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+    .room-code-hub::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(90deg, transparent, rgba(250, 204, 21, 0.22), rgba(168, 85, 247, 0.28), transparent);
+      background-size: 200% 100%;
+      animation: shineSweep 4s linear infinite;
+      pointer-events: none;
+    }
+    .room-code-heading {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.55rem, 3.6vw, 2.35rem);
+      letter-spacing: 0.1em;
+      color: #FFFFFF;
+      text-shadow: 0 0 14px rgba(168, 85, 247, 0.85), 0 0 26px rgba(249, 115, 22, 0.65);
+      margin-bottom: 16px;
+    }
+    .room-code-input-row {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      max-width: 620px;
+      margin: 0 auto 12px;
+    }
+    .room-code-input {
+      flex: 1 1 260px;
+      min-height: 54px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 2px solid rgba(168, 85, 247, 0.72);
+      background: rgba(8, 0, 18, 0.92);
+      color: #FDE047;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: 0.14em;
+      text-align: center;
+      text-transform: uppercase;
+      box-shadow: inset 0 0 16px rgba(139, 92, 246, 0.28);
+    }
+    .room-code-input::placeholder {
+      color: rgba(226, 217, 243, 0.48);
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+    }
+    .room-code-input:focus {
+      outline: none;
+      border-color: #FACC15;
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.55), inset 0 0 14px rgba(249, 115, 22, 0.25);
+    }
+    @keyframes joinGlowPulse {
+      0%, 100% { box-shadow: 0 0 18px rgba(249, 115, 22, 0.65), 0 0 32px rgba(168, 85, 247, 0.55); transform: translateY(0); }
+      50% { box-shadow: 0 0 28px rgba(250, 204, 21, 0.95), 0 0 44px rgba(249, 115, 22, 0.85); transform: translateY(-2px); }
+    }
+    .btn-join-room-glow {
+      min-height: 54px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      background: linear-gradient(135deg, #8B5CF6, #F97316, #FACC15);
+      background-size: 200% 200%;
+      border: 2px solid #FDE047;
+      color: #FFFFFF;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+      animation: joinGlowPulse 2.2s ease-in-out infinite;
+    }
+    .btn-join-room-glow:hover:not(:disabled) {
+      background: linear-gradient(135deg, #A855F7, #EA580C, #FACC15);
+      border-color: #FFFFFF;
+      transform: translateY(-2px) scale(1.02);
+    }
+    .room-code-hint {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .room-code-error {
+      margin-top: 10px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #FCA5A5;
+      background: rgba(185, 28, 28, 0.28);
+      border: 1px solid rgba(248, 113, 113, 0.65);
+      border-radius: 8px;
+      padding: 8px 14px;
+      display: none;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .room-code-error.show {
+      display: block;
+    }
+    .friend-verify-avatar {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      border: 3px solid #FACC15;
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.6);
+      background: linear-gradient(135deg, #8B5CF6, #F97316);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 2rem;
+      color: #FFFFFF;
+      overflow: hidden;
+    }
+    .friend-verify-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .player-slot-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: rgba(250, 204, 21, 0.2);
+      border: 1px solid rgba(250, 204, 21, 0.75);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #FDE047;
+    }
+
   </style>
 </head>
 <body>
@@ -1621,6 +1768,26 @@
       </div>
       <div id="homeApprovedBanner" style="display:none;margin-bottom:18px;"></div>
       <div id="homeTrialBanner" style="display:none;margin-bottom:18px;"></div>
+
+      <!-- ROOM CODE JOIN BOX (HOME PAGE CENTER) -->
+      <div class="glass-card room-code-hub" id="homeRoomCodeSection">
+        <div class="room-code-heading">ROOM CODE</div>
+        <div class="room-code-input-row">
+          <input
+            type="text"
+            id="homeRoomCodeInput"
+            class="room-code-input"
+            maxlength="12"
+            placeholder="GTA-5588"
+            oninput="onHomeRoomCodeInput(this)"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();verifyAndJoinRoomCode();}"
+          />
+          <button type="button" class="btn btn-join-room-glow" onclick="verifyAndJoinRoomCode()">⚡ JOIN ROOM</button>
+        </div>
+        <div class="room-code-hint">Apne dost ka Room Code yahan Paste karo</div>
+        <div id="homeRoomCodeError" class="room-code-error">Ghalat Code hai, dobara check karo</div>
+        <div id="hostActiveInvitesBox" style="margin-top:14px;display:none;"></div>
+      </div>
 
       <div style="text-align:center;font-size:0.82rem;font-weight:700;color:var(--muted);margin-bottom:10px;letter-spacing:0.06em;">REAL DATA - Live Update Hoga</div>
       <div class="stats-grid">
@@ -2090,6 +2257,17 @@
     </div>
   </div>
   <input type="file" id="reuploadFileInput" accept="image/*" style="display:none;" onchange="handleReuploadFile(event)" />
+
+    <!-- ROOM CODE FRIEND VERIFICATION MODAL -->
+  <div class="modal-backdrop" id="roomVerifyModal">
+    <div class="glass-card modal-box" style="max-width:480px;text-align:center;border:2px solid #FACC15;background:linear-gradient(135deg,rgba(139,92,246,0.28),rgba(249,115,22,0.2),rgba(12,4,26,0.96));">
+      <div class="modal-header">
+        <h3 style="margin:0;color:#FDE047;">🔐 DOST VERIFICATION</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeRoomVerifyModal(false)">CLOSE</button>
+      </div>
+      <div id="roomVerifyBody"></div>
+    </div>
+  </div>
 
   <div class="toast" id="toastBox"></div>
 
@@ -3170,10 +3348,104 @@
       if (gameToOpen) openBookingModalDirect(gameToOpen);
     }
 
+    const ROOM_INVITES_KEY = 'pcpk_room_invites_v1';
+
+    function getRoomInvites() {
+      const data = readStore(ROOM_INVITES_KEY, {});
+      return (data && typeof data === 'object' && !Array.isArray(data)) ? data : {};
+    }
+
+    function saveRoomInvites(map) {
+      writeStore(ROOM_INVITES_KEY, map);
+    }
+
+    function generateSixCharRoomCode(gameName, existingMap) {
+      const clean = String(gameName || 'GAME').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+      // 6 alphanumeric chars formatted cleanly like GTA-5588 or 6-digit/char unique code (e.g. GTA-5588 -> 6 hindse/chars: 2-3 letters + digits = 6 chars or 6-digit code)
+      const prefix = (clean.slice(0, 3) || 'PCK').padEnd(3, 'X');
+      const map = existingMap || getRoomInvites();
+      let code = '';
+      for (let attempt = 0; attempt < 50; attempt++) {
+        const digits = String(Math.floor(1000 + Math.random() * 9000));
+        // e.g. GTA-5588 (3 letters + 4 digits, or 6-char core; supports both GTA-5588 and 6-digit codes)
+        code = prefix + '-' + digits;
+        if (!map[code]) break;
+      }
+      return code;
+    }
+
     function generateRoomCode(gameName) {
-      const prefix = String(gameName || 'GAME').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 4) || 'GAME';
-      const num = Math.floor(1000 + Math.random() * 9000);
-      return prefix + '-' + num;
+      return generateSixCharRoomCode(gameName);
+    }
+
+    function getRegisteredFriendOptions() {
+      const cur = getCurrentUser();
+      return getUsers().filter(u => !u.isGuest && !u.blocked && (!cur || u.id !== cur.id));
+    }
+
+    function ensureSlotCodes() {
+      if (!Array.isArray(bookingState.slotInvites)) {
+        bookingState.slotInvites = [];
+      }
+      const players = Array.isArray(bookingState.players) ? bookingState.players : [];
+      const friends = getRegisteredFriendOptions();
+      // Slot index 0 is Host (Player 1). Slots 1..3 are Player 2, Player 3, Player 4.
+      const needed = Math.max(0, players.length - 1);
+      while (bookingState.slotInvites.length < needed) {
+        const slotNum = bookingState.slotInvites.length + 2; // Player 2, 3, 4
+        bookingState.slotInvites.push({
+          playerSlot: slotNum,
+          code: generateSixCharRoomCode(bookingState.game),
+          friendUserId: '',
+          friendName: players[slotNum - 1] || '',
+          friendPhoto: ''
+        });
+      }
+      if (bookingState.slotInvites.length > needed) {
+        bookingState.slotInvites = bookingState.slotInvites.slice(0, needed);
+      }
+      bookingState.slotInvites.forEach((inv, i) => {
+        const pName = (players[i + 1] || '').trim();
+        if (inv.friendUserId) {
+          const matchedUser = friends.find(u => u.id === inv.friendUserId);
+          if (matchedUser) {
+            inv.friendName = matchedUser.name;
+            inv.friendPhoto = matchedUser.photo || '';
+            bookingState.players[i + 1] = matchedUser.name;
+          }
+        } else if (pName) {
+          inv.friendName = pName;
+        }
+      });
+      if (bookingState.slotInvites[0]) {
+        bookingState.roomCode = bookingState.slotInvites[0].code;
+      }
+    }
+
+    function onSelectSlotFriend(slotIdx, userId) {
+      ensureSlotCodes();
+      const inv = bookingState.slotInvites[slotIdx];
+      if (!inv) return;
+      const friends = getRegisteredFriendOptions();
+      const found = friends.find(u => u.id === userId);
+      if (found) {
+        inv.friendUserId = found.id;
+        inv.friendName = found.name;
+        inv.friendPhoto = found.photo || '';
+        bookingState.players[slotIdx + 1] = found.name;
+      } else {
+        inv.friendUserId = '';
+        inv.friendPhoto = '';
+      }
+      renderSplitPlayersList();
+    }
+
+    function regenerateSlotCode(slotIdx) {
+      ensureSlotCodes();
+      if (!bookingState.slotInvites[slotIdx]) return;
+      bookingState.slotInvites[slotIdx].code = generateSixCharRoomCode(bookingState.game);
+      renderSplitPlayersList();
+      showToast('Naya Unique Room Code ban gaya!');
     }
 
     function renderSplitPlayersList() {
@@ -3191,9 +3463,12 @@
         bookingState.players = bookingState.players.slice(0, maxPlayers);
       }
 
+      ensureSlotCodes();
+      const friends = getRegisteredFriendOptions();
+
       if (countLbl) {
         countLbl.textContent = isSplit
-          ? ('Split Screen Players (' + bookingState.players.length + ' / 4 Max)')
+          ? ('Split Screen Players (' + bookingState.players.length + ' / 4 Max — Har Dost ka Alag Code)')
           : ('Duo Players (' + bookingState.players.length + ' / 2)');
       }
       if (addBtn) {
@@ -3203,22 +3478,65 @@
 
       if (wrap) {
         wrap.innerHTML = bookingState.players.map((pVal, idx) => {
+          if (idx === 0) {
+            return (
+              '<div class="player-row-grid" style="margin-bottom:10px;">' +
+                '<input type="text" class="input-field" value="' + escapeHtml(pVal) + '" placeholder="Player 1 (Host) Naam" oninput="updateSplitPlayerName(0, this.value)" />' +
+                '<span class="player-slot-pill">👑 PLAYER 1 (HOST)</span>' +
+              '</div>'
+            );
+          }
+          const slotIdx = idx - 1;
+          const inv = bookingState.slotInvites[slotIdx] || { playerSlot: idx + 1, code: generateSixCharRoomCode(bookingState.game), friendUserId: '', friendName: pVal };
           const canRemove = isSplit && bookingState.players.length > 2 && idx >= 2;
+          const friendOptionsHtml =
+            '<option value="">-- Registered Dost Chuno (Optional) --</option>' +
+            friends.map(f =>
+              '<option value="' + escapeHtml(f.id) + '"' + (inv.friendUserId === f.id ? ' selected' : '') + '>' +
+                escapeHtml(f.name) + ' (' + escapeHtml(f.id) + ')' +
+              '</option>'
+            ).join('');
+
+          const shareText = 'Assalam-o-Alaikum ' + (inv.friendName || ('Player ' + (idx + 1))) + '! PlayCloud PK par Split Screen (' + bookingState.game + ') me Player ' + (idx + 1) + ' banne ke liye Home Page par ye Unique Room Code Paste karo: ' + inv.code + ' (Sirf 1 baar & sirf tumhare liye valid!)';
+
           return (
-            '<div class="player-row-grid">' +
-              '<input type="text" class="input-field" value="' + escapeHtml(pVal) + '" placeholder="Player ' + (idx + 1) + ' Naam" oninput="updateSplitPlayerName(' + idx + ', this.value)" />' +
-              (canRemove
-                ? '<button type="button" class="btn btn-danger btn-sm" onclick="removeSplitScreenPlayer(' + idx + ')">✕</button>'
-                : '<span></span>') +
+            '<div style="padding:10px;border-radius:8px;border:1px solid rgba(168,85,247,0.4);background:rgba(14,4,28,0.65);margin-bottom:10px;">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">' +
+                '<span class="player-slot-pill">🎮 PLAYER ' + (idx + 1) + ' SLOT</span>' +
+                '<span style="font-family:Orbitron,sans-serif;font-weight:900;color:#FDE047;font-size:0.88rem;">CODE: ' + escapeHtml(inv.code) + '</span>' +
+                (canRemove ? '<button type="button" class="btn btn-danger btn-sm" onclick="removeSplitScreenPlayer(' + idx + ')">✕</button>' : '') +
+              '</div>' +
+              (friends.length
+                ? '<select class="input-field" style="margin-bottom:6px;font-size:0.9rem;" onchange="onSelectSlotFriend(' + slotIdx + ', this.value)">' + friendOptionsHtml + '</select>'
+                : '') +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
+                '<input type="text" class="input-field" style="flex:1;min-width:150px;" value="' + escapeHtml(pVal) + '" placeholder="Player ' + (idx + 1) + ' ka Sahi Naam likho" oninput="updateSplitPlayerName(' + idx + ', this.value)" />' +
+                '<button type="button" class="btn btn-outline btn-sm" onclick="copyText(\'' + escapeJs(inv.code) + '\', \'Player ' + (idx + 1) + ' Room Code Copy ho gaya!\')">COPY</button>' +
+                '<a href="https://wa.me/?text=' + encodeURIComponent(shareText) + '" target="_blank" rel="noopener" class="btn btn-outline btn-sm">WHATSAPP</a>' +
+              '</div>' +
             '</div>'
           );
         }).join('');
+      }
+
+      if (bookingState.slotInvites[0]) {
+        const primaryCodeEl = document.getElementById('duoRoomCodeText');
+        if (primaryCodeEl) primaryCodeEl.textContent = bookingState.slotInvites[0].code;
+        const primaryShare = document.getElementById('duoWhatsappShare');
+        if (primaryShare) {
+          const shareMsg = 'Aao PlayCloud PK par ' + (isSplit ? 'Split Screen' : 'Duo') + ' khelen! Game: ' + bookingState.game + ' | Room Code: ' + bookingState.slotInvites[0].code;
+          primaryShare.href = 'https://wa.me/?text=' + encodeURIComponent(shareMsg);
+        }
       }
     }
 
     function updateSplitPlayerName(idx, val) {
       if (!Array.isArray(bookingState.players)) bookingState.players = [];
       bookingState.players[idx] = val;
+      if (idx >= 1 && Array.isArray(bookingState.slotInvites) && bookingState.slotInvites[idx - 1]) {
+        bookingState.slotInvites[idx - 1].friendName = val.trim();
+        bookingState.slotInvites[idx - 1].friendUserId = '';
+      }
     }
 
     function addSplitScreenPlayer() {
@@ -3235,6 +3553,9 @@
     function removeSplitScreenPlayer(idx) {
       if (!Array.isArray(bookingState.players) || bookingState.players.length <= 2) return;
       bookingState.players.splice(idx, 1);
+      if (Array.isArray(bookingState.slotInvites) && idx >= 1) {
+        bookingState.slotInvites.splice(idx - 1, 1);
+      }
       renderSplitPlayersList();
     }
 
@@ -3253,13 +3574,6 @@
 
       if (type === 'DUO') {
         renderSplitPlayersList();
-        if (!bookingState.roomCode) {
-          bookingState.roomCode = generateRoomCode(bookingState.game);
-        }
-        document.getElementById('duoRoomCodeText').textContent = bookingState.roomCode;
-        const modeTitle = mode === 'split' ? 'Split Screen (Max 4 Players)' : 'Duo';
-        const shareMsg = 'Aao PlayCloud PK par ' + modeTitle + ' khelen! Game: ' + bookingState.game + ' | Room Code: ' + bookingState.roomCode;
-        document.getElementById('duoWhatsappShare').href = 'https://wa.me/?text=' + encodeURIComponent(shareMsg);
       }
       renderBookingTimeOptions();
     }
@@ -3288,7 +3602,6 @@
       let priceVals = [];
 
       if (isDuoOrSplit && isSplitMode) {
-        // SPLIT SCREEN OPTION: EXACT DOUBLE PRICE (2X)
         const baseSingle = [cfg.v30, cfg.v60, cfg.v120, cfg.v180];
         const guestExtra = isGuest ? (regionCode === 'PK' ? 30 : Number((30 * cfg.rate).toFixed(2))) : 0;
         priceVals = baseSingle.map(v => {
@@ -3300,7 +3613,6 @@
           return durLabels[i] + ' - ' + formatted + ' (2X Split)' + (ev.pct > 0 ? ' [' + ev.pct + '% OFF]' : '');
         });
       } else if (isDuoOrSplit) {
-        // DUO TURN MODE
         const extra = isGuest ? 30 : 0;
         const baseDuo = [150, 350, 700, 1000];
         priceVals = baseDuo.map(v => {
@@ -3312,7 +3624,6 @@
           return durLabels[i] + ' - ' + formatted + (ev.pct > 0 ? ' (' + ev.pct + '% OFF)' : '');
         });
       } else {
-        // SINGLE MODE
         const baseSingle = [cfg.v30, cfg.v60, cfg.v120, cfg.v180];
         const guestExtra = isGuest ? (regionCode === 'PK' ? 15 : Number((15 * cfg.rate).toFixed(2))) : 0;
         priceVals = baseSingle.map(v => {
@@ -3348,6 +3659,7 @@
         playType: 'SINGLE',
         gameMode: gameMode,
         roomCode: '',
+        slotInvites: [],
         players: [user ? user.name : '', '']
       };
 
@@ -3490,8 +3802,45 @@
         ? rawPlayers.map((name, i) => (name || '').trim() || (i === 0 ? user.name : 'Player ' + (i + 1))).slice(0, 4)
         : [user.name];
 
+      const bookingId = 'BK-' + Date.now() + '-' + (bookings.length + 1);
+      const invitesMap = getRoomInvites();
+      const registeredUsers = getUsers().filter(u => !u.isGuest && !u.blocked);
+      const savedCodes = [];
+
+      if (isMulti) {
+        ensureSlotCodes();
+        bookingState.slotInvites.forEach((inv, idx) => {
+          const targetName = (cleanedPlayers[idx + 1] || inv.friendName || ('Player ' + (idx + 2))).trim();
+          let matchedReg = inv.friendUserId
+            ? registeredUsers.find(u => u.id === inv.friendUserId)
+            : registeredUsers.find(u => u.id !== user.id && u.name.trim().toLowerCase() === targetName.toLowerCase());
+          const codeKey = String(inv.code || generateSixCharRoomCode(bookingState.game, invitesMap)).toUpperCase();
+          invitesMap[codeKey] = {
+            code: codeKey,
+            bookingId: bookingId,
+            hostUserId: user.id,
+            hostName: user.name,
+            hostPhoto: user.photo || '',
+            game: bookingState.game,
+            playType: bookingState.gameMode === 'split' ? 'SPLIT_SCREEN' : 'DUO',
+            gameMode: bookingState.gameMode || getGamePlayMode(bookingState.game),
+            playerSlot: idx + 2, // Player 2, Player 3, or Player 4
+            targetUserId: matchedReg ? matchedReg.id : '',
+            targetName: matchedReg ? matchedReg.name : targetName,
+            targetPhoto: matchedReg ? (matchedReg.photo || '') : '',
+            used: false,
+            rejected: false,
+            joinedByUserId: '',
+            joinedByName: '',
+            createdAt: Date.now()
+          };
+          savedCodes.push(codeKey);
+        });
+        saveRoomInvites(invitesMap);
+      }
+
       const newBooking = {
-        id: 'BK-' + Date.now() + '-' + (bookings.length + 1),
+        id: bookingId,
         userId: user.id,
         userName: user.name,
         userPhone: user.phone,
@@ -3507,7 +3856,8 @@
         p2: cleanedPlayers[1] || 'Player 2',
         p3: cleanedPlayers[2] || '',
         p4: cleanedPlayers[3] || '',
-        roomCode: isMulti ? (bookingState.roomCode || '') : '',
+        roomCode: savedCodes[0] || '',
+        roomCodes: savedCodes,
         screenshotName: fileName,
         screenshotData: dataUrl.length < 300000 ? dataUrl : '',
         status: 'Waiting for Approval',
@@ -3525,7 +3875,7 @@
         sendBtn.disabled = false;
         closeBookingModal();
         fireFullConfetti();
-        const modeNote = isMulti ? (' (' + newBooking.playType + ' - ' + cleanedPlayers.length + ' Players: ' + cleanedPlayers.join(', ') + ')') : '';
+        const modeNote = isMulti ? (' (' + newBooking.playType + ' - Room Codes: ' + savedCodes.join(', ') + ')') : '';
         const waText = 'Assalam-o-Alaikum PlayCloudPK, Maine payment bhej di hai, Game: ' + newBooking.game + modeNote + ', Hours: ' + newBooking.hours + ', Please approve karo';
         document.getElementById('whatsappConfirmLink').href = 'https://wa.me/923103046660?text=' + encodeURIComponent(waText);
         document.getElementById('whatsappModal').classList.add('open');
@@ -3707,7 +4057,12 @@
     function sendPcControlPayload(payload) {
       if (activePcControlChannel && activePcControlChannel.readyState === 'open') {
         try {
-          activePcControlChannel.send(JSON.stringify(payload));
+          const slot = Number(window._activePlayerSlot || 1);
+          const enriched = Object.assign({}, payload, {
+            playerSlot: slot,
+            controllerIndex: Math.max(0, slot - 1)
+          });
+          activePcControlChannel.send(JSON.stringify(enriched));
         } catch (e) {}
       }
     }
@@ -3800,6 +4155,7 @@
         });
         const gameId = matched ? (matched.id || matched.name) : String(booking.game || '').replace(/\(free trail\)/gi, '').trim();
 
+        const playerSlot = Number(booking.playerSlot || 1);
         const startRes = await cloudFetch(`${CLOUD_SERVER_ORIGIN}/api/session/start`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -3808,6 +4164,9 @@
             user: booking.userName || 'Player',
             players: booking.players || [booking.userName || 'Player'],
             playType: booking.playType || 'SINGLE',
+            playerSlot: playerSlot,
+            controllerIndex: Math.max(0, playerSlot - 1),
+            roomCode: booking.roomCode || '',
             width: autoRes.width,
             height: autoRes.height
           })
@@ -3931,6 +4290,232 @@
       }
     }
 
+    
+    /* ============================================================
+       ROOM CODE JOIN, FRIEND VERIFICATION & SPLIT SCREEN PLAYER SLOT
+       ============================================================ */
+    let activePendingRoomCode = '';
+
+    function normalizeRoomCodeInput(raw) {
+      let val = String(raw || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
+      if (!val.includes('-') && /^[A-Z]{3}\d{3,4}$/.test(val)) {
+        val = val.slice(0, 3) + '-' + val.slice(3);
+      }
+      return val;
+    }
+
+    function onHomeRoomCodeInput(inp) {
+      const err = document.getElementById('homeRoomCodeError');
+      if (err) err.classList.remove('show');
+      const upper = String(inp.value || '').toUpperCase();
+      if (inp.value !== upper) inp.value = upper;
+    }
+
+    function showRoomCodeError(msg) {
+      const err = document.getElementById('homeRoomCodeError');
+      if (err) {
+        err.textContent = msg || 'Ghalat Code hai, dobara check karo';
+        err.classList.add('show');
+      }
+      showToast(msg || 'Ghalat Code hai, dobara check karo');
+    }
+
+    function renderHostActiveInvites() {
+      const box = document.getElementById('hostActiveInvitesBox');
+      if (!box) return;
+      const cur = getCurrentUser();
+      if (!cur) {
+        box.style.display = 'none';
+        box.innerHTML = '';
+        return;
+      }
+      const invites = Object.values(getRoomInvites()).filter(inv => inv && inv.hostUserId === cur.id && !inv.used);
+      if (!invites.length) {
+        box.style.display = 'none';
+        box.innerHTML = '';
+        return;
+      }
+      box.style.display = 'block';
+      box.innerHTML =
+        '<div style="display:inline-flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:8px 14px;border-radius:10px;background:rgba(8,0,18,0.72);border:1px solid rgba(168,85,247,0.45);">' +
+          '<span style="font-size:0.84rem;font-weight:800;color:#FDE047;">🔑 Tumhare Active Room Codes:</span>' +
+          invites.map(inv => {
+            const wa = 'PlayCloud PK par Split Screen (' + inv.game + ') me Player ' + inv.playerSlot + ' banne ke liye Home Page par ye Room Code Paste karo: ' + inv.code;
+            return (
+              '<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;background:rgba(139,92,246,0.22);border:1px solid rgba(250,204,21,0.5);font-size:0.82rem;font-weight:800;">' +
+                'P' + inv.playerSlot + ' (' + escapeHtml(inv.targetName || 'Dost') + '): <strong style="color:#FDE047;">' + escapeHtml(inv.code) + '</strong>' +
+                '<button type="button" class="btn btn-outline btn-sm" style="padding:2px 8px;font-size:0.68rem;" onclick="copyText(\'' + escapeJs(inv.code) + '\', \'Room Code Copy ho gaya!\')">COPY</button>' +
+                '<a href="https://wa.me/?text=' + encodeURIComponent(wa) + '" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="padding:2px 8px;font-size:0.68rem;">WA</a>' +
+              '</span>'
+            );
+          }).join('') +
+        '</div>';
+    }
+
+    function verifyAndJoinRoomCode() {
+      const inp = document.getElementById('homeRoomCodeInput');
+      const code = normalizeRoomCodeInput(inp ? inp.value.trim() : '');
+      if (!code || code.length < 6) {
+        showRoomCodeError('Ghalat Code hai, dobara check karo');
+        return;
+      }
+
+      const invites = getRoomInvites();
+      const invite = invites[code];
+      if (!invite || invite.used || invite.rejected) {
+        showRoomCodeError('Ghalat Code hai, dobara check karo');
+        return;
+      }
+
+      const curUser = getCurrentUser();
+      if (curUser && invite.hostUserId === curUser.id) {
+        showRoomCodeError('Ye tumhara apna Host Code hai — apne dost ko bhejo!');
+        return;
+      }
+
+      // Strict identity check: if code is locked to a specific userId or targetName, verify logged-in user matches
+      if (curUser) {
+        if (invite.targetUserId && invite.targetUserId !== curUser.id) {
+          showRoomCodeError('Ye Room Code kisi aur dost (' + invite.targetName + ') ke liye hai! Ghalat dost allowed nahi.');
+          return;
+        }
+        if (!invite.targetUserId && invite.targetName && !/^player\s*\d+$/i.test(invite.targetName)) {
+          if (curUser.name.trim().toLowerCase() !== invite.targetName.trim().toLowerCase()) {
+            showRoomCodeError('Ye Room Code sirf "' + invite.targetName + '" ke liye bana hai! Ghalat Code hai, dobara check karo');
+            return;
+          }
+        }
+      }
+
+      // Show Friend / Host Verification Popup with Name + Photo + YES / NO
+      activePendingRoomCode = code;
+      const displayFriendName = (invite.targetName && !/^player\s*\d+$/i.test(invite.targetName))
+        ? invite.targetName
+        : (curUser ? curUser.name : invite.hostName);
+      const displayPhoto = invite.targetPhoto || invite.hostPhoto || '';
+      const initial = (displayFriendName.trim()[0] || 'P').toUpperCase();
+      const avatarHtml = displayPhoto
+        ? '<img src="' + escapeHtml(displayPhoto) + '" alt="' + escapeHtml(displayFriendName) + '" />'
+        : escapeHtml(initial);
+
+      const verifyBody = document.getElementById('roomVerifyBody');
+      verifyBody.innerHTML =
+        '<div class="friend-verify-avatar">' + avatarHtml + '</div>' +
+        '<div style="font-family:Orbitron,sans-serif;font-weight:900;font-size:1.15rem;color:#FFFFFF;margin-bottom:4px;">' + escapeHtml(displayFriendName) + '</div>' +
+        '<div style="font-size:0.86rem;color:#C4B5FD;font-weight:700;margin-bottom:12px;">Host: ' + escapeHtml(invite.hostName) + ' &bull; Game: ' + escapeHtml(invite.game) + ' &bull; <span style="color:#FDE047;">Player ' + invite.playerSlot + '</span></div>' +
+        '<div style="padding:14px;border-radius:10px;background:rgba(139,92,246,0.18);border:1px solid rgba(250,204,21,0.55);margin-bottom:16px;">' +
+          '<p style="font-size:1.15rem;font-weight:900;color:#FFFFFF;margin:0;">Kya aap <span style="color:#FDE047;">' + escapeHtml(displayFriendName) + '</span> ko Add karna chahte ho? YES / NO</p>' +
+        '</div>' +
+        '<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">' +
+          '<button type="button" class="btn btn-join-room-glow" style="min-height:46px;padding:10px 28px;" onclick="confirmRoomCodeJoin()">✅ YES</button>' +
+          '<button type="button" class="btn btn-danger" style="min-height:46px;padding:10px 26px;" onclick="closeRoomVerifyModal(true)">❌ NO</button>' +
+        '</div>';
+
+      document.getElementById('roomVerifyModal').classList.add('open');
+    }
+
+    function closeRoomVerifyModal(wasRejected) {
+      document.getElementById('roomVerifyModal').classList.remove('open');
+      if (wasRejected && activePendingRoomCode) {
+        const inp = document.getElementById('homeRoomCodeInput');
+        if (inp) inp.value = '';
+        showToast('Wapas aa gaye — Dost Add nahi hua.');
+      }
+      activePendingRoomCode = '';
+    }
+
+    function confirmRoomCodeJoin() {
+      const code = activePendingRoomCode;
+      if (!code) return;
+      const invites = getRoomInvites();
+      const invite = invites[code];
+      if (!invite || invite.used || invite.rejected) {
+        closeRoomVerifyModal(false);
+        showRoomCodeError('Ghalat Code hai, dobara check karo');
+        return;
+      }
+
+      let curUser = getCurrentUser();
+      const targetName = (invite.targetName && !/^player\s*\d+$/i.test(invite.targetName)) ? invite.targetName : '';
+
+      // If not logged in yet, auto-create/bind verified friend session with exact targetName so wrong friend cannot enter
+      if (!curUser) {
+        const users = getUsers();
+        if (invite.targetUserId) {
+          curUser = users.find(u => u.id === invite.targetUserId) || null;
+        }
+        if (!curUser) {
+          const joinerName = targetName || ('Player ' + invite.playerSlot);
+          curUser = {
+            id: 'FRIEND-' + Date.now(),
+            name: joinerName,
+            phone: 'ROOM-' + code,
+            isGuest: true,
+            createdAt: new Date().toLocaleDateString('en-PK', { year: 'numeric', month: 'short', day: 'numeric' })
+          };
+          users.push(curUser);
+          writeStore(STORAGE_KEYS.USERS, users);
+        }
+        writeStore(STORAGE_KEYS.CURRENT_USER, curUser.id);
+      } else {
+        if (invite.targetUserId && invite.targetUserId !== curUser.id) {
+          closeRoomVerifyModal(false);
+          showRoomCodeError('Ye Room Code kisi aur dost ke liye hai!');
+          return;
+        }
+        if (targetName && curUser.name.trim().toLowerCase() !== targetName.toLowerCase()) {
+          closeRoomVerifyModal(false);
+          showRoomCodeError('Naam match nahi hua! Sirf ' + targetName + ' is code se join kar sakta hai.');
+          return;
+        }
+      }
+
+      // Burn the Room Code immediately (1-time use only for this specific friend)
+      invite.used = true;
+      invite.usedAt = Date.now();
+      invite.joinedByUserId = curUser.id;
+      invite.joinedByName = curUser.name;
+      invites[code] = invite;
+      saveRoomInvites(invites);
+
+      // Update booking player slot record
+      const bookings = getBookings();
+      const hostBooking = bookings.find(b => b.id === invite.bookingId);
+      if (hostBooking) {
+        if (!Array.isArray(hostBooking.players)) hostBooking.players = [hostBooking.userName];
+        hostBooking.players[invite.playerSlot - 1] = curUser.name;
+        if (invite.playerSlot === 2) hostBooking.p2 = curUser.name;
+        if (invite.playerSlot === 3) hostBooking.p3 = curUser.name;
+        if (invite.playerSlot === 4) hostBooking.p4 = curUser.name;
+        writeStore(STORAGE_KEYS.BOOKINGS, bookings);
+      }
+
+      activePendingRoomCode = '';
+      document.getElementById('roomVerifyModal').classList.remove('open');
+      const inp = document.getElementById('homeRoomCodeInput');
+      if (inp) inp.value = '';
+
+      fireFullConfetti();
+      showToast('🎮 ' + curUser.name + ' Split Screen me Player ' + invite.playerSlot + ' ban gaya!');
+      renderAll();
+
+      // Launch Split Screen Stream directly as Player 2 / Player 3 / Player 4 with dedicated Controller
+      const splitBooking = {
+        id: invite.bookingId || ('SPLIT-' + Date.now()),
+        userId: curUser.id,
+        userName: curUser.name,
+        hostName: invite.hostName,
+        game: invite.game,
+        hours: hostBooking ? Number(hostBooking.hours || 1) : 1,
+        playType: 'SPLIT_SCREEN',
+        gameMode: 'split',
+        playerSlot: invite.playerSlot,
+        roomCode: code,
+        players: hostBooking ? hostBooking.players : [invite.hostName, curUser.name]
+      };
+      openPlayerModal(splitBooking);
+    }
+
     async function openPlayerModal(booking) {
       const titleEl = document.getElementById('playerModalTitle');
       const bodyEl = document.getElementById('playerModalBody');
@@ -3945,7 +4530,10 @@
       const coverUrl = gameObj ? (gameObj.photo || coverCache[gameObj.id] || gameObj.image || '') : '';
       const autoRes = getAutoStreamResolution();
 
-      titleEl.textContent = booking.isTrial ? (booking.game + ' — 🎁 FREE TRAIL') : (booking.game + ' — PLAYCLOUD LIVE');
+      const activeSlotNum = Number(booking.playerSlot || 1);
+      window._activePlayerSlot = activeSlotNum;
+      const slotTag = activeSlotNum > 1 ? (' • 🎮 PLAYER ' + activeSlotNum + ' CONTROLLER') : (booking.playType === 'SPLIT_SCREEN' ? ' • 👑 PLAYER 1 (HOST)' : '');
+      titleEl.textContent = (booking.isTrial ? (booking.game + ' — 🎁 FREE TRAIL') : (booking.game + ' — PLAYCLOUD LIVE')) + slotTag;
       bodyEl.innerHTML =
         '<div class="ps-overlay-wrap" oncontextmenu="return false;">' +
           (coverUrl ? '<img class="ps-game-cover-bg" src="' + escapeHtml(coverUrl) + '" alt="' + escapeHtml(booking.game) + '" referrerpolicy="no-referrer" />' : '') +
@@ -5319,6 +5907,7 @@
       renderHeader();
       renderLiveStatus();
       renderHomeStats();
+      renderHostActiveInvites();
       renderGameVotes();
       renderBanksMarquee();
       renderGames();
@@ -5380,6 +5969,7 @@
         'pcpk_ref_counts_v1',
         'pcpk_free_minutes_v1',
         'pcpk_free_trials_v1',
+        'pcpk_room_invites_v1',
         'pcpk_cloud_url_shared_v1'
       ];
 
