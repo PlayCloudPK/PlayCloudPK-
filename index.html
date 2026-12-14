@@ -2232,7 +2232,15 @@
     // ============================================================
     // PLAYCLOUD ENTERPRISE WEBRTC ENGINE CONFIG (CLOUDFLARE TUNNEL + AUTO GAMES)
     // ============================================================
-    let CLOUD_SERVER_ORIGIN = localStorage.getItem('pcpk_cloud_url_v1') || 'https://together-marble-summer-suggest.trycloudflare.com';
+    let CLOUD_SERVER_ORIGIN = localStorage.getItem('pcpk_cloud_url_v1') || 'https://sandy-juvenile-nanometer.ngrok-free.dev';
+    if (CLOUD_SERVER_ORIGIN.includes('trycloudflare.com')) {
+      CLOUD_SERVER_ORIGIN = 'https://sandy-juvenile-nanometer.ngrok-free.dev';
+      try { localStorage.setItem('pcpk_cloud_url_v1', CLOUD_SERVER_ORIGIN); } catch (e) {}
+    }
+    function cloudFetch(url, options = {}) {
+      const headers = Object.assign({ 'ngrok-skip-browser-warning': 'true' }, options.headers || {});
+      return fetch(url, Object.assign({}, options, { headers }));
+    }
     let liveEnterpriseGamesCache = [];
 
     function setCloudServerUrl(newUrl) {
@@ -2262,9 +2270,11 @@
 
     async function syncEnterpriseGames() {
       try {
-        const res = await fetch(`${CLOUD_SERVER_ORIGIN}/api/games`, { cache: 'no-store' });
+        const res = await cloudFetch(`${CLOUD_SERVER_ORIGIN}/api/games`, { cache: 'no-store' });
         if (res.ok) {
-          const data = await res.json();
+          const rawText = await res.text();
+          if (rawText.trim().startsWith('<')) return liveEnterpriseGamesCache;
+          const data = JSON.parse(rawText);
           liveEnterpriseGamesCache = Array.isArray(data) ? data : (data.games || []);
           if (liveEnterpriseGamesCache.length && typeof renderGames === 'function') {
             renderGames();
@@ -3752,7 +3762,9 @@
           }
         }
       });
+      videoEl.addEventListener('contextmenu', (e) => e.preventDefault());
       videoEl.addEventListener('mousedown', (e) => {
+        e.preventDefault();
         sendPcControlPayload({ type: 'mousedown', button: e.button });
       });
       videoEl.addEventListener('mouseup', (e) => {
@@ -3781,7 +3793,7 @@
         });
         const gameId = matched ? (matched.id || matched.name) : String(booking.game || '').replace(/\(free trail\)/gi, '').trim();
 
-        const startRes = await fetch(`${CLOUD_SERVER_ORIGIN}/api/session/start`, {
+        const startRes = await cloudFetch(`${CLOUD_SERVER_ORIGIN}/api/session/start`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -3791,7 +3803,11 @@
             height: autoRes.height
           })
         });
-        const startData = await startRes.json();
+        const startText = await startRes.text();
+        if (startText.trim().startsWith('<')) {
+          throw new Error('Ngrok warning ya server offline hai (HTML response mila)');
+        }
+        const startData = JSON.parse(startText);
 
         if (startData.status === 'queued') {
           if (pFill) pFill.style.width = '55%';
@@ -3862,7 +3878,7 @@
           setTimeout(resolve, 1800);
         });
 
-        const offerRes = await fetch(`${CLOUD_SERVER_ORIGIN}/api/webrtc/offer`, {
+        const offerRes = await cloudFetch(`${CLOUD_SERVER_ORIGIN}/api/webrtc/offer`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -3901,7 +3917,7 @@
 
       } catch (err) {
         if (pStatus) {
-          pStatus.innerHTML = '⚠️ Server se connect nahi ho saka: ' + escapeHtml(err.message || 'Offline') + '<br><span style="font-size:0.78rem;color:#FDE047;">Check karo ke PC par playcloud_engine.py aur Cloudflare Tunnel chal raha hai!</span>';
+          pStatus.innerHTML = '⚠️ Server se connect nahi ho saka: ' + escapeHtml(err.message || 'Offline') + '<br><span style="font-size:0.78rem;color:#FDE047;">Check karo ke PC par playcloud_engine.py aur Ngrok Tunnel chal raha hai!</span>';
         }
       }
     }
@@ -4002,7 +4018,7 @@
         activePcPeer = null;
       }
       if (activePcSessionId) {
-        fetch(`${CLOUD_SERVER_ORIGIN}/api/session/stop`, {
+        cloudFetch(`${CLOUD_SERVER_ORIGIN}/api/session/stop`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ session_id: activePcSessionId })
@@ -4575,8 +4591,8 @@
       box.innerHTML =
         '<div class="glass-card" style="padding:14px 16px;margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">' +
           '<div style="flex:1;min-width:240px;">' +
-            '<div style="font-size:0.78rem;color:#FDE047;font-weight:800;margin-bottom:4px;">🌐 CLOUDFLARE TUNNEL SERVER URL (Live Stream Link)</div>' +
-            '<input type="text" id="adminCloudUrlInput" class="input-field" value="' + escapeHtml(CLOUD_SERVER_ORIGIN) + '" placeholder="https://xxxx.trycloudflare.com" />' +
+            '<div style="font-size:0.78rem;color:#FDE047;font-weight:800;margin-bottom:4px;">🌐 NGROK / TUNNEL SERVER URL (Live Stream Link)</div>' +
+            '<input type="text" id="adminCloudUrlInput" class="input-field" value="' + escapeHtml(CLOUD_SERVER_ORIGIN) + '" placeholder="https://xxxx.ngrok-free.dev" />' +
           '</div>' +
           '<div style="display:flex;gap:8px;align-items:center;">' +
             '<button class="btn btn-sm" onclick="setCloudServerUrl(document.getElementById(\'adminCloudUrlInput\').value);showToast(\'Cloud Tunnel Link Save Ho Gaya!\');">SAVE SERVER URL</button>' +
