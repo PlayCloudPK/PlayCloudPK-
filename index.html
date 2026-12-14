@@ -11,7 +11,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>PlayCloud PK - Pakistan No.1 Cloud Gaming | FIFA 19, Tekken, GTA 5 Khelo</title>
-  <meta name="description" content="PlayCloud PK - Pakistan ka apna Cloud Gaming - FIFA 19, 18, Tekken, GTA 5, Split Screen Duo - Sasta, Fast, 4K 60 FPS" />
+  <meta name="description" content="PlayCloud PK - Pakistan ka apna Cloud Gaming - FIFA 19, 18, Tekken, GTA 5, Split Screen 4 Players - Sasta, Fast, 4K 60 FPS" />
   <meta name="keywords" content="PlayCloud PK, PlayCloud Pakistan, Cloud Gaming Pakistan, FIFA 19 Pakistan, Online Gaming Pakistan" />
   <meta name="author" content="PlayCloud PK" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -22,11 +22,11 @@
   <meta property="og:site_name" content="PlayCloud PK" />
   <meta property="og:locale" content="en_PK" />
   <meta property="og:title" content="PlayCloud PK - Pakistan No.1 Cloud Gaming | FIFA 19, Tekken, GTA 5 Khelo" />
-  <meta property="og:description" content="PlayCloud PK - Pakistan ka apna Cloud Gaming - FIFA 19, 18, Tekken, GTA 5, Split Screen Duo - Sasta, Fast, 4K 60 FPS" />
+  <meta property="og:description" content="PlayCloud PK - Pakistan ka apna Cloud Gaming - FIFA 19, 18, Tekken, GTA 5, Split Screen 4 Players - Sasta, Fast, 4K 60 FPS" />
   <meta property="og:url" content="https://playcloudpk.github.io/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="PlayCloud PK - Pakistan No.1 Cloud Gaming | FIFA 19, Tekken, GTA 5 Khelo" />
-  <meta name="twitter:description" content="PlayCloud PK - Pakistan ka apna Cloud Gaming - FIFA 19, 18, Tekken, GTA 5, Split Screen Duo - Sasta, Fast, 4K 60 FPS" />
+  <meta name="twitter:description" content="PlayCloud PK - Pakistan ka apna Cloud Gaming - FIFA 19, 18, Tekken, GTA 5, Split Screen 4 Players - Sasta, Fast, 4K 60 FPS" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -34,7 +34,7 @@
     "name": "PlayCloud PK",
     "alternateName": ["PlayCloud Pakistan", "PlayCloudPK"],
     "url": "https://playcloudpk.github.io/",
-    "description": "PlayCloud PK - Pakistan ka apna Cloud Gaming - FIFA 19, 18, Tekken, GTA 5, Split Screen Duo - Sasta, Fast, 4K 60 FPS",
+    "description": "PlayCloud PK - Pakistan ka apna Cloud Gaming - FIFA 19, 18, Tekken, GTA 5, Split Screen 4 Players - Sasta, Fast, 4K 60 FPS",
     "potentialAction": {
       "@type": "SearchAction",
       "target": "https://playcloudpk.github.io/?q={search_term_string}",
@@ -57,6 +57,7 @@
       --text: #FFFFFF;
       --muted: #E2D9F3;
       --gold: #FACC15;
+      --ctrl-scale: 1;
     }
 
     * {
@@ -77,10 +78,14 @@
       flex-direction: column;
       line-height: 1.45;
       overflow-x: hidden;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
     }
 
     h1, h2, h3, .font-orbitron {
-      font-family: 'Regan', 'Orbitron', sans-serif;
+      font-family: 'Orbitron', sans-serif;
       font-weight: 900;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -93,6 +98,18 @@
       border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 12px;
       box-shadow: 0 8px 32px rgba(255, 255, 255, 0.06);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      will-change: transform;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(253, 224, 71, 0.72);
+      box-shadow: 0 14px 36px rgba(251, 191, 36, 0.28), 0 0 22px rgba(249, 115, 22, 0.28);
+    }
+
+    .modal-backdrop .glass-card:hover {
+      transform: none;
     }
 
     /* HEADER */
@@ -124,7 +141,7 @@
       flex-wrap: wrap;
     }
 
-    /* STICKY NORMAL PATTI */
+    /* STICKY NAV BAR */
     .nav-bar {
       position: sticky;
       top: 0;
@@ -174,7 +191,7 @@
 
     /* BUTTONS */
     .btn {
-      font-family: 'Regan', 'Orbitron', sans-serif;
+      font-family: 'Orbitron', sans-serif;
       font-weight: 700;
       font-size: 0.82rem;
       padding: 10px 18px;
@@ -191,6 +208,25 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -75%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+
+    .btn:hover::after {
+      left: 135%;
     }
 
     .btn:hover:not(:disabled),
@@ -238,6 +274,15 @@
       padding: 28px 18px 48px;
     }
 
+    @media (min-width: 1920px) {
+      main {
+        max-width: 1680px;
+      }
+      body {
+        font-size: 18px;
+      }
+    }
+
     .page-section {
       display: none;
     }
@@ -251,6 +296,32 @@
       margin-bottom: 18px;
       color: #FFFFFF;
       text-shadow: 0 0 14px rgba(168, 85, 247, 0.55);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .badge-live {
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: rgba(139, 92, 246, 0.25);
+      border: 1px solid rgba(168, 85, 247, 0.65);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #FDE047;
     }
 
     /* HOME */
@@ -333,7 +404,7 @@
     }
 
     .filter-btn {
-      font-family: 'Regan', 'Orbitron', sans-serif;
+      font-family: 'Orbitron', sans-serif;
       font-weight: 700;
       font-size: 0.74rem;
       padding: 8px 14px;
@@ -367,6 +438,19 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(249, 115, 22, 0.75);
+      box-shadow: 0 12px 28px rgba(139, 92, 246, 0.38), 0 0 22px rgba(249, 115, 22, 0.32);
+    }
+
+    .game-card:hover .btn {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.65), rgba(249, 115, 22, 0.65));
+      border-color: rgba(249, 115, 22, 0.9);
+      box-shadow: 0 0 16px rgba(249, 115, 22, 0.55);
     }
 
     .game-media {
@@ -483,7 +567,7 @@
     }
 
     /* FORMS & INPUTS */
-    .input-field {
+    .input-field, .field {
       width: 100%;
       padding: 10px 12px;
       border-radius: 6px;
@@ -495,10 +579,10 @@
       font-weight: 600;
     }
 
-    .input-field:focus {
+    .input-field:focus, .field:focus {
       outline: none;
-      border-color: var(--neon-bright);
-      box-shadow: 0 0 10px rgba(168, 85, 247, 0.45);
+      border-color: #F97316;
+      box-shadow: 0 0 16px rgba(249, 115, 22, 0.72);
     }
 
     .form-group {
@@ -542,6 +626,15 @@
       border-color: rgba(249, 115, 22, 0.85);
       color: #FFFFFF;
       box-shadow: 0 0 16px rgba(168, 85, 247, 0.6), 0 0 22px rgba(249, 115, 22, 0.4);
+      animation: choiceBounce 0.35s ease;
+    }
+
+    .player-row-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
     }
 
     /* TABLES */
@@ -618,10 +711,6 @@
       max-height: 90vh;
       overflow-y: auto;
       padding: 24px;
-    }
-
-    .choice-btn.selected {
-      animation: choiceBounce 0.35s ease;
     }
 
     .ss-received {
@@ -752,22 +841,6 @@
       font-weight: 600;
     }
 
-    .footer-links {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links a {
-      color: var(--muted);
-      text-decoration: none;
-    }
-
-    .footer-links a:hover {
-      color: #FFFFFF;
-      text-shadow: 0 0 8px var(--neon-bright);
-    }
-
     /* LIVE TICKER */
     .live-ticker {
       width: 100%;
@@ -841,23 +914,6 @@
       color: #FDE68A;
     }
 
-    /* GAME CARD HOVER */
-    .game-card {
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-    }
-
-    .game-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(249, 115, 22, 0.75);
-      box-shadow: 0 12px 28px rgba(139, 92, 246, 0.38), 0 0 22px rgba(249, 115, 22, 0.32);
-    }
-
-    .game-card:hover .btn {
-      background: linear-gradient(135deg, rgba(139, 92, 246, 0.65), rgba(249, 115, 22, 0.65));
-      border-color: rgba(249, 115, 22, 0.9);
-      box-shadow: 0 0 16px rgba(249, 115, 22, 0.55);
-    }
-
     /* SPIN WHEEL */
     .wheel-wrap {
       position: relative;
@@ -905,7 +961,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Regan', 'Orbitron', sans-serif;
+      font-family: 'Orbitron', sans-serif;
       font-weight: 900;
       font-size: 0.72rem;
     }
@@ -949,31 +1005,12 @@
       flex-shrink: 0;
     }
 
-    .bank-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Regan', 'Orbitron', sans-serif;
-      font-weight: 900;
-      font-size: 0.78rem;
-      color: #FFFFFF;
-    }
-
     .bank-card-name {
       font-family: 'Rajdhani', sans-serif;
       font-weight: 700;
       font-size: 0.85rem;
       text-align: center;
       color: #111827;
-    }
-
-    .input-field:focus {
-      outline: none;
-      border-color: #F97316;
-      box-shadow: 0 0 16px rgba(249, 115, 22, 0.72);
     }
 
     @keyframes letterBounce {
@@ -1048,7 +1085,7 @@
     }
 
     .bank-text-logo {
-      font-family: 'Regan', 'Orbitron', sans-serif;
+      font-family: 'Orbitron', sans-serif;
       font-weight: 900;
       font-size: 0.92rem;
       line-height: 1.15;
@@ -1085,96 +1122,19 @@
       color: #CBD5E1;
     }
 
-    .split-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .controller-pad {
-      padding: 16px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.06);
-      text-align: center;
-    }
-
-    .pad-btns {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 10px;
-      flex-wrap: wrap;
-    }
-
-    .pad-key {
-      padding: 8px 12px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      background: rgba(255, 255, 255, 0.1);
-      color: #FFFFFF;
-      font-family: 'Regan', 'Orbitron', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
-
     /* EVENT SYSTEM THEMES */
-    body[data-event-theme="christmas"] {
-      --bg: #140407;
-      --neon1: #EF4444;
-      --neon2: #22C55E;
-      --accent-grad: linear-gradient(135deg, rgba(239, 68, 68, 0.48), rgba(34, 197, 94, 0.45));
-    }
-    body[data-event-theme="eid"],
-    body[data-event-theme="rabi"] {
-      --bg: #03130B;
-      --neon1: #10B981;
-      --neon2: #FBBF24;
-      --accent-grad: linear-gradient(135deg, rgba(16, 185, 129, 0.48), rgba(251, 191, 36, 0.45));
-    }
-    body[data-event-theme="eidazha"] {
-      --bg: #071409;
-      --neon1: #22C55E;
-      --neon2: #B45309;
-      --accent-grad: linear-gradient(135deg, rgba(34, 197, 94, 0.45), rgba(180, 83, 9, 0.48));
-    }
-    body[data-event-theme="ramzan"] {
-      --bg: #021008;
-      --neon1: #059669;
-      --neon2: #F59E0B;
-      --accent-grad: linear-gradient(135deg, rgba(5, 150, 105, 0.48), rgba(245, 158, 11, 0.45));
-    }
-    body[data-event-theme="pakistan"] {
-      --bg: #021208;
-      --neon1: #16A34A;
-      --neon2: #E2E8F0;
-      --accent-grad: linear-gradient(135deg, rgba(22, 163, 74, 0.50), rgba(255, 255, 255, 0.35));
-    }
-    body[data-event-theme="newyear"] {
-      --bg: #0D0219;
-      --neon1: #A855F7;
-      --neon2: #FACC15;
-      --accent-grad: linear-gradient(135deg, rgba(168, 85, 247, 0.50), rgba(250, 204, 21, 0.45));
-    }
-    body[data-event-theme="easter"] {
-      --bg: #130B1A;
-      --neon1: #F472B6;
-      --neon2: #38BDF8;
-      --accent-grad: linear-gradient(135deg, rgba(244, 114, 182, 0.44), rgba(56, 189, 248, 0.44));
-    }
-    body[data-event-theme="halloween"] {
-      --bg: #0A0502;
-      --neon1: #F97316;
-      --neon2: #A855F7;
-      --accent-grad: linear-gradient(135deg, rgba(249, 115, 22, 0.52), rgba(17, 24, 39, 0.65));
-    }
-    body[data-event-theme="blackfriday"] {
-      --bg: #030308;
-      --neon1: #22D3EE;
-      --neon2: #F43F5E;
-      --accent-grad: linear-gradient(135deg, rgba(34, 211, 238, 0.48), rgba(244, 63, 94, 0.48));
-    }
+    body[data-event-theme="christmas"] { --bg: #140407; }
+    body[data-event-theme="eid"], body[data-event-theme="rabi"] { --bg: #03130B; }
+    body[data-event-theme="eidazha"] { --bg: #071409; }
+    body[data-event-theme="ramzan"] { --bg: #021008; }
+    body[data-event-theme="pakistan"] { --bg: #021208; }
+    body[data-event-theme="newyear"] { --bg: #0D0219; }
+    body[data-event-theme="easter"] { --bg: #130B1A; }
+    body[data-event-theme="halloween"] { --bg: #0A0502; }
+    body[data-event-theme="blackfriday"] { --bg: #030308; }
+    body[data-event-theme="valentine"] { --bg: #17040C; }
+    body[data-event-theme="fathers"] { --bg: #040B1A; }
+    body[data-event-theme="ashura"] { --bg: #050507; }
 
     .event-fx-layer {
       position: fixed;
@@ -1213,10 +1173,13 @@
     .event-countdown-title {
       font-family: 'Orbitron', sans-serif;
       font-weight: 900;
-      font-size: clamp(0.98rem, 2.2vw, 1.26rem);
+      font-size: clamp(1.15rem, 2.8vw, 1.65rem);
       letter-spacing: 0.8px;
-      color: #FFF;
       text-transform: uppercase;
+      background: linear-gradient(90deg, #FFFFFF, #FDE047, #FB923C);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(251, 191, 36, 0.35));
     }
     .event-countdown-sub {
       margin-top: 6px;
@@ -1257,80 +1220,24 @@
       color: #FDBA74;
     }
 
-    .glass-card {
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
-      will-change: transform;
+    .top3-podium {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
     }
-    .glass-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(253, 224, 71, 0.72);
-      box-shadow: 0 14px 36px rgba(251, 191, 36, 0.28), 0 0 22px rgba(249, 115, 22, 0.28);
+    .podium-card {
+      padding: 18px;
+      text-align: center;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: linear-gradient(135deg, rgba(139,92,246,0.18), rgba(249,115,22,0.14));
     }
-    .modal-backdrop .glass-card:hover {
-      transform: none;
-    }
-    .btn {
-      position: relative;
-      overflow: hidden;
-    }
-    .btn::after {
-      content: "";
-      position: absolute;
-      top: -50%;
-      left: -75%;
-      width: 50%;
-      height: 200%;
-      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.42), transparent);
-      transform: skewX(-22deg);
-      transition: left 0.55s ease;
-      pointer-events: none;
-    }
-    .btn:hover::after {
-      left: 135%;
-    }
-    .event-countdown-title {
-      font-size: clamp(1.15rem, 2.8vw, 1.65rem) !important;
-      background: linear-gradient(90deg, #FFFFFF, #FDE047, #FB923C);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 10px rgba(251, 191, 36, 0.35));
-    }
+    .podium-1 { border-color: #FACC15; box-shadow: 0 0 22px rgba(250,204,21,0.3); }
+    .podium-2 { border-color: #CBD5E1; }
+    .podium-3 { border-color: #FB923C; }
 
-    body[data-event-theme="valentine"] {
-      --bg: #17040C;
-      --neon1: #F43F5E;
-      --neon2: #EC4899;
-      --accent-grad: linear-gradient(135deg, rgba(244, 63, 94, 0.48), rgba(236, 72, 153, 0.45));
-    }
-    body[data-event-theme="fathers"] {
-      --bg: #040B1A;
-      --neon1: #3B82F6;
-      --neon2: #FBBF24;
-      --accent-grad: linear-gradient(135deg, rgba(59, 130, 246, 0.48), rgba(251, 191, 36, 0.45));
-    }
-    body[data-event-theme="ashura"] {
-      --bg: #050507;
-      --neon1: #94A3B8;
-      --neon2: #10B981;
-      --accent-grad: linear-gradient(135deg, rgba(148, 163, 184, 0.38), rgba(16, 185, 129, 0.35));
-    }
-
-    body {
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: env(safe-area-inset-bottom);
-      padding-left: env(safe-area-inset-left);
-      padding-right: env(safe-area-inset-right);
-    }
-    @media (min-width: 1920px) {
-      .main-container, main {
-        max-width: 1680px;
-      }
-      body {
-        font-size: 18px;
-      }
-    }
-
-    /* DIRECT MOONLIGHT-WEB STREAM PLAYER (FULLSCREEN + STRETCH VIDEO) */
+    /* DIRECT WEBRTC STREAM PLAYER */
     #playerModal {
       padding: 0 !important;
     }
@@ -1376,22 +1283,6 @@
       flex-direction: column;
       position: relative;
     }
-    .top3-podium {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-    .podium-card {
-      padding: 18px;
-      text-align: center;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.22);
-      background: linear-gradient(135deg, rgba(139,92,246,0.18), rgba(249,115,22,0.14));
-    }
-    .podium-1 { border-color: #FACC15; box-shadow: 0 0 22px rgba(250,204,21,0.3); }
-    .podium-2 { border-color: #CBD5E1; }
-    .podium-3 { border-color: #FB923C; }
     .launcher-card {
       position: relative;
       z-index: 2;
@@ -1463,7 +1354,6 @@
       pointer-events: none;
       z-index: 0;
     }
-    .playit-stream-iframe,
     .playcloud-native-video {
       position: absolute;
       inset: 0;
@@ -1509,21 +1399,8 @@
       from { opacity: 0; transform: scale(0.98); }
       to { opacity: 1; transform: scale(1); }
     }
-    .ps-game-bg {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      pointer-events: none;
-      z-index: 1;
-    }
 
-    /* PROFESSIONAL MOBILE TOUCH CONTROLLER (PS5 / XBOX STYLE) */
-    :root {
-      --ctrl-scale: 1;
-    }
+    /* PROFESSIONAL MOBILE TOUCH CONTROLLER */
     .mobile-ctrl-overlay {
       position: absolute;
       inset: 0;
@@ -1534,17 +1411,13 @@
       -webkit-user-select: none;
       touch-action: none;
     }
-    /* Show ONLY on Mobile AND ONLY when Full Screen AND active */
     @media (pointer: coarse), (max-width: 920px) {
       #playerModal.is-fullscreen .mobile-ctrl-overlay.ctrl-active {
         display: block;
       }
     }
-    /* Force hide on PC (fine pointer & wide screen) */
     @media (hover: hover) and (pointer: fine) and (min-width: 921px) {
-      .mobile-ctrl-overlay {
-        display: none !important;
-      }
+      .mobile-ctrl-overlay,
       .mobile-only-ctrl-btn {
         display: none !important;
       }
@@ -1566,7 +1439,6 @@
       user-select: none;
       -webkit-user-select: none;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-      transition: none;
       cursor: pointer;
     }
     .ctrl-btn.pressed {
@@ -1583,7 +1455,6 @@
       margin-top: 1px;
       letter-spacing: 0.02em;
     }
-    /* Top Bar: L1, SELECT, START, R1 */
     .ctrl-top-left {
       position: absolute;
       top: 12px;
@@ -1612,7 +1483,6 @@
       border-radius: 99px;
       font-size: calc(9px * var(--ctrl-scale));
     }
-    /* Left Side: Smooth Virtual Joystick */
     .ctrl-left-zone {
       position: absolute;
       left: 18px;
@@ -1644,7 +1514,6 @@
       pointer-events: none;
       will-change: transform;
     }
-    /* Right Side: Diamond A/B/X/Y + Big LT/RT */
     .ctrl-right-zone {
       position: absolute;
       right: 18px;
@@ -1757,7 +1626,7 @@
       <div class="stats-grid">
         <div class="glass-card stat-card">
           <div class="stat-label">PLAYERS ONLINE</div>
-          <div class="stat-value" id="statOnline">0 LIVE</div>
+          <div class="stat-value" id="statOnline">1 Online</div>
         </div>
         <div class="glass-card stat-card">
           <div class="stat-label">GAMES</div>
@@ -1771,7 +1640,7 @@
 
       <div class="glass-card" style="padding:22px;margin-top:20px;position:relative;z-index:2;">
         <div class="section-head" style="margin-bottom:6px;">
-          <h2 class="section-title" style="font-size:1.25rem;">🎟️ PLAYCLOUD GAME PASS</h2>
+          <h2 class="section-title" style="font-size:1.25rem;margin-bottom:0;">🎟️ PLAYCLOUD GAME PASS</h2>
           <span class="badge-live">DAILY &bull; WEEKLY &bull; MONTHLY</span>
         </div>
         <p class="section-sub" style="margin-bottom:10px;">Unlimited gaming pass — Meezan Bank se pay karo aur turant khelo</p>
@@ -1815,7 +1684,7 @@
         />
         <div class="filter-bar" id="gameModeFilterBar">
           <button type="button" class="filter-btn active" data-mode="ALL" onclick="setGameModeFilter('ALL')">ALL 150+</button>
-          <button type="button" class="filter-btn" data-mode="split" onclick="setGameModeFilter('split')">👥 SPLIT SCREEN</button>
+          <button type="button" class="filter-btn" data-mode="split" onclick="setGameModeFilter('split')">👥 SPLIT SCREEN (UP TO 4)</button>
           <button type="button" class="filter-btn" data-mode="turn" onclick="setGameModeFilter('turn')">👥 DUO TURN</button>
           <button type="button" class="filter-btn" data-mode="single" onclick="setGameModeFilter('single')">👤 SINGLE</button>
         </div>
@@ -1852,7 +1721,7 @@
     <section id="sec-store" class="page-section">
       <div class="section-head">
         <div>
-          <h2 class="section-title">🛒 PLAYCLOUD STORE</h2>
+          <h2 class="section-title" style="margin-bottom:4px;">🛒 PLAYCLOUD STORE</h2>
           <p class="section-sub">Apne Real Account Points se Rewards &amp; Time Khareedo</p>
         </div>
         <div id="storePointsBadge" class="badge-live">0 Pts</div>
@@ -1886,7 +1755,7 @@
         </div>
         <div class="glass-card step-card">
           <div class="game-name">3. Time + Price Chuno</div>
-          <div class="status-text">30 Min (Rs 100) se 3 Hours (Rs 750) aur apna Slot chuno.</div>
+          <div class="status-text">30 Min (Rs 100) se 3 Hours (Rs 750) aur apna Slot chuno (Split Screen par Double Rate + Max 4 Players).</div>
         </div>
         <div class="glass-card step-card">
           <div class="game-name">4. Bank + Screenshot</div>
@@ -2058,19 +1927,20 @@
       </div>
 
       <div id="duoToggleSection" class="form-group" style="display:none;">
-        <label class="form-label">Play Mode</label>
+        <label class="form-label" id="playModeLabel">Play Mode</label>
         <div class="option-grid" style="grid-template-columns: 1fr 1fr;">
-          <button type="button" class="choice-btn selected" id="modeSingleBtn" onclick="setBookingPlayType('SINGLE')">SINGLE</button>
-          <button type="button" class="choice-btn" id="modeDuoBtn" onclick="setBookingPlayType('DUO')">DUO</button>
+          <button type="button" class="choice-btn selected" id="modeSingleBtn" onclick="setBookingPlayType('SINGLE')">SINGLE (1X PRICE)</button>
+          <button type="button" class="choice-btn" id="modeDuoBtn" onclick="setBookingPlayType('DUO')">SPLIT SCREEN (2X PRICE)</button>
         </div>
       </div>
 
       <div id="duoPlayersSection" class="form-group" style="display:none;">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
-          <input type="text" id="duoPlayer1" class="input-field" placeholder="Player 1 Naam" />
-          <input type="text" id="duoPlayer2" class="input-field" placeholder="Player 2 Naam" />
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+          <label class="form-label" style="margin-bottom:0;" id="playersCountLabel">Players (2 / 4 Max)</label>
+          <button type="button" class="btn btn-outline btn-sm" id="addSplitPlayerBtn" onclick="addSplitScreenPlayer()">+ ADD PLAYER (MAX 4)</button>
         </div>
-        <div class="bank-box" style="margin-bottom:0;">
+        <div id="splitPlayersInputsWrap"></div>
+        <div class="bank-box" style="margin-bottom:0;margin-top:8px;">
           <div style="font-weight:700;color:#FDE68A;">ROOM CODE: <span id="duoRoomCodeText">GAME-1234</span></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
             <button type="button" class="btn btn-outline btn-sm" onclick="copyRoomCode()">COPY</button>
@@ -2080,13 +1950,8 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label">Time + Price</label>
-        <div class="option-grid" id="timeOptions">
-          <button type="button" class="choice-btn" data-hours="0.5" data-price="100" data-label="30 Min - Rs 100" onclick="selectTime(this)">30 Min - Rs 100</button>
-          <button type="button" class="choice-btn" data-hours="1" data-price="250" data-label="1 Hour - Rs 250" onclick="selectTime(this)">1 Hour - Rs 250</button>
-          <button type="button" class="choice-btn" data-hours="2" data-price="500" data-label="2 Hours - Rs 500" onclick="selectTime(this)">2 Hours - Rs 500</button>
-          <button type="button" class="choice-btn" data-hours="3" data-price="750" data-label="3 Hours - Rs 750" onclick="selectTime(this)">3 Hours - Rs 750</button>
-        </div>
+        <label class="form-label">Time + Price <span id="doublePriceBadge" style="display:none;color:#FDBA74;font-weight:800;">(DOUBLE RATE ACTIVE)</span></label>
+        <div class="option-grid" id="timeOptions"></div>
       </div>
 
       <div class="form-group">
@@ -2203,7 +2068,7 @@
     </div>
   </div>
 
-  <!-- CLOUD PLAYER MODAL (DIRECT AUTO-LAUNCH VIA TAILSCALE + SUNSHINE + MOONLIGHT-WEB) -->
+  <!-- CLOUD PLAYER MODAL -->
   <div class="modal-backdrop" id="playerModal">
     <div class="glass-card modal-box stream-modal-box" id="playerModalBox">
       <div class="modal-header stream-top-bar">
@@ -2230,17 +2095,19 @@
 
   <script>
     // ============================================================
-    // PLAYCLOUD ENTERPRISE WEBRTC ENGINE CONFIG (CLOUDFLARE TUNNEL + AUTO GAMES)
+    // PLAYCLOUD ENTERPRISE WEBRTC ENGINE CONFIG
     // ============================================================
     let CLOUD_SERVER_ORIGIN = localStorage.getItem('pcpk_cloud_url_v1') || 'https://sandy-juvenile-nanometer.ngrok-free.dev';
     if (CLOUD_SERVER_ORIGIN.includes('trycloudflare.com')) {
       CLOUD_SERVER_ORIGIN = 'https://sandy-juvenile-nanometer.ngrok-free.dev';
       try { localStorage.setItem('pcpk_cloud_url_v1', CLOUD_SERVER_ORIGIN); } catch (e) {}
     }
+
     function cloudFetch(url, options = {}) {
       const headers = Object.assign({ 'ngrok-skip-browser-warning': 'true' }, options.headers || {});
       return fetch(url, Object.assign({}, options, { headers }));
     }
+
     let liveEnterpriseGamesCache = [];
 
     function setCloudServerUrl(newUrl) {
@@ -2248,6 +2115,7 @@
       if (!clean) return;
       CLOUD_SERVER_ORIGIN = clean;
       try { localStorage.setItem('pcpk_cloud_url_v1', clean); } catch (e) {}
+      writeStore('pcpk_cloud_url_shared_v1', clean);
       syncEnterpriseGames();
     }
 
@@ -2313,7 +2181,7 @@
     const STEAM_HDR = (id) => 'https://cdn.akamai.steamstatic.com/steam/apps/' + id + '/header.jpg';
 
     const DEFAULT_GAMES = [
-      // ACTION (25)
+      // ACTION
       { id: 'gta5', name: 'GTA 5', category: 'ACTION', emoji: '🚗', photo: STEAM_HDR(271590), active: true, comingSoon: false },
       { id: 'gta6', name: 'GTA 6', category: 'ACTION', emoji: '🌴', photo: 'https://thumb.wikimedia.org/wikipedia/en/thumb/4/46/Grand_Theft_Auto_VI.png/250px-Grand_Theft_Auto_VI.png', active: true, comingSoon: true },
       { id: 'cyberpunk2077', name: 'Cyberpunk 2077', category: 'ACTION', emoji: '🤖', photo: STEAM_HDR(1091500), active: true, comingSoon: false },
@@ -2340,7 +2208,7 @@
       { id: 'hitman3', name: 'Hitman World of Assassination', category: 'ACTION', emoji: '🕶️', photo: STEAM_HDR(1659040), active: true, comingSoon: false },
       { id: 'sleepingdogs', name: 'Sleeping Dogs', category: 'ACTION', emoji: '🐉', photo: STEAM_HDR(307690), active: true, comingSoon: false },
 
-      // SHOOTER (20)
+      // SHOOTER
       { id: 'fortnite', name: 'Fortnite', category: 'SHOOTER', emoji: '🪂', photo: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/output=format:webp/cmx7p6asp7g7p06oh2lkedqmf', active: true, comingSoon: false },
       { id: 'valorant', name: 'Valorant', category: 'SHOOTER', emoji: '🎯', photo: 'https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/f9751e03c7ae15bf5316571ae1a01508b5aa4863-1920x1080.jpg?accountingTag=VAL&fm=jpg&q=80&w=1082', active: true, comingSoon: false },
       { id: 'apexlegends', name: 'Apex Legends', category: 'SHOOTER', emoji: '🛡️', photo: STEAM_HDR(1172470), active: true, comingSoon: false },
@@ -2362,7 +2230,7 @@
       { id: 'helldivers2', name: 'Helldivers 2', category: 'SHOOTER', emoji: '🚀', photo: STEAM_HDR(553850), active: true, comingSoon: false },
       { id: 'deltaforce', name: 'Delta Force', category: 'SHOOTER', emoji: '🪖', photo: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2507950/9fc49ea59dfef12281d3c0d5da699f2a2e6dba67/header_alt_assets_17.jpg', active: true, comingSoon: false },
 
-      // SPORTS (25)
+      // SPORTS
       { id: 'fifa19', name: 'FIFA 19', category: 'SPORTS', emoji: '⚽', photo: 'https://thumb.wikimedia.org/wikipedia/en/thumb/7/71/FIFA_19_cover.jpg/250px-FIFA_19_cover.jpg', active: true, comingSoon: false },
       { id: 'fifa18', name: 'FIFA 18', category: 'SPORTS', emoji: '⚽', photo: 'https://thumb.wikimedia.org/wikipedia/en/thumb/d/d4/FIFA18cover.png/250px-FIFA18cover.png', active: true, comingSoon: false },
       { id: 'fifa17', name: 'FIFA 17', category: 'SPORTS', emoji: '⚽', photo: 'https://thumb.wikimedia.org/wikipedia/en/thumb/0/08/FIFA_17_cover.jpeg/250px-FIFA_17_cover.jpeg', active: true, comingSoon: false },
@@ -2389,7 +2257,7 @@
       { id: 'cricket22', name: 'Cricket 22', category: 'SPORTS', emoji: '🏏', photo: STEAM_HDR(1701380), active: true, comingSoon: false },
       { id: 'dragonballsparking', name: 'Dragon Ball: Sparking! ZERO', category: 'SPORTS', emoji: '⚡', photo: STEAM_HDR(1790600), active: true, comingSoon: false },
 
-      // RACING (15)
+      // RACING
       { id: 'forzahorizon5', name: 'Forza Horizon 5', category: 'RACING', emoji: '🏎️', photo: STEAM_HDR(1551360), active: true, comingSoon: false },
       { id: 'nfsunbound', name: 'Need For Speed Unbound', category: 'RACING', emoji: '🏁', photo: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1846380/eacea0635efb7af9054f6b299060fee32404ace7/header.jpg', active: true, comingSoon: false },
       { id: 'carx', name: 'CarX', category: 'RACING', emoji: '🛞', photo: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/635260/7f8fd0c0df1572fa14c9505abe70e2a599cae8e7/header.jpg', active: true, comingSoon: false },
@@ -2424,11 +2292,11 @@
       { id: 'phasmophobia', name: 'Phasmophobia', category: 'HORROR', emoji: '👻', photo: STEAM_HDR(739630), active: true, comingSoon: false },
       { id: 'deadbydaylight', name: 'Dead by Daylight', category: 'HORROR', emoji: '🔪', photo: STEAM_HDR(381210), active: true, comingSoon: false },
       { id: 'fnaf', name: "Five Nights at Freddy's", category: 'HORROR', emoji: '🐻', photo: STEAM_HDR(319510), active: true, comingSoon: false },
-      { id: 'alanwake2', name: 'Alan Wake 2', category: 'HORROR', emoji: '🔦', photo: 'https://thumb.wikimedia.org/wikipedia/en/thumb/e/ed/Alan_Wake_2_box_art.jpg/250px-Alan_Wake_2_box_art.jpg', active: true, comingSoon: false },
+      { id: 'alanwake2', name: 'Alan Wake 2', category: 'HORROR', emoji: '🔦', photo: STEAM_HDR(1087100), active: true, comingSoon: false },
       { id: 'littlemares2', name: 'Little Nightmares II', category: 'HORROR', emoji: '🧥', photo: STEAM_HDR(860510), active: true, comingSoon: false },
       { id: 'lethalcompany', name: 'Lethal Company', category: 'HORROR', emoji: '☢️', photo: STEAM_HDR(1966720), active: true, comingSoon: false },
       { id: 'skate', name: 'Skate', category: 'SPORTS', emoji: '🛹', photo: STEAM_HDR(3354750), active: true, comingSoon: true },
-      { id: 'palworld', name: 'Palworld', category: 'ACTION', emoji: '🐾', photo: STEAM_HDR(1623730), active: true, comingSoon: false },
+      { id: 'palworld', name: 'Palworld', category: 'OPEN WORLD', emoji: '🐾', photo: STEAM_HDR(1623730), active: true, comingSoon: false },
       { id: 'gtavicecity', name: 'GTA Vice City Definitive', category: 'ACTION', emoji: '🌴', photo: STEAM_HDR(1546990), active: true, comingSoon: false },
       { id: 'gtasanandreas', name: 'GTA San Andreas Definitive', category: 'ACTION', emoji: '🚲', photo: STEAM_HDR(1547000), active: true, comingSoon: false },
       { id: 'ittakestwo', name: 'It Takes Two', category: 'ACTION', emoji: '🧩', photo: STEAM_HDR(1426210), active: true, comingSoon: false },
@@ -2465,13 +2333,8 @@
       { id: 'ultimatechickenhorse', name: 'Ultimate Chicken Horse', category: 'HORROR', emoji: '🐔', photo: STEAM_HDR(386940), active: true, comingSoon: false },
       { id: 'overcooked', name: 'Overcooked', category: 'HORROR', emoji: '🍲', photo: STEAM_HDR(448510), active: true, comingSoon: false },
       { id: 'fifa-25', name: 'FIFA 25', category: 'SPORTS', emoji: '⚽', photo: STEAM_HDR(2669320), active: true, comingSoon: false },
-      { id: 'helldivers-2', name: 'Helldivers 2', category: 'SHOOTER', emoji: '🪖', photo: STEAM_HDR(553850), active: true, comingSoon: false },
-      { id: 'black-myth-wukong', name: 'Black Myth: Wukong', category: 'ACTION', emoji: '🐒', photo: STEAM_HDR(2358720), active: true, comingSoon: false },
-      { id: 'palworld-ow', name: 'Palworld Open World', category: 'OPEN WORLD', emoji: '🦊', photo: STEAM_HDR(1623730), active: true, comingSoon: false },
       { id: 'baldurs-gate-3', name: "Baldur's Gate 3", category: 'ACTION', emoji: '⚔️', photo: STEAM_HDR(1086940), active: true, comingSoon: false },
       { id: 'starfield', name: 'Starfield', category: 'OPEN WORLD', emoji: '🚀', photo: STEAM_HDR(1716740), active: true, comingSoon: false },
-      { id: 'hogwarts-legacy', name: 'Hogwarts Legacy', category: 'OPEN WORLD', emoji: '🪄', photo: STEAM_HDR(990080), active: true, comingSoon: false },
-      { id: 'alan-wake-2', name: 'Alan Wake 2', category: 'HORROR', emoji: '🔦', photo: STEAM_HDR(1087100), active: true, comingSoon: false },
       { id: 'lies-of-p', name: 'Lies of P', category: 'ACTION', emoji: '🗡️', photo: STEAM_HDR(1627720), active: true, comingSoon: false },
       { id: 'space-marine-2', name: 'Warhammer 40K: Space Marine 2', category: 'SHOOTER', emoji: '🛡️', photo: STEAM_HDR(2183900), active: true, comingSoon: false },
       { id: 'ghostrunner-2', name: 'Ghostrunner 2', category: 'ACTION', emoji: '🥷', photo: STEAM_HDR(2144740), active: true, comingSoon: false },
@@ -2487,7 +2350,7 @@
     ];
 
     let authMode = 'login';
-    let bookingState = { game: '', hours: 0, price: 0, timeLabel: '', slot: '' };
+    let bookingState = { game: '', hours: 0, price: 0, timeLabel: '', slot: '', players: [] };
     let gameFilterState = { category: 'ALL', mode: 'ALL', search: '', limit: 20 };
     let toastTimer = null;
 
@@ -2557,7 +2420,7 @@
         writeStore(STORAGE_KEYS.GAMES, games);
         return games;
       }
-      const removedIds = new Set(['fifa24', 'fc25', 'fc26', 'fc24', 'fc23']);
+      const removedIds = new Set(['fifa24', 'fc25', 'fc26', 'fc24', 'fc23', 'helldivers-2', 'black-myth-wukong', 'palworld-ow', 'hogwarts-legacy', 'alan-wake-2']);
       const beforeLen = games.length;
       games = games.filter(g => !removedIds.has(g.id));
       let changed = games.length !== beforeLen;
@@ -2598,8 +2461,13 @@
     }
 
     function getLiveSessions() {
-      const list = readStore(STORAGE_KEYS.LIVE_SESSIONS, []);
-      return Array.isArray(list) ? list : [];
+      const raw = readStore(STORAGE_KEYS.LIVE_SESSIONS, []);
+      if (!Array.isArray(raw)) return [];
+      const active = raw.filter(s => !s.endsAtMs || s.endsAtMs > Date.now());
+      if (active.length !== raw.length) {
+        writeStore(STORAGE_KEYS.LIVE_SESSIONS, active);
+      }
+      return active;
     }
 
     function getCurrentUser() {
@@ -2642,20 +2510,19 @@
       } else {
         const st = getUserStats(user);
         area.innerHTML =
-          '<span style="font-weight:700;color:#C4B5FD;">' + escapeHtml(user.name) + ' - ' + st.points + ' Pts</span>' +
+          '<span style="font-weight:700;color:#C4B5FD;">' + (user.vipGold ? '👑 ' : '') + escapeHtml(user.name) + ' - ' + st.points + ' Pts</span>' +
           '<button class="btn btn-outline btn-sm" onclick="logoutUser()">LOGOUT</button>';
       }
     }
 
     const REGION_CONFIG = {
-      PK: { label: 'Pakistan', bankHint: 'Bank: Meezan Bank', p30: 'Rs 100', p60: 'Rs 250', p120: 'Rs 500', p180: 'Rs 750', g30: 'Rs 115', g60: 'Rs 265', g120: 'Rs 515', g180: 'Rs 765', v30: 100, v60: 250, v120: 500, v180: 750 },
-      US: { label: 'USA', bankHint: 'Pay from your local bank (USA)', p30: '$0.35', p60: '$0.90', p120: '$1.80', p180: '$2.70', g30: '$0.40', g60: '$0.95', g120: '$1.85', g180: '$2.75', v30: 100, v60: 250, v120: 500, v180: 750 },
-      GB: { label: 'UK', bankHint: 'Pay from your local bank (UK)', p30: '£0.28', p60: '£0.70', p120: '£1.40', p180: '£2.10', g30: '£0.32', g60: '£0.74', g120: '£1.44', g180: '£2.14', v30: 100, v60: 250, v120: 500, v180: 750 },
-      AE: { label: 'UAE', bankHint: 'Pay from your local bank (UAE)', p30: '1.30 AED', p60: '3.30 AED', p120: '6.60 AED', p180: '9.90 AED', g30: '1.50 AED', g60: '3.50 AED', g120: '6.80 AED', g180: '10.10 AED', v30: 100, v60: 250, v120: 500, v180: 750 },
-      CA: { label: 'Canada', bankHint: 'Pay from your local bank (Canada)', p30: '$0.50', p60: '$1.25', p120: '$2.50', p180: '$3.75', g30: '$0.58', g60: '$1.33', g120: '$2.58', g180: '$3.83', v30: 100, v60: 250, v120: 500, v180: 750 },
-      AU: { label: 'Australia', bankHint: 'Pay from your local bank (Australia)', p30: '$0.55', p60: '$1.35', p120: '$2.70', p180: '$4.05', g30: '$0.63', g60: '$1.43', g120: '$2.78', g180: '$4.13', v30: 100, v60: 250, v120: 500, v180: 750 },
-      IN: { label: 'India', bankHint: 'Pay from your local bank (India)', p30: '₹30', p60: '₹75', p120: '₹150', p180: '₹225', g30: '₹35', g60: '₹80', g120: '₹155', g180: '₹230', v30: 100, v60: 250, v120: 500, v180: 750 },
-      OTHER: { label: 'Other', bankHint: 'Pay from your local bank', p30: '$0.35', p60: '$0.90', p120: '$1.80', p180: '$2.70', g30: '$0.40', g60: '$0.95', g120: '$1.85', g180: '$2.75', v30: 100, v60: 250, v120: 500, v180: 750 }
+      PK: { label: 'Pakistan', bankHint: 'Bank: Meezan Bank', p30: 'Rs 100', p60: 'Rs 250', p120: 'Rs 500', p180: 'Rs 750', g30: 'Rs 115', g60: 'Rs 265', g120: 'Rs 515', g180: 'Rs 765', v30: 100, v60: 250, v120: 500, v180: 750, sym: 'Rs ', rate: 1 },
+      US: { label: 'USA', bankHint: 'Pay from your local bank (USA)', p30: '$0.35', p60: '$0.90', p120: '$1.80', p180: '$2.70', g30: '$0.40', g60: '$0.95', g120: '$1.85', g180: '$2.75', v30: 0.35, v60: 0.90, v120: 1.80, v180: 2.70, sym: '$', rate: 0.0036 },
+      GB: { label: 'UK', bankHint: 'Pay from your local bank (UK)', p30: '£0.28', p60: '£0.70', p120: '£1.40', p180: '£2.10', g30: '£0.32', g60: '£0.74', g120: '£1.44', g180: '£2.14', v30: 0.28, v60: 0.70, v120: 1.40, v180: 2.10, sym: '£', rate: 0.0028 },
+      AE: { label: 'UAE', bankHint: 'Pay from your local bank (UAE)', p30: '1.30 AED', p60: '3.30 AED', p120: '6.60 AED', p180: '9.90 AED', g30: '1.50 AED', g60: '3.50 AED', g120: '6.80 AED', g180: '10.10 AED', v30: 1.30, v60: 3.30, v120: 6.60, v180: 9.90, sym: 'AED ', rate: 0.013 },
+      CA: { label: 'Canada', bankHint: 'Pay from your local bank (Canada)', p30: '$0.50', p60: '$1.25', p120: '$2.50', p180: '$3.75', g30: '$0.58', g60: '$1.33', g120: '$2.58', g180: '$3.83', v30: 0.50, v60: 1.25, v120: 2.50, v180: 3.75, sym: '$', rate: 0.005 },
+      AU: { label: 'Australia', bankHint: 'Pay from your local bank (Australia)', p30: '$0.55', p60: '$1.35', p120: '$2.70', p180: '$4.05', g30: '$0.63', g60: '$1.43', g120: '$2.78', g180: '$4.13', v30: 0.55, v60: 1.35, v120: 2.70, v180: 4.05, sym: '$', rate: 0.0055 },
+      IN: { label: 'India', bankHint: 'Pay from your local bank (India)', p30: '₹30', p60: '₹75', p120: '₹150', p180: '₹225', g30: '₹35', g60: '₹80', g120: '₹155', g180: '₹230', v30: 30, v60: 75, v120: 150, v180: 225, sym: '₹', rate: 0.30 }
     };
 
     function getRegion() {
@@ -2756,6 +2623,7 @@
 
     function hasUsedFreeTrial(user) {
       if (!user) return false;
+      if (user.isGuest) return true;
       if (user.freeTrialUsed) return true;
       const map = getFreeTrialMap();
       const key = getTrialPhoneKey(user.country || 'PK', user.phone || '');
@@ -2781,6 +2649,11 @@
       const user = getCurrentUser();
       if (!user) {
         showToast('Pehle Account Banao — 10 Min FREE Trail milega!');
+        openAuthModal('join');
+        return;
+      }
+      if (user.isGuest) {
+        showToast('Guest mode par Free Trail nahi milta — Free Account banao!');
         openAuthModal('join');
         return;
       }
@@ -3031,7 +2904,7 @@
     }
 
     function getModeBadgeHtml(mode) {
-      if (mode === 'split') return '<div class="mode-badge mode-split">👥 SPLIT SCREEN - 2 Mobile</div>';
+      if (mode === 'split') return '<div class="mode-badge mode-split">👥 SPLIT SCREEN - Max 4 Players</div>';
       if (mode === 'turn') return '<div class="mode-badge mode-turn">👥 DUO - TURN MODE</div>';
       return '<div class="mode-badge mode-single">👤 SINGLE ONLY</div>';
     }
@@ -3079,7 +2952,7 @@
       renderGames();
     }
 
-    const OPEN_WORLD_TITLES = ['GTA 5', 'GTA 6', 'Cyberpunk 2077', 'Spider-Man', 'Red Dead Redemption 2', 'Elden Ring', 'Ghost of Tsushima', "Assassin's Creed Valhalla", 'Watch Dogs 2', 'Hogwarts Legacy', 'The Witcher 3: Wild Hunt', 'Horizon Zero Dawn', 'Forza Horizon 5', 'Minecraft', 'Palworld', 'Palworld Open World', 'GTA Vice City Definitive', 'GTA San Andreas Definitive'];
+    const OPEN_WORLD_TITLES = ['GTA 5', 'GTA 6', 'Cyberpunk 2077', 'Spider-Man', 'Red Dead Redemption 2', 'Elden Ring', 'Ghost of Tsushima', "Assassin's Creed Valhalla", 'Watch Dogs 2', 'Hogwarts Legacy', 'The Witcher 3: Wild Hunt', 'Horizon Zero Dawn', 'Forza Horizon 5', 'Minecraft', 'Palworld', 'Starfield', 'GTA Vice City Definitive', 'GTA San Andreas Definitive'];
 
     let coverObserver = null;
     const coverCache = {};
@@ -3239,6 +3112,10 @@
         openPlayGateModal();
         return;
       }
+      if (user.blocked) {
+        showToast('Tumhara Account Block hai! Admin se WhatsApp par baat karo.');
+        return;
+      }
       openBookingModalDirect(gameName);
     }
 
@@ -3270,8 +3147,8 @@
 
     function confirmGuestPlay() {
       const gName = document.getElementById('guestNameInput').value.trim();
-      if (!gName) {
-        showToast('Apna Naam Likho');
+      if (!gName || !/^[A-Za-z ]+$/.test(gName)) {
+        showToast('Apna Sahi Naam Likho (Sirf Letters)');
         return;
       }
       const users = getUsers();
@@ -3299,6 +3176,68 @@
       return prefix + '-' + num;
     }
 
+    function renderSplitPlayersList() {
+      const wrap = document.getElementById('splitPlayersInputsWrap');
+      const countLbl = document.getElementById('playersCountLabel');
+      const addBtn = document.getElementById('addSplitPlayerBtn');
+      const isSplit = bookingState.gameMode === 'split';
+      const maxPlayers = isSplit ? 4 : 2;
+
+      if (!Array.isArray(bookingState.players) || bookingState.players.length < 2) {
+        const user = getCurrentUser();
+        bookingState.players = [user ? user.name : '', ''];
+      }
+      if (bookingState.players.length > maxPlayers) {
+        bookingState.players = bookingState.players.slice(0, maxPlayers);
+      }
+
+      if (countLbl) {
+        countLbl.textContent = isSplit
+          ? ('Split Screen Players (' + bookingState.players.length + ' / 4 Max)')
+          : ('Duo Players (' + bookingState.players.length + ' / 2)');
+      }
+      if (addBtn) {
+        addBtn.style.display = isSplit ? 'inline-flex' : 'none';
+        addBtn.disabled = bookingState.players.length >= 4;
+      }
+
+      if (wrap) {
+        wrap.innerHTML = bookingState.players.map((pVal, idx) => {
+          const canRemove = isSplit && bookingState.players.length > 2 && idx >= 2;
+          return (
+            '<div class="player-row-grid">' +
+              '<input type="text" class="input-field" value="' + escapeHtml(pVal) + '" placeholder="Player ' + (idx + 1) + ' Naam" oninput="updateSplitPlayerName(' + idx + ', this.value)" />' +
+              (canRemove
+                ? '<button type="button" class="btn btn-danger btn-sm" onclick="removeSplitScreenPlayer(' + idx + ')">✕</button>'
+                : '<span></span>') +
+            '</div>'
+          );
+        }).join('');
+      }
+    }
+
+    function updateSplitPlayerName(idx, val) {
+      if (!Array.isArray(bookingState.players)) bookingState.players = [];
+      bookingState.players[idx] = val;
+    }
+
+    function addSplitScreenPlayer() {
+      if (bookingState.gameMode !== 'split') return;
+      if (!Array.isArray(bookingState.players)) bookingState.players = ['', ''];
+      if (bookingState.players.length >= 4) {
+        showToast('Split Screen me max 4 players add ho sakte hain!');
+        return;
+      }
+      bookingState.players.push('');
+      renderSplitPlayersList();
+    }
+
+    function removeSplitScreenPlayer(idx) {
+      if (!Array.isArray(bookingState.players) || bookingState.players.length <= 2) return;
+      bookingState.players.splice(idx, 1);
+      renderSplitPlayersList();
+    }
+
     function setBookingPlayType(type) {
       const mode = getGamePlayMode(bookingState.game);
       if (mode === 'single') type = 'SINGLE';
@@ -3306,12 +3245,20 @@
       document.getElementById('modeSingleBtn').classList.toggle('selected', type === 'SINGLE');
       document.getElementById('modeDuoBtn').classList.toggle('selected', type === 'DUO');
       document.getElementById('duoPlayersSection').style.display = type === 'DUO' ? 'block' : 'none';
+
+      const doubleBadge = document.getElementById('doublePriceBadge');
+      if (doubleBadge) {
+        doubleBadge.style.display = (type === 'DUO' && mode === 'split') ? 'inline' : 'none';
+      }
+
       if (type === 'DUO') {
+        renderSplitPlayersList();
         if (!bookingState.roomCode) {
           bookingState.roomCode = generateRoomCode(bookingState.game);
         }
         document.getElementById('duoRoomCodeText').textContent = bookingState.roomCode;
-        const shareMsg = 'Aao PlayCloud PK par Duo khelen! Game: ' + bookingState.game + ' | Room Code: ' + bookingState.roomCode;
+        const modeTitle = mode === 'split' ? 'Split Screen (Max 4 Players)' : 'Duo';
+        const shareMsg = 'Aao PlayCloud PK par ' + modeTitle + ' khelen! Game: ' + bookingState.game + ' | Room Code: ' + bookingState.roomCode;
         document.getElementById('duoWhatsappShare').href = 'https://wa.me/?text=' + encodeURIComponent(shareMsg);
       }
       renderBookingTimeOptions();
@@ -3326,39 +3273,63 @@
     function renderBookingTimeOptions() {
       const user = getCurrentUser();
       const isGuest = Boolean(user && user.isGuest);
-      const isDuo = bookingState.playType === 'DUO';
-      const cfg = REGION_CONFIG[getRegion()];
+      const isDuoOrSplit = bookingState.playType === 'DUO';
+      const isSplitMode = bookingState.gameMode === 'split';
+      const regionCode = getRegion();
+      const cfg = REGION_CONFIG[regionCode];
       const timeOpts = document.getElementById('timeOptions');
       const hrs = [0.5, 1, 2, 3];
 
       const ev = getActiveEventDiscount();
       const discMult = ev.pct > 0 ? (1 - ev.pct / 100) : 1;
-      let labels = [];
-      let rsVals = [];
       const durLabels = ['30 Min', '1 Hour', '2 Hours', '3 Hours'];
-      if (isDuo) {
+
+      let labels = [];
+      let priceVals = [];
+
+      if (isDuoOrSplit && isSplitMode) {
+        // SPLIT SCREEN OPTION: EXACT DOUBLE PRICE (2X)
+        const baseSingle = [cfg.v30, cfg.v60, cfg.v120, cfg.v180];
+        const guestExtra = isGuest ? (regionCode === 'PK' ? 30 : Number((30 * cfg.rate).toFixed(2))) : 0;
+        priceVals = baseSingle.map(v => {
+          const doubled = v * 2 * discMult + guestExtra;
+          return regionCode === 'PK' ? Math.round(doubled) : Number(doubled.toFixed(2));
+        });
+        labels = priceVals.map((v, i) => {
+          const formatted = regionCode === 'PK' ? ('Rs ' + v) : (cfg.sym + v);
+          return durLabels[i] + ' - ' + formatted + ' (2X Split)' + (ev.pct > 0 ? ' [' + ev.pct + '% OFF]' : '');
+        });
+      } else if (isDuoOrSplit) {
+        // DUO TURN MODE
         const extra = isGuest ? 30 : 0;
         const baseDuo = [150, 350, 700, 1000];
-        rsVals = baseDuo.map(v => Math.round(v * discMult) + extra);
-        labels = rsVals.map((v, i) => durLabels[i] + ' - Rs ' + v + (ev.pct > 0 ? ' (' + ev.pct + '% OFF)' : ''));
+        priceVals = baseDuo.map(v => {
+          const val = (v * discMult + extra) * (regionCode === 'PK' ? 1 : cfg.rate);
+          return regionCode === 'PK' ? Math.round(val) : Number(val.toFixed(2));
+        });
+        labels = priceVals.map((v, i) => {
+          const formatted = regionCode === 'PK' ? ('Rs ' + v) : (cfg.sym + v);
+          return durLabels[i] + ' - ' + formatted + (ev.pct > 0 ? ' (' + ev.pct + '% OFF)' : '');
+        });
       } else {
-        const extra = isGuest ? 15 : 0;
+        // SINGLE MODE
         const baseSingle = [cfg.v30, cfg.v60, cfg.v120, cfg.v180];
-        rsVals = baseSingle.map(v => Number((v * discMult + (getRegion() === 'PK' ? extra : extra * 0.0036)).toFixed(getRegion() === 'PK' ? 0 : 2)));
-        if (getRegion() === 'PK') {
-          labels = rsVals.map((v, i) => durLabels[i] + ' - Rs ' + v + (ev.pct > 0 ? ' (' + ev.pct + '% OFF)' : ''));
-        } else {
-          labels = isGuest
-            ? ['30 Min - ' + cfg.g30, '1 Hour - ' + cfg.g60, '2 Hours - ' + cfg.g120, '3 Hours - ' + cfg.g180]
-            : ['30 Min - ' + cfg.p30, '1 Hour - ' + cfg.p60, '2 Hours - ' + cfg.p120, '3 Hours - ' + cfg.p180];
-        }
+        const guestExtra = isGuest ? (regionCode === 'PK' ? 15 : Number((15 * cfg.rate).toFixed(2))) : 0;
+        priceVals = baseSingle.map(v => {
+          const val = v * discMult + guestExtra;
+          return regionCode === 'PK' ? Math.round(val) : Number(val.toFixed(2));
+        });
+        labels = priceVals.map((v, i) => {
+          const formatted = regionCode === 'PK' ? ('Rs ' + v) : (cfg.sym + v);
+          return durLabels[i] + ' - ' + formatted + (ev.pct > 0 ? ' (' + ev.pct + '% OFF)' : '');
+        });
       }
 
       bookingState.hours = 0;
       bookingState.price = 0;
       bookingState.timeLabel = '';
       timeOpts.innerHTML = labels.map((lbl, idx) =>
-        '<button type="button" class="choice-btn" data-hours="' + hrs[idx] + '" data-price="' + rsVals[idx] + '" data-label="' + escapeHtml(lbl) + '" onclick="selectTime(this)">' + escapeHtml(lbl) + '</button>'
+        '<button type="button" class="choice-btn" data-hours="' + hrs[idx] + '" data-price="' + priceVals[idx] + '" data-label="' + escapeHtml(lbl) + '" onclick="selectTime(this)">' + escapeHtml(lbl) + '</button>'
       ).join('');
     }
 
@@ -3376,13 +3347,26 @@
         slot: '',
         playType: 'SINGLE',
         gameMode: gameMode,
-        roomCode: ''
+        roomCode: '',
+        players: [user ? user.name : '', '']
       };
 
       const toggleSec = document.getElementById('duoToggleSection');
+      const modeDuoBtn = document.getElementById('modeDuoBtn');
+      const playModeLabel = document.getElementById('playModeLabel');
+
       toggleSec.style.display = gameMode === 'single' ? 'none' : 'block';
-      document.getElementById('duoPlayer1').value = user ? user.name : '';
-      document.getElementById('duoPlayer2').value = '';
+      if (modeDuoBtn) {
+        modeDuoBtn.textContent = gameMode === 'split'
+          ? 'SPLIT SCREEN (2X PRICE • MAX 4)'
+          : 'DUO TURN MODE';
+      }
+      if (playModeLabel) {
+        playModeLabel.textContent = gameMode === 'split'
+          ? 'Play Mode (Split Screen par Double Price + Max 4 Players)'
+          : 'Play Mode';
+      }
+
       setBookingPlayType('SINGLE');
 
       document.getElementById('regionBankLabel').textContent = cfg.bankHint;
@@ -3464,23 +3448,34 @@
         return;
       }
 
+      const sendBtn = document.getElementById('sendBookingBtn');
+      const spinner = document.getElementById('sendingSpinnerBox');
+      sendBtn.disabled = true;
+      spinner.classList.add('show');
+
       const reader = new FileReader();
       reader.onload = function(evt) {
         const dataUrl = evt.target.result || '';
         const img = new Image();
         img.onload = function() {
           if (img.width < 150 || img.height < 150) {
+            sendBtn.disabled = false;
+            spinner.classList.remove('show');
             showToast('Invalid Screenshot - Real Bank Payment Screenshot bhejo');
             return;
           }
           saveBookingRecord(user, file.name, dataUrl);
         };
         img.onerror = function() {
+          sendBtn.disabled = false;
+          spinner.classList.remove('show');
           showToast('Invalid Screenshot - Real Bank Payment Screenshot bhejo');
         };
         img.src = dataUrl;
       };
       reader.onerror = function() {
+        sendBtn.disabled = false;
+        spinner.classList.remove('show');
         showToast('Invalid Screenshot - Real Bank Payment Screenshot bhejo');
       };
       reader.readAsDataURL(file);
@@ -3489,8 +3484,14 @@
     function saveBookingRecord(user, fileName, dataUrl) {
       const bookings = getBookings();
       const todayStr = new Date().toISOString().slice(0, 10);
+      const isMulti = bookingState.playType === 'DUO';
+      const rawPlayers = Array.isArray(bookingState.players) ? bookingState.players : [user.name, 'Player 2'];
+      const cleanedPlayers = isMulti
+        ? rawPlayers.map((name, i) => (name || '').trim() || (i === 0 ? user.name : 'Player ' + (i + 1))).slice(0, 4)
+        : [user.name];
+
       const newBooking = {
-        id: 'BK-' + (bookings.length + 1),
+        id: 'BK-' + Date.now() + '-' + (bookings.length + 1),
         userId: user.id,
         userName: user.name,
         userPhone: user.phone,
@@ -3499,11 +3500,14 @@
         hours: bookingState.hours,
         price: bookingState.price,
         slot: bookingState.slot,
-        playType: bookingState.playType || 'SINGLE',
+        playType: isMulti ? (bookingState.gameMode === 'split' ? 'SPLIT_SCREEN' : 'DUO') : 'SINGLE',
         gameMode: bookingState.gameMode || getGamePlayMode(bookingState.game),
-        p1: (document.getElementById('duoPlayer1').value || user.name).trim(),
-        p2: (document.getElementById('duoPlayer2').value || 'Player 2').trim(),
-        roomCode: bookingState.roomCode || '',
+        players: cleanedPlayers,
+        p1: cleanedPlayers[0] || user.name,
+        p2: cleanedPlayers[1] || 'Player 2',
+        p3: cleanedPlayers[2] || '',
+        p4: cleanedPlayers[3] || '',
+        roomCode: isMulti ? (bookingState.roomCode || '') : '',
         screenshotName: fileName,
         screenshotData: dataUrl.length < 300000 ? dataUrl : '',
         status: 'Waiting for Approval',
@@ -3516,37 +3520,37 @@
       }
       const spinner = document.getElementById('sendingSpinnerBox');
       const sendBtn = document.getElementById('sendBookingBtn');
-      spinner.classList.add('show');
-      sendBtn.disabled = true;
       setTimeout(() => {
         spinner.classList.remove('show');
         sendBtn.disabled = false;
         closeBookingModal();
         fireFullConfetti();
-        const waText = 'Assalam-o-Alaikum PlayCloudPK, Maine payment bhej di hai, Game: ' + newBooking.game + ', Hours: ' + newBooking.hours + ', Please approve karo';
+        const modeNote = isMulti ? (' (' + newBooking.playType + ' - ' + cleanedPlayers.length + ' Players: ' + cleanedPlayers.join(', ') + ')') : '';
+        const waText = 'Assalam-o-Alaikum PlayCloudPK, Maine payment bhej di hai, Game: ' + newBooking.game + modeNote + ', Hours: ' + newBooking.hours + ', Please approve karo';
         document.getElementById('whatsappConfirmLink').href = 'https://wa.me/923103046660?text=' + encodeURIComponent(waText);
         document.getElementById('whatsappModal').classList.add('open');
-        if (window.pcpkFirebase) window.pcpkFirebase.log('booking_submitted', { game: newBooking.game, price: newBooking.price, hours: newBooking.hours });
+        if (window.pcpkFirebase) window.pcpkFirebase.log('booking_submitted', { game: newBooking.game, price: newBooking.price, hours: newBooking.hours, players: cleanedPlayers.length });
         showToast('Payment Sent! 🎉');
         checkAchievementPopup(user);
         renderAll();
-      }, 850);
+      }, 650);
     }
 
     /* USER STATS, LEADERBOARD & ACHIEVEMENTS */
     function getLeaderboardList() {
-      const users = getUsers();
+      const users = getUsers().filter(u => !u.isGuest && !u.blocked);
       const bookings = getBookings();
       const spinBonusMap = readStore('pcpk_spin_pts_v1', {});
       const list = users.map(u => {
-        const ub = bookings.filter(b => b.userId === u.id);
+        const ub = bookings.filter(b => b.userId === u.id && b.status === 'APPROVED');
         const spent = ub.reduce((sum, b) => sum + Number(b.price || 0), 0);
         const hours = ub.reduce((sum, b) => sum + Number(b.hours || 0), 0);
         const bonus = Number(spinBonusMap[u.id]) || 0;
-        const points = (ub.length * 10) + bonus;
+        const points = Math.max(0, (ub.length * 10) + bonus);
         return {
           id: u.id,
           name: u.name,
+          vipGold: Boolean(u.vipGold),
           bookingsCount: ub.length,
           spent: spent,
           hours: hours,
@@ -3559,11 +3563,12 @@
     }
 
     function getUserStats(user) {
-      const bookings = getBookings().filter(b => b.userId === user.id);
-      const totalBookings = bookings.length;
-      const totalSpent = bookings.reduce((s, b) => s + Number(b.price || 0), 0);
-      const totalHours = bookings.reduce((s, b) => s + Number(b.hours || 0), 0);
-      const uniqueDates = Array.from(new Set(bookings.map(b => b.date))).sort();
+      const allUserBookings = getBookings().filter(b => b.userId === user.id);
+      const approvedBookings = allUserBookings.filter(b => b.status === 'APPROVED');
+      const totalBookings = allUserBookings.length;
+      const totalSpent = approvedBookings.reduce((s, b) => s + Number(b.price || 0), 0);
+      const totalHours = approvedBookings.reduce((s, b) => s + Number(b.hours || 0), 0);
+      const uniqueDates = Array.from(new Set(approvedBookings.map(b => b.date))).sort();
 
       let has3Consecutive = false;
       if (uniqueDates.length >= 3) {
@@ -3586,11 +3591,11 @@
       const isTop3 = rankIndex >= 0 && rankIndex < 3;
 
       const unlockedIds = [];
-      if (totalBookings >= 1) unlockedIds.push('first_game');
+      if (approvedBookings.length >= 1) unlockedIds.push('first_game');
       if (has3Consecutive) unlockedIds.push('three_days');
       if (totalSpent >= 1000) unlockedIds.push('spent_1000');
       if (isTop3) unlockedIds.push('top_3');
-      if (totalBookings >= 5) unlockedIds.push('five_games');
+      if (approvedBookings.length >= 5) unlockedIds.push('five_games');
 
       const achPoints = ACHIEVEMENTS_LIST
         .filter(a => unlockedIds.includes(a.id))
@@ -3598,10 +3603,10 @@
 
       const spinBonusMap = readStore('pcpk_spin_pts_v1', {});
       const spinBonus = Number(spinBonusMap[user.id]) || 0;
-      const points = (totalBookings * 10) + achPoints + spinBonus;
-      const lastBooking = totalBookings ? bookings[bookings.length - 1] : null;
+      const points = Math.max(0, (approvedBookings.length * 10) + achPoints + spinBonus);
+      const lastBooking = totalBookings ? allUserBookings[totalBookings - 1] : null;
 
-      return { totalBookings, totalSpent, totalHours, points, lastBooking, bookings, unlockedIds };
+      return { totalBookings, totalSpent, totalHours, points, lastBooking, bookings: allUserBookings, unlockedIds };
     }
 
     function checkAchievementPopup(user) {
@@ -3620,6 +3625,10 @@
     function startApprovedGame(bookingId) {
       const user = getCurrentUser();
       if (!user) return;
+      if (user.blocked) {
+        showToast('Tumhara Account Block hai! Admin se WhatsApp par baat karo.');
+        return;
+      }
       const booking = getBookings().find(b => b.id === bookingId && b.userId === user.id && b.status === 'APPROVED');
       if (!booking) return;
 
@@ -3651,8 +3660,6 @@
 
     let turnTimerInterval = null;
     let streamCountdownInterval = null;
-    let turnCurrentPlayer = 1;
-    let turnSecondsLeft = 900;
     let pendingReuploadBookingId = null;
 
     function formatCountdownMMSS(msLeft) {
@@ -3799,6 +3806,8 @@
           body: JSON.stringify({
             game: gameId,
             user: booking.userName || 'Player',
+            players: booking.players || [booking.userName || 'Player'],
+            playType: booking.playType || 'SINGLE',
             width: autoRes.width,
             height: autoRes.height
           })
@@ -3985,7 +3994,7 @@
           renderAll();
           if (booking.isTrial) {
             bodyEl.innerHTML =
-              '<div class="glass-card" style="padding:32px 20px;text-align:center;border:1px solid rgba(251,146,60,0.65);">' +
+              '<div class="glass-card" style="padding:32px 20px;text-align:center;border:1px solid rgba(251,146,60,0.65);margin:auto;">' +
                 '<div style="font-size:2.4rem;margin-bottom:10px;">⏰</div>' +
                 '<h3 class="font-orbitron" style="color:#FDE68A;margin-bottom:10px;">Trail Khatam!</h3>' +
                 '<p style="font-size:1.05rem;font-weight:700;margin-bottom:18px;">Ab Booking Karo - 1 Ghanta Sirf 250 Rs</p>' +
@@ -4036,7 +4045,7 @@
     }
 
     // ============================================================
-    // PROFESSIONAL MOBILE TOUCH CONTROLLER (PS5 / XBOX + GTA 5 AUTO)
+    // PROFESSIONAL MOBILE TOUCH CONTROLLER
     // ============================================================
     let ctrlScale = Number(localStorage.getItem('pcpk_ctrl_scale_v1') || 1);
     let mobileCtrlEnabled = true;
@@ -4146,7 +4155,6 @@
       const toggleBtn = document.getElementById('toggleCtrlBtn');
       if (!overlay) return;
 
-      // Auto ON on Mobile (especially GTA 5), hidden on PC via CSS + check
       const isGta = /gta/i.test(String(gameName || ''));
       mobileCtrlEnabled = isMobileTouchDevice() || isGta;
       if (!isMobileTouchDevice()) {
@@ -4157,7 +4165,6 @@
       if (toggleBtn) toggleBtn.textContent = mobileCtrlEnabled ? '🎮 PAD: ON' : '🎮 PAD: OFF';
       applyControllerScale();
 
-      // Bind 0-delay pointer events to all console buttons
       overlay.querySelectorAll('.ctrl-btn[data-btn]').forEach(btn => {
         const idx = Number(btn.getAttribute('data-btn'));
         btn.addEventListener('pointerdown', (e) => {
@@ -4177,7 +4184,6 @@
         btn.addEventListener('pointercancel', release, { passive: false });
       });
 
-      // Smooth Virtual Joystick (Left Thumb: Walk, Run, Drive/Steer)
       const zone = document.getElementById('vJoystickZone');
       const puck = document.getElementById('vJoystickPuck');
       if (zone && puck) {
@@ -4287,6 +4293,10 @@
     function handleReuploadFile(event) {
       const file = event.target.files && event.target.files[0];
       if (!file || !pendingReuploadBookingId) return;
+      if (!file.type || !file.type.startsWith('image/') || file.size < 4000) {
+        showToast('Invalid Screenshot - Real Bank Payment Screenshot bhejo');
+        return;
+      }
       const reader = new FileReader();
       reader.onload = function(e) {
         const bookings = getBookings();
@@ -4328,14 +4338,17 @@
       let listHtml = '<p>Abhi koi Booking nahi hai</p>';
       if (st.bookings.length) {
         listHtml =
-          '<div class="table-wrap"><table><thead><tr><th>Game</th><th>Time</th><th>Slot</th><th>Price</th><th>Status</th><th>Action</th></tr></thead><tbody>' +
+          '<div class="table-wrap"><table><thead><tr><th>Game</th><th>Mode / Players</th><th>Time</th><th>Slot</th><th>Price</th><th>Status</th><th>Action</th></tr></thead><tbody>' +
           st.bookings.slice().reverse().map(b => {
             const playBtn = b.status === 'APPROVED'
               ? '<button class="btn btn-sm" onclick="startApprovedGame(\'' + escapeJs(b.id) + '\')">▶️ PLAY NOW</button>'
               : (b.status === 'REJECTED'
                 ? '<button class="btn btn-danger btn-sm" onclick="reuploadScreenshotPrompt(\'' + escapeJs(b.id) + '\')">📤 RE-UPLOAD SCREENSHOT</button>'
                 : '<span style="color:var(--muted);font-size:0.82rem;">Pending Approval</span>');
-            return '<tr><td>' + escapeHtml(b.game) + '</td><td>' + escapeHtml(b.timeLabel) + '</td><td>' + escapeHtml(b.slot) + '</td><td>Rs ' + b.price + '</td><td>' + escapeHtml(b.status) + '</td><td>' + playBtn + '</td></tr>';
+            const modeText = b.playType && b.playType !== 'SINGLE'
+              ? escapeHtml(b.playType) + ' (' + escapeHtml((b.players || [b.p1, b.p2].filter(Boolean)).join(', ')) + ')'
+              : 'SINGLE';
+            return '<tr><td>' + escapeHtml(b.game) + '</td><td>' + modeText + '</td><td>' + escapeHtml(b.timeLabel) + '</td><td>' + escapeHtml(b.slot) + '</td><td>Rs ' + b.price + '</td><td>' + escapeHtml(b.status) + '</td><td>' + playBtn + '</td></tr>';
           }).join('') +
           '</tbody></table></div>';
       }
@@ -4343,7 +4356,7 @@
       box.innerHTML =
         '<div class="glass-card" style="padding:22px;margin-bottom:18px;">' +
           '<div style="display:flex;gap:18px;flex-wrap:wrap;font-weight:700;">' +
-            '<span>Naam: ' + escapeHtml(user.name) + '</span>' +
+            '<span>Naam: ' + (user.vipGold ? '👑 ' : '') + escapeHtml(user.name) + '</span>' +
             '<span>Number: ' + escapeHtml(user.phone) + '</span>' +
             '<span>ID: ' + escapeHtml(user.id) + '</span>' +
           '</div>' +
@@ -4378,32 +4391,24 @@
       if (!user) {
         box.innerHTML =
           '<div class="glass-card" style="padding:26px;text-align:center;">' +
-            '<p style="font-size:1.15rem;margin-bottom:14px;">Pehle Login karo</p>' +
-            '<button class="btn" onclick="openAuthModal(\'login\')">LOGIN</button>' +
+            '<p style="font-size:1.15rem;margin-bottom:14px;">Pehle Account Banao</p>' +
+            '<button class="btn" onclick="openAuthModal(\'join\')">JOIN</button>' +
           '</div>';
         return;
       }
+
       const st = getUserStats(user);
-      const firstLetter = (user.name || 'P').trim().charAt(0).toUpperCase();
-      let bookingsHtml = '<p>Abhi koi Booking nahi hai</p>';
-      if (st.bookings.length) {
-        bookingsHtml =
-          '<div class="table-wrap"><table><thead><tr><th>Game</th><th>Time</th><th>Slot</th><th>Price</th><th>Status</th></tr></thead><tbody>' +
-          st.bookings.slice().reverse().map(b =>
-            '<tr><td>' + escapeHtml(b.game) + '</td><td>' + escapeHtml(b.timeLabel) + '</td><td>' + escapeHtml(b.slot) + '</td><td>Rs ' + b.price + '</td><td>' + escapeHtml(b.status) + '</td></tr>'
-          ).join('') +
-          '</tbody></table></div>';
-      }
+      const initial = (user.name.trim()[0] || 'P').toUpperCase();
 
       box.innerHTML =
-        '<div class="glass-card" style="padding:22px;margin-bottom:18px;">' +
-          '<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px;">' +
-            '<div class="avatar-circle">' + escapeHtml(firstLetter) + '</div>' +
-            '<div style="display:flex;flex-direction:column;gap:4px;font-weight:700;">' +
-              '<span>Naam: ' + escapeHtml(user.name) + '</span>' +
-              '<span>Number: ' + escapeHtml(user.phone) + '</span>' +
-              '<span>ID: ' + escapeHtml(user.id) + '</span>' +
-              '<span>Account Kab Bana: ' + escapeHtml(user.createdAt || '-') + '</span>' +
+        '<div class="glass-card" style="padding:24px;margin-bottom:18px;">' +
+          '<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px;">' +
+            '<div class="avatar-circle">' + escapeHtml(initial) + '</div>' +
+            '<div>' +
+              '<div class="game-name">' + (user.vipGold ? '👑 ' : '') + escapeHtml(user.name) + '</div>' +
+              '<div class="status-text">Number: ' + escapeHtml(user.phone) + '</div>' +
+              '<div class="status-text">ID: ' + escapeHtml(user.id) + '</div>' +
+              '<div class="status-text">Member Since: ' + escapeHtml(user.createdAt) + '</div>' +
             '</div>' +
           '</div>' +
           '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
@@ -4411,9 +4416,10 @@
             '<button class="btn btn-danger" onclick="logoutUser()">LOGOUT</button>' +
           '</div>' +
         '</div>' +
-        '<div class="glass-card" style="padding:22px;">' +
-          '<h3 style="margin-bottom:12px;">MY BOOKINGS</h3>' +
-          bookingsHtml +
+        '<div class="stats-grid">' +
+          '<div class="glass-card stat-card"><div class="stat-label">Points</div><div class="stat-value">' + st.points + '</div></div>' +
+          '<div class="glass-card stat-card"><div class="stat-label">Total Bookings</div><div class="stat-value">' + st.totalBookings + '</div></div>' +
+          '<div class="glass-card stat-card"><div class="stat-label">Total Kharcha</div><div class="stat-value">Rs ' + st.totalSpent + '</div></div>' +
         '</div>';
     }
 
@@ -4433,47 +4439,57 @@
       const user = getCurrentUser();
       if (!user) return;
       const newName = document.getElementById('editName').value.trim();
-      const newPhone = document.getElementById('editPhone').value.trim();
-      if (!newName || !newPhone) {
-        showToast('Naam aur Number dono likho');
+      const newPhone = document.getElementById('editPhone').value.trim().replace(/[\s()-]/g, '');
+      if (!newName || !/^[A-Za-z ]+$/.test(newName)) {
+        showToast('Naam me sirf Letters (A-Z) allowed hain');
         return;
       }
-      const users = getUsers().map(u => u.id === user.id ? { ...u, name: newName, phone: newPhone } : u);
-      writeStore(STORAGE_KEYS.USERS, users);
+      if (!/^(?:03\d{9}|\+923\d{9})$/.test(newPhone)) {
+        showToast('Sahi Pakistani WhatsApp Number likho');
+        return;
+      }
+      const users = getUsers();
+      if (users.some(u => u.id !== user.id && u.phone === newPhone)) {
+        showToast('Ye number kisi aur account me registered hai');
+        return;
+      }
+      const target = users.find(u => u.id === user.id);
+      if (target) {
+        target.name = newName;
+        target.phone = newPhone;
+        writeStore(STORAGE_KEYS.USERS, users);
+      }
       closeEditProfileModal();
-      showToast('Profile update ho gaya');
+      showToast('Profile Update ho gaya!');
       renderAll();
     }
 
-    /* LEADERBOARD (TOP 3 PLAYERS) */
+    /* LEADERBOARD */
     function renderLeaderboard() {
       const box = document.getElementById('leaderboardContent');
       const list = getLeaderboardList();
       if (!list.length) {
-        box.innerHTML =
-          '<div style="text-align:center;">' +
-            '<div style="font-size:0.82rem;color:var(--muted);font-weight:700;margin-bottom:8px;">REAL DATA - Live Update Hoga</div>' +
-            '<p style="font-size:1.1rem;font-weight:700;margin-bottom:14px;">Abhi koi Player nahi hai - Pehle bano!</p>' +
-            '<button class="btn" onclick="showSection(\'games\')">ABHI GAME KHELEN</button>' +
-          '</div>';
+        box.innerHTML = '<p style="text-align:center;font-weight:700;">Abhi koi Player nahi hai - Pehle Account Banao!</p>';
         return;
       }
+
+      const rankIcon = (idx) => idx === 0 ? '👑 #1' : idx === 1 ? '🥈 #2' : idx === 2 ? '🥉 #3' : ('#' + (idx + 1));
       const top3 = list.slice(0, 3);
-      const medals = ['🥇 #1 KING', '🥈 #2 PRO', '🥉 #3 STAR'];
-      const podiumHtml = '<div class="top3-podium">' + top3.map((p, idx) =>
-        '<div class="podium-card podium-' + (idx + 1) + '">' +
-          '<div style="font-family:Orbitron,sans-serif;font-weight:900;font-size:0.95rem;color:#FDE047;margin-bottom:6px;">' + medals[idx] + '</div>' +
-          '<div style="font-weight:900;font-size:1.2rem;color:#FFF;">' + escapeHtml(p.name) + '</div>' +
-          '<div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">' + p.points + ' Points &bull; ' + p.bookingsCount + ' Games</div>' +
-        '</div>'
-      ).join('') + '</div>';
+      const podiumHtml = '<div class="top3-podium">' +
+        top3.map((p, idx) =>
+          '<div class="podium-card podium-' + (idx + 1) + '">' +
+            '<div style="font-size:1.5rem;font-weight:900;margin-bottom:4px;">' + rankIcon(idx) + '</div>' +
+            '<div style="font-weight:900;font-size:1.15rem;color:#FFF;">' + (p.vipGold ? '👑 ' : '') + escapeHtml(p.name) + '</div>' +
+            '<div style="color:#FDE047;font-weight:800;margin-top:4px;">' + p.points + ' Points &bull; ' + p.hours + ' Hrs</div>' +
+          '</div>'
+        ).join('') +
+      '</div>';
 
       box.innerHTML =
-        '<div style="font-size:0.82rem;color:var(--muted);font-weight:700;margin-bottom:12px;">🏆 TOP 3 PLAYERS - LIVE RANKING</div>' +
         podiumHtml +
-        '<div class="table-wrap"><table><thead><tr><th>Rank</th><th>Player</th><th>ID</th><th>Bookings</th><th>Kharcha</th><th>Points</th></tr></thead><tbody>' +
-        top3.map((p, idx) =>
-          '<tr><td>#' + (idx + 1) + '</td><td>' + escapeHtml(p.name) + '</td><td>' + escapeHtml(p.id) + '</td><td>' + p.bookingsCount + '</td><td>Rs ' + p.spent + '</td><td>' + p.points + '</td></tr>'
+        '<div class="table-wrap"><table><thead><tr><th>Rank</th><th>Naam</th><th>Bookings</th><th>Kharcha</th><th>Hours</th><th>Points</th></tr></thead><tbody>' +
+        list.map((p, idx) =>
+          '<tr><td><strong>' + rankIcon(idx) + '</strong></td><td>' + (p.vipGold ? '👑 ' : '') + escapeHtml(p.name) + '</td><td>' + p.bookingsCount + '</td><td>Rs ' + p.spent + '</td><td>' + p.hours + ' Hr</td><td><strong>' + p.points + '</strong></td></tr>'
         ).join('') +
         '</tbody></table></div>';
     }
@@ -4482,13 +4498,17 @@
     function renderAchievements() {
       const grid = document.getElementById('achievementsGrid');
       const user = getCurrentUser();
-      const unlockedIds = user ? getUserStats(user).unlockedIds : [];
+      const unlocked = user ? getUserStats(user).unlockedIds : [];
+
       grid.innerHTML = ACHIEVEMENTS_LIST.map(a => {
-        const unlocked = unlockedIds.includes(a.id);
+        const isDone = unlocked.includes(a.id);
         return (
-          '<div class="glass-card ach-card ' + (unlocked ? 'ach-gold' : 'ach-locked') + '">' +
-            '<div class="game-name">' + (unlocked ? '🏆 ' : '🔒 ') + a.title + '</div>' +
-            '<div class="status-text">' + a.reward + ' POINTS — ' + (unlocked ? 'UNLOCKED' : 'LOCKED') + '</div>' +
+          '<div class="glass-card ach-card ' + (isDone ? 'ach-gold' : 'ach-locked') + '">' +
+            '<div>' +
+              '<div class="game-name">' + escapeHtml(a.title) + '</div>' +
+              '<div style="font-weight:700;margin-top:6px;">Reward: ' + escapeHtml(a.reward) + ' Points</div>' +
+            '</div>' +
+            '<div class="status-text">' + (isDone ? 'UNLOCKED' : 'LOCKED') + '</div>' +
           '</div>'
         );
       }).join('');
@@ -4497,181 +4517,166 @@
     /* ADMIN */
     function renderAdmin() {
       const box = document.getElementById('adminContent');
-      const unlocked = readStore(STORAGE_KEYS.ADMIN_UNLOCKED, false) === true;
+      const unlocked = Boolean(readStore(STORAGE_KEYS.ADMIN_UNLOCKED, false));
+
       if (!unlocked) {
         box.innerHTML =
           '<div class="glass-card" style="padding:24px;max-width:420px;">' +
             '<div class="form-group">' +
-              '<label class="form-label" for="adminPassInput">Admin Password</label>' +
-              '<input type="password" id="adminPassInput" class="input-field" placeholder="Password likho" />' +
+              '<label class="form-label" for="adminPinInput">Admin PIN</label>' +
+              '<input type="password" id="adminPinInput" class="input-field" placeholder="Admin PIN likho" />' +
             '</div>' +
             '<button class="btn" onclick="unlockAdmin()">OPEN ADMIN</button>' +
           '</div>';
         return;
       }
 
-      const games = getGames();
       const bookings = getBookings();
       const users = getUsers();
+      const games = getGames();
       const liveSessions = getLiveSessions();
-      const totalEarning = bookings
+
+      const totalEarnings = bookings
         .filter(b => b.status === 'APPROVED')
-        .reduce((sum, b) => sum + Number(b.price || 0), 0);
+        .reduce((s, b) => s + Number(b.price || 0), 0);
+
+      let pendingHtml = '<p>Koi pending payment nahi hai</p>';
+      if (bookings.length) {
+        pendingHtml =
+          '<div class="table-wrap"><table><thead><tr><th>Player</th><th>Phone</th><th>Game</th><th>Mode / Players</th><th>Time</th><th>Slot</th><th>Price</th><th>Screenshot</th><th>Status</th><th>Action</th></tr></thead><tbody>' +
+          bookings.slice().reverse().map(b => {
+            const ssBtn = b.screenshotData
+              ? '<button class="btn btn-outline btn-sm" onclick="viewScreenshot(\'' + escapeJs(b.id) + '\')">VIEW (' + escapeHtml(b.screenshotName || 'SS') + ')</button>'
+              : escapeHtml(b.screenshotName || 'Uploaded');
+            const modePlayers = b.playType && b.playType !== 'SINGLE'
+              ? escapeHtml(b.playType) + ': ' + escapeHtml((b.players || [b.p1, b.p2].filter(Boolean)).join(', '))
+              : 'SINGLE';
+            return (
+              '<tr>' +
+                '<td>' + escapeHtml(b.userName) + '</td>' +
+                '<td>' + escapeHtml(b.userPhone) + '</td>' +
+                '<td>' + escapeHtml(b.game) + '</td>' +
+                '<td>' + modePlayers + '</td>' +
+                '<td>' + escapeHtml(b.timeLabel) + '</td>' +
+                '<td>' + escapeHtml(b.slot) + '</td>' +
+                '<td>Rs ' + b.price + '</td>' +
+                '<td>' + ssBtn + '</td>' +
+                '<td>' + escapeHtml(b.status) + '</td>' +
+                '<td style="display:flex;gap:6px;">' +
+                  '<button class="btn btn-success btn-sm" onclick="setBookingStatus(\'' + escapeJs(b.id) + '\', \'APPROVED\')">APPROVE</button>' +
+                  '<button class="btn btn-danger btn-sm" onclick="setBookingStatus(\'' + escapeJs(b.id) + '\', \'REJECTED\')">REJECT</button>' +
+                '</td>' +
+              '</tr>'
+            );
+          }).join('') +
+          '</tbody></table></div>';
+      }
 
       const liveHtml = liveSessions.length
-        ? liveSessions.map(s => '<div style="font-weight:700;">🟢 ' + escapeHtml(s.userName) + ' — ' + escapeHtml(s.game) + ' | Time Bacha: <span class="live-countdown" data-ends="' + (s.endsAtMs || 0) + '">--:--</span></div>').join('')
-        : '<div>🟢 SERVER FREE HAI - Abhi koi nahi khel raha - Abhi Book Karo</div>';
-
-      const bookingsRows = bookings.length
-        ? bookings.slice().reverse().map(b =>
-            '<tr>' +
-              '<td>' + escapeHtml(b.userName) + '</td>' +
-              '<td>' + escapeHtml(b.game) + '</td>' +
-              '<td>' + escapeHtml(b.timeLabel) + '</td>' +
-              '<td>' + escapeHtml(b.slot) + '</td>' +
-              '<td>Rs ' + b.price + '</td>' +
-              '<td><button class="btn btn-outline btn-sm" onclick="viewScreenshot(\'' + escapeJs(b.id) + '\')">VIEW SCREENSHOT</button></td>' +
-              '<td>' + escapeHtml(b.status) + '</td>' +
-              '<td style="display:flex;gap:6px;flex-wrap:wrap;">' +
-                '<button class="btn btn-success btn-sm" onclick="adminSetBookingStatus(\'' + escapeJs(b.id) + '\', \'APPROVED\')">APPROVE ✅</button>' +
-                '<button class="btn btn-danger btn-sm" onclick="adminSetBookingStatus(\'' + escapeJs(b.id) + '\', \'REJECTED\')">REJECT ❌</button>' +
-              '</td>' +
-            '</tr>'
+        ? liveSessions.map((s, idx) =>
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(139,92,246,0.2);">' +
+              '<span><strong>' + escapeHtml(s.userName) + '</strong> - ' + escapeHtml(s.game) + ' (' + escapeHtml(s.slot) + ')</span>' +
+              '<button class="btn btn-danger btn-sm" onclick="endLiveSession(' + idx + ')">END SESSION</button>' +
+            '</div>'
           ).join('')
-        : '<tr><td colspan="8">Abhi koi Booking nahi aayi (REAL DATA - Live Update Hoga)</td></tr>';
+        : '<p>Abhi koi LIVE session nahi hai</p>';
 
-      const gamesRows = games.map(g =>
-        '<tr>' +
-          '<td>' + escapeHtml(g.name) + '</td>' +
-          '<td>' + escapeHtml(g.category) + (g.comingSoon ? ' (COMING SOON)' : '') + '</td>' +
-          '<td>' + (g.active ? 'ON' : 'OFF') + '</td>' +
-          '<td style="display:flex;gap:8px;flex-wrap:wrap;">' +
-            '<button class="btn btn-outline btn-sm" onclick="adminToggleGame(\'' + escapeJs(g.id) + '\')">' + (g.active ? 'OFF' : 'ON') + '</button>' +
-            '<button class="btn btn-danger btn-sm" onclick="adminDeleteGame(\'' + escapeJs(g.id) + '\')">DELETE</button>' +
-          '</td>' +
-        '</tr>'
-      ).join('');
+      const gamesHtml =
+        '<div class="table-wrap"><table><thead><tr><th>Game</th><th>Category</th><th>Status</th><th>Action</th></tr></thead><tbody>' +
+        games.map(g =>
+          '<tr>' +
+            '<td>' + escapeHtml(g.name) + '</td>' +
+            '<td>' + escapeHtml(g.category) + '</td>' +
+            '<td>' + (g.active ? 'ON' : 'OFF') + (g.comingSoon ? ' (COMING SOON)' : '') + '</td>' +
+            '<td style="display:flex;gap:6px;">' +
+              '<button class="btn btn-outline btn-sm" onclick="toggleGameActive(\'' + escapeJs(g.id) + '\')">' + (g.active ? 'OFF' : 'ON') + '</button>' +
+              '<button class="btn btn-outline btn-sm" onclick="toggleGameComingSoon(\'' + escapeJs(g.id) + '\')">' + (g.comingSoon ? 'MAKE LIVE' : 'COMING SOON') + '</button>' +
+            '</td>' +
+          '</tr>'
+        ).join('') +
+        '</tbody></table></div>';
 
-      const adminSearch = (window.adminUserSearch || '').toLowerCase();
-      const adminCountry = window.adminUserCountry || 'ALL';
-      const spinMap = readStore('pcpk_spin_pts_v1', {});
-      const filteredUsers = users.filter(u => {
-        const uCountry = u.country || 'PK';
-        if (adminCountry !== 'ALL' && uCountry !== adminCountry) return false;
-        if (adminSearch && !u.name.toLowerCase().includes(adminSearch) && !String(u.phone || '').includes(adminSearch)) return false;
-        return true;
-      });
-      const playersRows = filteredUsers.length
-        ? filteredUsers.map(u => {
-            const uBookings = bookings.filter(b => b.userId === u.id);
-            const approvedPaisay = uBookings.filter(b => b.status === 'APPROVED').reduce((s, b) => s + Number(b.price || 0), 0);
-            const lastB = uBookings.length ? uBookings[uBookings.length - 1] : null;
-            const totalPts = (uBookings.filter(b => b.status === 'APPROVED').length * 50) + (Number(spinMap[u.id]) || 0);
-            const ssBtn = lastB ? '<button class="btn btn-outline btn-sm" onclick="viewScreenshot(\'' + escapeJs(lastB.id) + '\')">VIEW SCREENSHOT</button>' : '—';
-            const blkBtn = '<button class="btn ' + (u.blocked ? 'btn-success' : 'btn-danger') + ' btn-sm" onclick="adminToggleBlockUser(\'' + escapeJs(u.id) + '\')">' + (u.blocked ? 'UNBLOCK' : 'BLOCK') + '</button>';
-            const trialStatusHtml = hasUsedFreeTrial(u)
-              ? '<span style="color:#4ADE80;font-weight:700;">✅ Liya' + (u.freeTrialGame ? ' (' + escapeHtml(u.freeTrialGame) + ')' : '') + '</span>'
-              : '<span style="color:#FDE047;font-weight:700;">🎁 Nahi Liya</span>';
-            return '<tr>' +
-              '<td>' + escapeHtml(u.name) + (u.blocked ? ' <span style="color:#F87171;">(BLOCKED)</span>' : '') + '</td>' +
-              '<td>' + escapeHtml(u.country || 'PK') + '</td>' +
+      const usersHtml = users.length
+        ? '<div class="table-wrap"><table><thead><tr><th>ID</th><th>Naam</th><th>Number</th><th>Status</th><th>Action</th></tr></thead><tbody>' +
+          users.map(u =>
+            '<tr>' +
+              '<td>' + escapeHtml(u.id) + '</td>' +
+              '<td>' + escapeHtml(u.name) + '</td>' +
               '<td>' + escapeHtml(u.phone) + '</td>' +
-              '<td>' + escapeHtml(u.email || '—') + '</td>' +
-              '<td>' + totalPts + '</td>' +
-              '<td>' + uBookings.length + '</td>' +
-              '<td>Rs ' + approvedPaisay + '</td>' +
-              '<td>' + escapeHtml(lastB ? lastB.game : '—') + '</td>' +
-              '<td>' + trialStatusHtml + '</td>' +
-              '<td>' + ssBtn + '</td>' +
-              '<td>' + blkBtn + '</td>' +
-            '</tr>';
-          }).join('')
-        : '<tr><td colspan="11">Koi Player match nahi hua</td></tr>';
+              '<td>' + (u.blocked ? 'BLOCKED' : 'ACTIVE') + '</td>' +
+              '<td><button class="btn btn-danger btn-sm" onclick="toggleBlockUser(\'' + escapeJs(u.id) + '\')">' + (u.blocked ? 'UNBLOCK' : 'BLOCK') + '</button></td>' +
+            '</tr>'
+          ).join('') +
+          '</tbody></table></div>'
+        : '<p>Abhi koi User nahi hai</p>';
 
       box.innerHTML =
-        '<div class="glass-card" style="padding:14px 16px;margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">' +
-          '<div style="flex:1;min-width:240px;">' +
-            '<div style="font-size:0.78rem;color:#FDE047;font-weight:800;margin-bottom:4px;">🌐 NGROK / TUNNEL SERVER URL (Live Stream Link)</div>' +
-            '<input type="text" id="adminCloudUrlInput" class="input-field" value="' + escapeHtml(CLOUD_SERVER_ORIGIN) + '" placeholder="https://xxxx.ngrok-free.dev" />' +
-          '</div>' +
-          '<div style="display:flex;gap:8px;align-items:center;">' +
-            '<button class="btn btn-sm" onclick="setCloudServerUrl(document.getElementById(\'adminCloudUrlInput\').value);showToast(\'Cloud Tunnel Link Save Ho Gaya!\');">SAVE SERVER URL</button>' +
-            '<button class="btn btn-outline btn-sm" onclick="lockAdmin()">LOCK ADMIN</button>' +
+        '<div class="glass-card" style="padding:16px 20px;margin-bottom:18px;border:1px solid rgba(56,189,248,0.45);">' +
+          '<h3 style="margin-bottom:6px;font-size:1rem;">🌐 PLAYCLOUD ENTERPRISE SERVER URL (NGROK / CLOUDFLARE)</h3>' +
+          '<p style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">Jab PC par playcloud_engine.py start ho to uska HTTPS tunnel URL yahan paste karke SAVE karo — saare players direct isi browser me khelenge!</p>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
+            '<input type="text" id="adminCloudUrlInput" class="input-field" style="flex:1;min-width:240px;" value="' + escapeHtml(CLOUD_SERVER_ORIGIN) + '" placeholder="https://xxxx.ngrok-free.dev" />' +
+            '<button type="button" class="btn btn-sm" onclick="saveAdminCloudUrl()">SAVE &amp; TEST SERVER</button>' +
           '</div>' +
         '</div>' +
-        '<div class="stats-grid" style="margin-bottom:20px;">' +
-          '<div class="glass-card stat-card"><div class="stat-label">LIVE NOW</div><div style="font-size:0.95rem;">' + liveHtml + '</div></div>' +
-          '<div class="glass-card stat-card"><div class="stat-label">Total Bookings</div><div class="stat-value">' + bookings.length + ' LIVE</div></div>' +
-          '<div class="glass-card stat-card"><div class="stat-label">Total Earning (Approved)</div><div class="stat-value">Rs ' + totalEarning + ' LIVE</div></div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;">' +
+          '<div class="glass-card stat-card" style="min-width:220px;"><div class="stat-label">TOTAL EARNINGS</div><div class="stat-value">Rs ' + totalEarnings + '</div></div>' +
+          '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+            '<button class="btn btn-danger" onclick="clearAllFakeData()">CLEAR ALL FAKE DATA</button>' +
+            '<button class="btn btn-outline" onclick="lockAdmin()">LOCK ADMIN</button>' +
+          '</div>' +
         '</div>' +
-        '<div class="glass-card" style="padding:22px;margin-bottom:20px;">' +
-          '<h3 style="margin-bottom:12px;">BOOKINGS LIST</h3>' +
-          '<div class="table-wrap"><table><thead><tr><th>Player</th><th>Game</th><th>Time</th><th>Slot</th><th>Price</th><th>Screenshot</th><th>Status</th><th>Action</th></tr></thead><tbody>' + bookingsRows + '</tbody></table></div>' +
+        '<div class="glass-card" style="padding:20px;margin-bottom:18px;">' +
+          '<h3 style="margin-bottom:12px;">PENDING PAYMENTS</h3>' +
+          pendingHtml +
         '</div>' +
-        '<div class="glass-card" style="padding:22px;margin-bottom:20px;">' +
-          '<h3 style="margin-bottom:12px;">GAMES CONTROL (' + games.length + ' GAMES)</h3>' +
-          '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px;">' +
-            '<input type="text" id="newGameInput" class="input-field" placeholder="Game Naam" />' +
-            '<input type="text" id="newGamePhoto" class="input-field" placeholder="Photo Link" />' +
-            '<select id="newGameCategory" class="input-field">' +
+        '<div class="glass-card" style="padding:20px;margin-bottom:18px;">' +
+          '<h3 style="margin-bottom:12px;">LIVE SESSIONS</h3>' +
+          liveHtml +
+        '</div>' +
+        '<div class="glass-card" style="padding:20px;margin-bottom:18px;">' +
+          '<h3 style="margin-bottom:12px;">GAMES ON / OFF + ADD NEW GAME</h3>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">' +
+            '<input type="text" id="newGameName" class="input-field" style="max-width:240px;" placeholder="New Game Name" />' +
+            '<select id="newGameCat" class="input-field" style="max-width:170px;">' +
               '<option value="ACTION">ACTION</option>' +
-              '<option value="SHOOTER">SHOOTER</option>' +
+              '<option value="OPEN WORLD">OPEN WORLD</option>' +
+              '<option value="SHOOTER">SHOOTING</option>' +
               '<option value="SPORTS">SPORTS</option>' +
               '<option value="RACING">RACING</option>' +
               '<option value="HORROR">HORROR</option>' +
             '</select>' +
-            '<button class="btn" onclick="adminAddGame()">ADD GAME</button>' +
+            '<button class="btn" onclick="addNewGame()">ADD GAME</button>' +
           '</div>' +
-          '<div class="table-wrap" style="max-height:360px;overflow-y:auto;"><table><thead><tr><th>Game</th><th>Category</th><th>Status</th><th>Action</th></tr></thead><tbody>' + gamesRows + '</tbody></table></div>' +
+          gamesHtml +
         '</div>' +
-        '<div class="glass-card" style="padding:22px;">' +
-          '<h3 style="margin-bottom:12px;">PLAYERS LIST</h3>' +
-          '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">' +
-            '<input type="text" class="input-field" style="max-width:260px;" placeholder="Naam ya Number se search..." value="' + escapeHtml(window.adminUserSearch || '') + '" oninput="window.adminUserSearch=this.value;renderAdmin();" />' +
-            '<select class="input-field" style="max-width:190px;" onchange="window.adminUserCountry=this.value;renderAdmin();">' +
-              ['ALL','PK','GB','US','AE','CA','AU','IN'].map(c => '<option value="' + c + '"' + (adminCountry === c ? ' selected' : '') + '>' + (c === 'ALL' ? 'All Countries' : c) + '</option>').join('') +
-            '</select>' +
-          '</div>' +
-          '<div class="table-wrap"><table><thead><tr><th>Naam</th><th>Country</th><th>Number</th><th>Email</th><th>Points</th><th>Bookings</th><th>Total Paisa</th><th>Last Game</th><th>FREE Trail</th><th>Screenshot</th><th>Action</th></tr></thead><tbody>' + playersRows + '</tbody></table></div>' +
+        '<div class="glass-card" style="padding:20px;">' +
+          '<h3 style="margin-bottom:12px;">USERS LIST</h3>' +
+          usersHtml +
         '</div>';
     }
 
-    function viewScreenshot(bookingId) {
-      const b = getBookings().find(item => item.id === bookingId);
-      if (!b) return;
-      const body = document.getElementById('screenshotPreviewBody');
-      if (b.screenshotData) {
-        body.innerHTML =
-          '<p style="margin-bottom:10px;font-weight:700;">' + escapeHtml(b.screenshotName || 'Screenshot') + '</p>' +
-          '<img src="' + b.screenshotData + '" alt="Payment Screenshot" style="max-width:100%;max-height:60vh;border-radius:8px;border:1px solid var(--neon);" />';
-      } else {
-        body.innerHTML = '<p style="font-weight:700;">File: ' + escapeHtml(b.screenshotName || 'Uploaded') + '</p>';
+    function saveAdminCloudUrl() {
+      const inp = document.getElementById('adminCloudUrlInput');
+      if (!inp) return;
+      const val = inp.value.trim();
+      if (!val || !/^https?:\/\//i.test(val)) {
+        showToast('Valid https:// URL dalo!');
+        return;
       }
-      document.getElementById('screenshotModal').classList.add('open');
-    }
-
-    function adminToggleBlockUser(userId) {
-      const users = getUsers();
-      const u = users.find(x => x.id === userId);
-      if (!u) return;
-      u.blocked = !u.blocked;
-      writeStore(STORAGE_KEYS.USERS, users);
-      showToast(u.name + (u.blocked ? ' Block ho gaya' : ' Unblock ho gaya'));
+      setCloudServerUrl(val);
+      showToast('Server URL save ho gaya: ' + val);
       renderAdmin();
     }
 
-    function closeScreenshotModal() {
-      document.getElementById('screenshotModal').classList.remove('open');
-    }
-
     function unlockAdmin() {
-      const val = document.getElementById('adminPassInput').value.trim();
-      if (val === '03103046660') {
+      const val = document.getElementById('adminPinInput').value.trim();
+      if (val === '7890') {
         writeStore(STORAGE_KEYS.ADMIN_UNLOCKED, true);
-        showToast('Admin khul gaya');
+        showToast('Admin Panel khul gaya');
         renderAdmin();
       } else {
-        showToast('Galat Password');
+        showToast('Admin PIN galat hai');
       }
     }
 
@@ -4680,145 +4685,148 @@
       renderAdmin();
     }
 
-    function adminAddGame() {
-      const nameInput = document.getElementById('newGameInput');
-      const photoInput = document.getElementById('newGamePhoto');
-      const catInput = document.getElementById('newGameCategory');
+    function setBookingStatus(bookingId, status) {
+      const bookings = getBookings();
+      const target = bookings.find(b => b.id === bookingId);
+      if (!target) return;
+      target.status = status;
+      writeStore(STORAGE_KEYS.BOOKINGS, bookings);
+      if (status === 'APPROVED') {
+        const users = getUsers();
+        const u = users.find(x => x.id === target.userId);
+        if (u) checkAchievementPopup(u);
+      }
+      showToast('Status: ' + status);
+      renderAll();
+    }
 
-      const name = nameInput.value.trim();
-      const photo = photoInput.value.trim();
-      const category = catInput.value;
+    function viewScreenshot(bookingId) {
+      const b = getBookings().find(x => x.id === bookingId);
+      if (!b || !b.screenshotData) return;
+      document.getElementById('screenshotPreviewBody').innerHTML =
+        '<img src="' + b.screenshotData + '" alt="Payment Screenshot" style="max-width:100%;max-height:65vh;border-radius:8px;border:1px solid var(--neon);" />';
+      document.getElementById('screenshotModal').classList.add('open');
+    }
 
+    function closeScreenshotModal() {
+      document.getElementById('screenshotModal').classList.remove('open');
+    }
+
+    function endLiveSession(index) {
+      const live = getLiveSessions();
+      live.splice(index, 1);
+      writeStore(STORAGE_KEYS.LIVE_SESSIONS, live);
+      showToast('Live session khatam kar diya');
+      renderAll();
+    }
+
+    function toggleGameActive(gameId) {
+      const games = getGames();
+      const g = games.find(x => x.id === gameId);
+      if (!g) return;
+      g.active = !g.active;
+      writeStore(STORAGE_KEYS.GAMES, games);
+      renderAll();
+    }
+
+    function toggleGameComingSoon(gameId) {
+      const games = getGames();
+      const g = games.find(x => x.id === gameId);
+      if (!g) return;
+      g.comingSoon = !g.comingSoon;
+      writeStore(STORAGE_KEYS.GAMES, games);
+      renderAll();
+    }
+
+    function addNewGame() {
+      const name = document.getElementById('newGameName').value.trim();
+      const cat = document.getElementById('newGameCat').value;
       if (!name) {
         showToast('Game ka naam likho');
         return;
       }
       const games = getGames();
-      games.unshift({
-        id: 'g_' + Date.now(),
-        name: name,
-        category: category,
-        emoji: '🎮',
-        photo: photo,
-        active: true,
-        comingSoon: false
-      });
+      const id = name.toLowerCase().replace(/[^a-z0-9]/g, '') + '-' + Date.now();
+      games.unshift({ id: id, name: name, category: cat, emoji: '🎮', photo: '', active: true, comingSoon: false });
       writeStore(STORAGE_KEYS.GAMES, games);
-      nameInput.value = '';
-      photoInput.value = '';
-      showToast('Game add ho gaya');
+      document.getElementById('newGameName').value = '';
+      showToast(name + ' add ho gayi!');
       renderAll();
     }
 
-    function adminToggleGame(id) {
-      const games = getGames().map(g => g.id === id ? { ...g, active: !g.active } : g);
-      writeStore(STORAGE_KEYS.GAMES, games);
-      renderAll();
-    }
-
-    function adminDeleteGame(id) {
-      const games = getGames().filter(g => g.id !== id);
-      writeStore(STORAGE_KEYS.GAMES, games);
-      showToast('Game delete ho gaya');
-      renderAll();
-    }
-
-    function adminSetBookingStatus(id, status) {
-      const bookings = getBookings().map(b => b.id === id ? { ...b, status: status } : b);
-      writeStore(STORAGE_KEYS.BOOKINGS, bookings);
-      showToast('Booking ' + status);
-      renderAll();
-    }
-
-    /* UTILS */
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function escapeJs(str) {
-      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-    }
-
-    const PAKISTAN_BANKS = [
-      { name: 'Meezan Bank', domain: 'meezanbank.com', color: '#6D28D9' },
-      { name: 'HBL', domain: 'hbl.com', color: '#008751' },
-      { name: 'UBL', domain: 'ubldigital.com', color: '#DC2626' },
-      { name: 'MCB', domain: 'mcb.com.pk', color: '#16A34A' },
-      { name: 'Allied Bank', domain: 'abl.com', color: '#1D4ED8' },
-      { name: 'Bank Alfalah', domain: 'bankalfalah.com', color: '#DC2626' },
-      { name: 'Bank Al Habib', domain: 'bankalhabib.com', color: '#15803D' },
-      { name: 'Faysal Bank', domain: 'faysalbank.com', color: '#0F766E' },
-      { name: 'JS Bank', domain: 'jsbl.com', color: '#1E40AF' },
-      { name: 'Askari Bank', domain: 'askaribank.com', color: '#047857' },
-      { name: 'NBP', domain: 'nbp.com.pk', color: '#166534' },
-      { name: 'Standard Chartered', domain: 'sc.com', color: '#0284C7' },
-      { name: 'Easypaisa', domain: 'easypaisa.com.pk', color: '#22C55E' },
-      { name: 'JazzCash', domain: 'jazzcash.com.pk', color: '#B91C1C' }
-    ];
-
-    function handleBankLogoError(imgEl, name, color) {
-      const parent = imgEl.parentElement;
-      if (!parent) return;
-      parent.innerHTML = '<div class="bank-text-logo" style="color:' + color + ';">' + escapeHtml(name) + '</div>';
-    }
-
-    function renderBanksMarquee() {
-      const track = document.getElementById('banksMarqueeTrack');
-      if (!track || track.children.length > 0) return;
-      const cardsHtml = PAKISTAN_BANKS.map(b =>
-        '<div class="bank-card">' +
-          '<img class="bank-logo-img" src="https://www.google.com/s2/favicons?domain=' + b.domain + '&sz=128" alt="' + escapeHtml(b.name) + '" loading="lazy" onerror="handleBankLogoError(this, \'' + escapeJs(b.name) + '\', \'' + b.color + '\')" />' +
-          '<div class="bank-card-name">' + escapeHtml(b.name) + '</div>' +
-        '</div>'
-      ).join('');
-      track.innerHTML = cardsHtml + cardsHtml;
-    }
-
-    function formatCountdown(endsAtMs) {
-      const diff = Math.max(0, Number(endsAtMs || 0) - Date.now());
-      const mins = Math.floor(diff / 60000);
-      const secs = Math.floor((diff % 60000) / 1000);
-      return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
-    }
-
-    function renderLiveTickerAndOnline() {
-      const live = getLiveSessions().filter(s => !s.endsAtMs || s.endsAtMs > Date.now());
-      if (live.length !== getLiveSessions().length) {
-        writeStore(STORAGE_KEYS.LIVE_SESSIONS, live);
+    function toggleBlockUser(userId) {
+      const users = getUsers();
+      const u = users.find(x => x.id === userId);
+      if (!u) return;
+      u.blocked = !u.blocked;
+      writeStore(STORAGE_KEYS.USERS, users);
+      if (u.blocked && readStore(STORAGE_KEYS.CURRENT_USER, null) === u.id) {
+        writeStore(STORAGE_KEYS.CURRENT_USER, null);
       }
-      const bookings = getBookings();
+      renderAll();
+    }
+
+    function clearAllFakeData() {
+      Object.values(STORAGE_KEYS).forEach(k => localStorage.removeItem(k));
+      localStorage.removeItem('pcpk_users');
+      localStorage.removeItem('pcpk_current_user');
+      localStorage.removeItem('pcpk_games');
+      localStorage.removeItem('pcpk_bookings');
+      localStorage.removeItem('pcpk_notify');
+      localStorage.removeItem('pcpk_live');
+      localStorage.removeItem('pcpk_seen_ach');
+      localStorage.removeItem('pcpk_admin');
+      localStorage.removeItem('pcpk_votes_v1');
+      localStorage.removeItem('pcpk_spin_v1');
+      localStorage.removeItem('pcpk_spin_pts_v1');
+      localStorage.removeItem('pcpk_streak_v1');
+      showToast('Saara data clear ho gaya!');
+      renderAll();
+    }
+
+    /* LIVE TICKER & HEADER ONLINE */
+    function renderLiveStatus() {
+      const live = getLiveSessions();
+      const ticker = document.getElementById('liveTickerTrack');
+      const headerOnline = document.getElementById('headerOnlineCount');
       const onlineCount = getRealOnlineTabCount();
-      const onlineEl = document.getElementById('headerOnlineCount');
-      if (onlineEl) {
-        onlineEl.textContent = '🟢 ' + onlineCount + ' Online';
-      }
+      if (headerOnline) headerOnline.textContent = '🟢 ' + onlineCount + ' Online';
 
-      const parts = [];
-      live.forEach(s => parts.push('🔴 LIVE: ' + s.userName + ' — ' + s.game + ' (' + formatCountdown(s.endsAtMs) + ' bacha)'));
-      bookings.slice(-3).reverse().forEach(b => parts.push('🔥 ' + b.userName + ' ne ' + b.hours + ' Hour (' + b.game + ') book kiye'));
-      if (!parts.length) {
-        parts.push('🟢 SERVER FREE HAI - Abhi koi nahi khel raha - Abhi Book Karo');
-      }
-      const track = document.getElementById('liveTickerTrack');
-      if (track) {
-        track.textContent = parts.join('   •   ');
+      if (ticker) {
+        if (live.length > 0) {
+          const cur = live[0];
+          const remMs = cur.endsAtMs ? Math.max(0, cur.endsAtMs - Date.now()) : 3600000;
+          const remMins = Math.max(1, Math.ceil(remMs / 60000));
+          ticker.textContent = '🔴 ' + cur.userName + ' abhi ' + cur.game + ' khel raha hai - ' + remMins + ' min baad slot free hoga';
+        } else {
+          ticker.textContent = '🟢 SERVER FREE HAI - Abhi koi nahi khel raha - Abhi Book Karo';
+        }
       }
     }
 
-    setInterval(() => {
-      document.querySelectorAll('.live-countdown').forEach(el => {
-        el.textContent = formatCountdown(el.getAttribute('data-ends'));
-      });
-    }, 1000);
+    /* DAILY LOGIN STREAK */
+    function applyDailyStreak(userId) {
+      const map = readStore('pcpk_streak_v1', {});
+      const today = new Date().toISOString().slice(0, 10);
+      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      const rec = map[userId] || { lastDate: '', count: 0 };
+      if (rec.lastDate === today) return { streak: rec.count, awarded: 0 };
+      rec.count = rec.lastDate === yesterday ? rec.count + 1 : 1;
+      rec.lastDate = today;
+      map[userId] = rec;
+      writeStore('pcpk_streak_v1', map);
+      let awarded = 20;
+      if (rec.count === 7) awarded += 500;
+      else if (rec.count >= 3 && rec.count % 3 === 0) awarded += 100;
+      const bonusMap = readStore('pcpk_spin_pts_v1', {});
+      bonusMap[userId] = (Number(bonusMap[userId]) || 0) + awarded;
+      writeStore('pcpk_spin_pts_v1', bonusMap);
+      return { streak: rec.count, awarded: awarded };
+    }
 
-    /* STREAK, REFERRAL & GAME VOTE */
     function getStreakCount(userId) {
       const map = readStore('pcpk_streak_v1', {});
-      return map[userId] ? Number(map[userId].count || 0) : 0;
+      return (map[userId] && map[userId].count) ? map[userId].count : 0;
     }
 
     function getReferralCount(userId) {
@@ -4836,584 +4844,576 @@
       if (!user) return;
       const mins = getFreeReferralMinutes(user.id);
       if (mins < 30) {
-        showToast('Kam az kam 30 Min Free Time chahiye — dost ko invite karo!');
-        return;
-      }
-      const live = getLiveSessions();
-      if (live.some(s => s.userId !== user.id)) {
-        showToast('Server abhi busy hai — thori der baad try karo!');
+        showToast('Kam se kam 30 Min Free chahiye!');
         return;
       }
       const map = readStore('pcpk_free_minutes_v1', {});
       map[user.id] = mins - 30;
       writeStore('pcpk_free_minutes_v1', map);
-      const games = getGames().filter(g => g.active && !g.comingSoon);
-      const chosenGame = (games[0] && games[0].name) || 'GTA 5';
-      writeStore(STORAGE_KEYS.LIVE_SESSIONS, [{
-        userId: user.id,
-        userName: user.name,
-        game: chosenGame + ' (30 MIN REFERRAL FREE)',
-        slot: '30 Min Referral Reward',
-        startedAt: new Date().toLocaleTimeString(),
-        endsAtMs: Date.now() + (30 * 60 * 1000)
-      }]);
-      showToast('🎁 30 Min FREE Referral Session Shuru!');
-      renderAll();
-      openPlayerModal({
+
+      const bookings = getBookings();
+      bookings.push({
         id: 'REF-' + Date.now(),
         userId: user.id,
         userName: user.name,
-        game: chosenGame,
+        userPhone: user.phone,
+        game: 'GTA 5 (Referral Free 30 Min)',
+        timeLabel: '30 Min - FREE',
         hours: 0.5,
-        isTrial: false,
+        price: 0,
+        slot: 'Instant Free',
         playType: 'SINGLE',
-        gameMode: getGamePlayMode(chosenGame)
+        players: [user.name],
+        screenshotName: 'REFERRAL_REWARD',
+        screenshotData: '',
+        status: 'APPROVED',
+        date: new Date().toISOString().slice(0, 10)
       });
-    }
-
-    function applyDailyStreak(userId) {
-      const today = new Date().toISOString().slice(0, 10);
-      const map = readStore('pcpk_streak_v1', {});
-      const rec = map[userId] || { count: 0, lastDate: '' };
-      if (rec.lastDate === today) {
-        return { streak: rec.count, awarded: 0 };
-      }
-      let nextCount = 1;
-      if (rec.lastDate) {
-        const diffDays = Math.round((new Date(today) - new Date(rec.lastDate)) / 86400000);
-        nextCount = diffDays === 1 ? rec.count + 1 : 1;
-      }
-      map[userId] = { count: nextCount, lastDate: today };
-      writeStore('pcpk_streak_v1', map);
-
-      let pts = 20;
-      if (nextCount === 2) pts = 30;
-      else if (nextCount >= 3 && nextCount < 7) pts = 50;
-      else if (nextCount >= 7) pts = 150;
-
-      const bonusMap = readStore('pcpk_spin_pts_v1', {});
-      bonusMap[userId] = (Number(bonusMap[userId]) || 0) + pts;
-      writeStore('pcpk_spin_pts_v1', bonusMap);
-      return { streak: nextCount, awarded: pts };
-    }
-
-    const VOTE_GAMES = ['GTA 6', 'Spider-Man 2', 'Tekken 8', 'FIFA 26'];
-    function renderGameVote() {
-      const box = document.getElementById('gameVoteButtons');
-      if (!box) return;
-      const votes = readStore('pcpk_game_votes_v1', {});
-      box.innerHTML = VOTE_GAMES.map(name => {
-        const count = Number(votes[name]) || 0;
-        return '<button type="button" class="btn btn-outline btn-sm" onclick="voteForGame(\'' + escapeJs(name) + '\')">' + escapeHtml(name) + ' (' + count + ')</button>';
-      }).join('');
-    }
-
-    function voteForGame(gameName) {
-      const user = getCurrentUser();
-      if (!user) {
-        openAuthModal('login');
-        showToast('Vote karne ke liye Login karo (+10 Points)');
-        return;
-      }
-      const votedUsers = readStore('pcpk_voted_users_v1', {});
-      if (votedUsers[user.id]) {
-        showToast('Aap pehle hi Vote de chuke hain (' + votedUsers[user.id] + ')');
-        return;
-      }
-      const votes = readStore('pcpk_game_votes_v1', {});
-      votes[gameName] = (Number(votes[gameName]) || 0) + 1;
-      writeStore('pcpk_game_votes_v1', votes);
-      votedUsers[user.id] = gameName;
-      writeStore('pcpk_voted_users_v1', votedUsers);
-
-      const bonusMap = readStore('pcpk_spin_pts_v1', {});
-      bonusMap[user.id] = (Number(bonusMap[user.id]) || 0) + 10;
-      writeStore('pcpk_spin_pts_v1', bonusMap);
-      showToast('Vote ho gaya! +10 Points mile!');
-      renderAll();
-    }
-
-    /* DAILY SPIN WHEEL */
-    let spinRotation = 0;
-    function getNextSpinHoursText() {
-      const now = new Date();
-      const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
-      const hrs = Math.max(1, Math.ceil((nextMidnight - now) / 3600000));
-      return 'Agla Free Spin: ' + hrs + ' Ghante Baad';
-    }
-
-    function openSpinModal() {
-      document.getElementById('spinTimerText').textContent = getNextSpinHoursText();
-      document.getElementById('spinModal').classList.add('open');
-    }
-
-    function closeSpinModal() {
-      document.getElementById('spinModal').classList.remove('open');
-    }
-
-    function spinDailyWheel() {
-      const user = getCurrentUser();
-      if (!user) {
-        closeSpinModal();
-        openAuthModal('login');
-        showToast('Pehle Login / Join karo taake Reward account me add ho!');
-        return;
-      }
-      const today = new Date().toISOString().slice(0, 10);
-      const spinUsage = readStore('pcpk_spin_usage_v2', {});
-      const usedToday = (spinUsage[user.id] && spinUsage[user.id].date === today) ? Number(spinUsage[user.id].count) : 0;
-
-      const refCount = getReferralCount(user.id);
-      const todayBk = getBookings().filter(b => b.userId === user.id && b.date === today).length;
-      const maxSpinsToday = 1 + ((refCount > 0 || todayBk > 0) ? 1 : 0);
-
-      const resultEl = document.getElementById('spinResultText');
-      if (usedToday >= maxSpinsToday) {
-        resultEl.textContent = 'Aaj ke Spin poore ho gaye! 1 Dost invite ya 1 Game book par +1 Spin milta hai.';
-        showToast('Agla Free Spin kal milega!');
-        return;
-      }
-
-      const roll = Math.random() * 360;
-      let prize = { label: '5 Points', pts: 5, angle: 35 };
-      if (roll < 70) prize = { label: '5 Points', pts: 5, angle: 35 };
-      else if (roll < 140) prize = { label: '20 Points', pts: 20, angle: 105 };
-      else if (roll < 210) prize = { label: '50 Points', pts: 50, angle: 175 };
-      else if (roll < 280) prize = { label: '10% OFF', pts: 0, angle: 245 };
-      else if (roll < 345) prize = { label: 'FREE 15 Min Extra', pts: 0, angle: 312 };
-      else prize = { label: 'JACKPOT - FREE 1 Hour!', pts: 0, angle: 352 };
-
-      spinRotation += 1440 + (360 - prize.angle);
-      document.getElementById('spinWheelDisc').style.transform = 'rotate(' + spinRotation + 'deg)';
-      spinUsage[user.id] = { date: today, count: usedToday + 1 };
-      writeStore('pcpk_spin_usage_v2', spinUsage);
-
-      setTimeout(() => {
-        resultEl.textContent = '🎉 ' + prize.label + ' Jeet Gaye!';
-        if (prize.pts > 0) {
-          const bonusMap = readStore('pcpk_spin_pts_v1', {});
-          bonusMap[user.id] = (Number(bonusMap[user.id]) || 0) + prize.pts;
-          writeStore('pcpk_spin_pts_v1', bonusMap);
-        } else {
-          const rewardsMap = readStore('pcpk_spin_rewards_v1', {});
-          rewardsMap[user.id] = rewardsMap[user.id] || [];
-          rewardsMap[user.id].push(prize.label + ' (' + today + ')');
-          writeStore('pcpk_spin_rewards_v1', rewardsMap);
-        }
-        fireFullConfetti();
-        showToast(prize.label + ' account me add ho gaya!');
-        renderAll();
-      }, 3250);
-    }
-
-    /* POP SOUND ON BUTTON CLICK */
-    let audioCtx = null;
-    function playPopSound() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        if (!audioCtx) audioCtx = new AudioCtx();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(520, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(180, audioCtx.currentTime + 0.06);
-        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.06);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.06);
-      } catch (e) {}
-    }
-
-    document.addEventListener('click', (e) => {
-      if (e.target && e.target.closest('button, .btn')) {
-        playPopSound();
-      }
-    });
-
-    function renderAll() {
-      if (typeof renderStore === "function") renderStore();
-      if (typeof applyEventThemeAndBanner === "function") applyEventThemeAndBanner();
-      renderHeader();
-      renderLiveTickerAndOnline();
-      renderHomeStats();
-      renderGameVote();
-      renderGames();
-      renderDashboard();
-      renderProfile();
-      renderLeaderboard();
-      renderAchievements();
-      renderAdmin();
-      renderBanksMarquee();
-    }
-
-    window.addEventListener('DOMContentLoaded', renderAll);
-
-    /* EVENT SYSTEM */
-    const EVENT_CALENDAR = [
-      { key: 'newyear', theme: 'newyear', title: '🎆 NEW YEAR', badge: '🎆 NEW YEAR OFFER - 30% OFF Sab Games Pe', discount: 30, fx: ['🎆', '✨', '🎊'], start: '2026-01-01', end: '2026-01-02', nextStart: '2027-01-01', nextEnd: '2027-01-02' },
-      { key: 'shabemeraj', theme: 'newyear', title: '🌙 SHAB-E-MERAJ', badge: '🌙 SHAB-E-MERAJ - 20% OFF', discount: 20, fx: ['🌙', '⭐', '✨'], start: '2026-01-16', end: '2026-01-17', nextStart: '2027-01-06', nextEnd: '2027-01-07' },
-      { key: 'shabebarat', theme: 'eid', title: '🌙 SHAB-E-BARAT', badge: '🌙 SHAB-E-BARAT - 20% OFF', discount: 20, fx: ['🌙', '⭐', '✨'], start: '2026-02-03', end: '2026-02-04', nextStart: '2027-01-24', nextEnd: '2027-01-25' },
-      { key: 'kashmir', theme: 'pakistan', title: '🇵🇰 YOUM-E-KASHMIR', badge: '🇵🇰 YOUM-E-KASHMIR - 30% OFF', discount: 30, fx: ['🇵🇰', '💚', '⭐'], start: '2026-02-05', end: '2026-02-05', nextStart: '2027-02-05', nextEnd: '2027-02-05' },
-      { key: 'valentine', theme: 'valentine', title: '❤️ VALENTINE DAY', badge: '❤️ VALENTINE DAY - 25% OFF', discount: 25, fx: ['❤️', '💖', '🌹'], start: '2026-02-14', end: '2026-02-14', nextStart: '2027-02-14', nextEnd: '2027-02-14' },
-      { key: 'ramzan', theme: 'ramzan', title: '🌙 RAMZAN MUBARAK', badge: '🌙 RAMZAN SEHRI PACK - 50% OFF', discount: 50, fx: ['🌙', '⭐', '✨'], start: '2026-02-18', end: '2026-03-19', nextStart: '2027-02-08', nextEnd: '2027-03-09' },
-      { key: 'eid', theme: 'eid', title: '🌙 EID-UL-FITR MUBARAK', badge: '🌙 EID OFFER - 40% OFF Sab Games Pe', discount: 40, fx: ['🌙', '⭐', '✨'], start: '2026-03-20', end: '2026-03-22', nextStart: '2027-03-10', nextEnd: '2027-03-12' },
-      { key: 'pakistan23', theme: 'pakistan', title: '🇵🇰 23 MARCH PAKISTAN DAY', badge: '🇵🇰 PAKISTAN DAY - 30% OFF', discount: 30, fx: ['🇵🇰', '💚', '⭐'], start: '2026-03-23', end: '2026-03-23', nextStart: '2027-03-23', nextEnd: '2027-03-23' },
-      { key: 'easter', theme: 'easter', title: '🐣 HAPPY EASTER', badge: '🐣 EASTER SPECIAL - 20% OFF', discount: 20, fx: ['🐣', '🥚', '🌸'], start: '2026-04-05', end: '2026-04-05', nextStart: '2027-03-28', nextEnd: '2027-03-28' },
-      { key: 'mothers', theme: 'easter', title: '💐 MOTHERS DAY', badge: '💐 MOTHERS DAY - 25% OFF', discount: 25, fx: ['💐', '🌸', '💖'], start: '2026-05-10', end: '2026-05-10', nextStart: '2027-05-09', nextEnd: '2027-05-09' },
-      { key: 'eidazha', theme: 'eidazha', title: '🐐 EID-UL-AZHA MUBARAK', badge: '🐐 EID-UL-AZHA - 35% OFF', discount: 35, fx: ['🐐', '🌙', '✨'], start: '2026-05-27', end: '2026-05-29', nextStart: '2027-05-16', nextEnd: '2027-05-18' },
-      { key: 'fathers', theme: 'fathers', title: '👔 FATHERS DAY', badge: '👔 FATHERS DAY - 25% OFF', discount: 25, fx: ['👔', '🏆', '⭐'], start: '2026-06-21', end: '2026-06-21', nextStart: '2027-06-20', nextEnd: '2027-06-20' },
-      { key: 'ashura', theme: 'ashura', title: '🖤 MUHARRAM - YOUM-E-ASHURA', badge: '🖤 MUHARRAM - 15% OFF', discount: 15, fx: ['🌙', '✨'], start: '2026-06-26', end: '2026-06-26', nextStart: '2027-06-15', nextEnd: '2027-06-15' },
-      { key: 'friendship', theme: 'newyear', title: '🤝 FRIENDSHIP DAY - DUO SPECIAL', badge: '🤝 FRIENDSHIP DAY - 30% OFF', discount: 30, fx: ['🤝', '🎮', '🔥'], start: '2026-08-02', end: '2026-08-02', nextStart: '2027-08-01', nextEnd: '2027-08-01' },
-      { key: 'pakistan', theme: 'pakistan', title: '🇵🇰 14 AUGUST AZADI MUBARAK', badge: '🇵🇰 14 AUGUST AZADI - 50% OFF', discount: 50, fx: ['🇵🇰', '💚', '⭐'], start: '2026-08-14', end: '2026-08-14', nextStart: '2027-08-14', nextEnd: '2027-08-14' },
-      { key: 'rabi', theme: 'rabi', title: '🕌 12 RABI-UL-AWWAL', badge: '🕌 12 RABI-UL-AWWAL - 20% OFF', discount: 20, fx: ['🕌', '🌙', '✨'], start: '2026-08-26', end: '2026-08-26', nextStart: '2027-08-15', nextEnd: '2027-08-15' },
-      { key: 'pakwin', theme: 'pakistan', title: '🏏 PAKISTAN JEET EVENT', badge: '🏏 PAKISTAN JEET - 40% OFF', discount: 40, fx: ['🏏', '🇵🇰', '🏆'], start: '2026-09-20', end: '2026-09-20', nextStart: '2027-09-20', nextEnd: '2027-09-20' },
-      { key: 'birthday', theme: 'newyear', title: '🎂 PLAYCLOUD BIRTHDAY', badge: '🎂 PLAYCLOUD BIRTHDAY - 50% OFF', discount: 50, fx: ['🎂', '🎉', '🎆'], start: '2026-10-10', end: '2026-10-10', nextStart: '2027-10-10', nextEnd: '2027-10-10' },
-      { key: 'halloween', theme: 'halloween', title: '🎃 HALLOWEEN NIGHT', badge: '🎃 HALLOWEEN - 25% OFF', discount: 25, fx: ['🎃', '👻', '🦇'], start: '2026-10-31', end: '2026-10-31', nextStart: '2027-10-31', nextEnd: '2027-10-31' },
-      { key: 'blackfriday', theme: 'blackfriday', title: '⚡ BLACK FRIDAY MEGA SALE', badge: '⚡ BLACK FRIDAY - 50% OFF Sab Games Pe', discount: 50, fx: ['⚡', '🔥', '💥'], start: '2026-11-27', end: '2026-11-29', nextStart: '2027-11-26', nextEnd: '2027-11-28' },
-      { key: 'christmas', theme: 'christmas', title: '🎄 MERRY CHRISTMAS', badge: '🎄 CHRISTMAS OFFER - 25% OFF Sab Games Pe', discount: 25, fx: ['❄️', '🎄', '✨'], start: '2026-12-24', end: '2026-12-26', nextStart: '2027-12-24', nextEnd: '2027-12-26' }
-    ];
-
-    function getAdminEventPreviewKey() {
-      return localStorage.getItem('pcpk_event_preview_v1') || '';
-    }
-
-    function setAdminEventPreview(val) {
-      localStorage.setItem('pcpk_event_preview_v1', val || '');
-      applyEventThemeAndBanner();
-      renderGames();
-    }
-
-    function resolveEventState() {
-      const previewKey = getAdminEventPreviewKey();
-      if (previewKey) {
-        const found = EVENT_CALENDAR.find(e => e.key === previewKey);
-        if (found) {
-          return { mode: 'ACTIVE', event: found, daysLeft: 1, preview: true };
-        }
-      }
-      const now = new Date();
-      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-      const dayMs = 86400000;
-
-      for (const ev of EVENT_CALENDAR) {
-        const s1 = new Date(ev.start + 'T00:00:00').getTime();
-        const e1 = new Date(ev.end + 'T23:59:59').getTime();
-        if (now.getTime() >= s1 && now.getTime() <= e1) {
-          return { mode: 'ACTIVE', event: ev, daysLeft: 0, preview: false };
-        }
-        const s2 = new Date(ev.nextStart + 'T00:00:00').getTime();
-        const e2 = new Date(ev.nextEnd + 'T23:59:59').getTime();
-        if (now.getTime() >= s2 && now.getTime() <= e2) {
-          return { mode: 'ACTIVE', event: ev, daysLeft: 0, preview: false };
-        }
-      }
-
-      let nearest = null;
-      let minDays = 9999;
-      for (const ev of EVENT_CALENDAR) {
-        const candidates = [new Date(ev.start + 'T00:00:00').getTime(), new Date(ev.nextStart + 'T00:00:00').getTime()];
-        for (const ts of candidates) {
-          const diffDays = Math.ceil((ts - todayMidnight) / dayMs);
-          if (diffDays > 0 && diffDays <= 14 && diffDays < minDays) {
-            minDays = diffDays;
-            nearest = ev;
-          }
-        }
-      }
-      if (nearest) {
-        return { mode: 'UPCOMING', event: nearest, daysLeft: minDays, preview: false };
-      }
-      return { mode: 'NONE', event: null, daysLeft: 0, preview: false };
-    }
-
-    function getActiveEventDiscount() {
-      const st = resolveEventState();
-      if (st.mode === 'ACTIVE' && st.event) {
-        return { pct: st.event.discount, label: st.event.badge };
-      }
-      return { pct: 0, label: '' };
-    }
-
-    let lastRenderedFxTheme = '__init__';
-    function applyEventThemeAndBanner() {
-      const st = resolveEventState();
-      const banner = document.getElementById('eventCountdownBanner');
-      const fxLayer = document.getElementById('eventFxLayer');
-      const sel = document.getElementById('adminEventPreviewSelect');
-      const statusEl = document.getElementById('adminEventStatus');
-      if (sel) sel.value = getAdminEventPreviewKey();
-
-      if (st.mode === 'ACTIVE' && st.event) {
-        document.body.setAttribute('data-event-theme', st.event.theme);
-        if (statusEl) statusEl.textContent = (st.preview ? 'PREVIEW: ' : 'LIVE EVENT: ') + st.event.badge;
-        if (banner) {
-          banner.style.display = 'block';
-          banner.innerHTML =
-            '<div class="event-countdown-title">' + escapeHtml(st.event.badge) + '</div>' +
-            '<div class="event-countdown-sub">🔥 Special Event Offer Chal Raha Hai — Sab Games Par ' + st.event.discount + '% Discount!</div>';
-        }
-        if (fxLayer && lastRenderedFxTheme !== st.event.key) {
-          lastRenderedFxTheme = st.event.key;
-          const items = [];
-          for (let i = 0; i < 16; i++) {
-            const sym = st.event.fx[i % st.event.fx.length];
-            const left = (i * 6.3 + 2) % 96;
-            const dur = 8 + (i % 5) * 1.8;
-            const delay = (i % 7) * 1.1;
-            items.push('<span class="event-fx-item" style="left:' + left + '%;animation-duration:' + dur + 's;animation-delay:' + delay + 's;">' + sym + '</span>');
-          }
-          fxLayer.innerHTML = items.join('');
-        }
-      } else if (st.mode === 'UPCOMING' && st.event) {
-        document.body.removeAttribute('data-event-theme');
-        if (statusEl) statusEl.textContent = 'COUNTDOWN: ' + st.event.title + ' (' + st.daysLeft + ' Din Baqi)';
-        if (banner) {
-          banner.style.display = 'block';
-          banner.innerHTML =
-            '<div class="event-countdown-title">' + escapeHtml(st.event.title) + ' MEIN ' + st.daysLeft + ' DIN BAQI — ' + st.event.discount + '% OFF OFFER AANE WALA HAI!</div>' +
-            '<div class="event-countdown-sub">⏳ Taiyar Ho Jao! Event Shuru Hote Hi Theme Aur ' + st.event.discount + '% Discount Auto On Ho Jayega</div>';
-        }
-        if (fxLayer && lastRenderedFxTheme !== 'none') {
-          lastRenderedFxTheme = 'none';
-          fxLayer.innerHTML = '';
-        }
-      } else {
-        document.body.removeAttribute('data-event-theme');
-        if (statusEl) statusEl.textContent = 'AUTO (Normal Purple Theme)';
-        if (banner) banner.style.display = 'none';
-        if (fxLayer && lastRenderedFxTheme !== 'none') {
-          lastRenderedFxTheme = 'none';
-          fxLayer.innerHTML = '';
-        }
-      }
-    }
-
-    function bookGamePass(passName, priceRs) {
-      const user = getCurrentUser();
-      if (!user) {
-        showToast('Game Pass khareedne ke liye pehle Login / Account Banao');
-        openAuthModal('login');
-        return;
-      }
-      pendingGameToBook = passName + ' (Unlimited)';
-      openBookingModalDirect(pendingGameToBook);
-      setTimeout(() => {
-        bookingState.price = priceRs;
-        bookingState.hours = passName === 'Daily Pass' ? 24 : (passName === 'Weekly Pass' ? 168 : 720);
-        bookingState.timeLabel = passName + ' - Rs ' + priceRs;
-        bookingState.slot = 'ANYTIME VIP';
-        const timeOpts = document.getElementById('timeOptions');
-        if (timeOpts) {
-          timeOpts.innerHTML = '<button type="button" class="choice-btn selected" data-hours="' + bookingState.hours + '" data-price="' + priceRs + '" data-label="' + escapeHtml(bookingState.timeLabel) + '">' + escapeHtml(bookingState.timeLabel) + '</button>';
-        }
-        const firstSlot = document.querySelector('#slotOptions .choice-btn');
-        if (firstSlot) selectSlot(firstSlot);
-      }, 40);
-    }
-
-    /* PLAYCLOUD STORE */
-    const STORE_ITEMS = [
-      { id: 'free_30m', title: '⏱️ FREE 30 MIN GAMING', cost: 200, desc: '30 Minute Free Cloud Session', badge: 'POPULAR' },
-      { id: 'free_1h', title: '🔥 FREE 1 HOUR GAMING', cost: 400, desc: '1 Ghanta Full 4K 60 FPS Session', badge: 'BEST VALUE' },
-      { id: 'disc_20', title: '🎟️ 20% DISCOUNT COUPON', cost: 150, desc: 'Agli Booking par 20% OFF', badge: 'COUPON' },
-      { id: 'vip_gold', title: '👑 VIP GOLD BADGE', cost: 500, desc: 'Profile aur Leaderboard par Gold Crown', badge: 'VIP' }
-    ];
-
-    function getStoreInventory(userId) {
-      const map = readStore('pcpk_store_inv_v1', {});
-      return Array.isArray(map[userId]) ? map[userId] : [];
-    }
-
-    function redeemStoreItem(itemId) {
-      const user = getCurrentUser();
-      if (!user) {
-        showToast('Store use karne ke liye pehle Login karo!');
-        openAuthModal('login');
-        return;
-      }
-      const item = STORE_ITEMS.find(x => x.id === itemId);
-      if (!item) return;
-      const st = getUserStats(user);
-      if (st.points < item.cost) {
-        showToast('Points kam hain! Tumhare paas ' + st.points + ' Pts hain, ' + item.cost + ' Pts chahiye.');
-        return;
-      }
-      const bonusMap = readStore('pcpk_spin_pts_v1', {});
-      bonusMap[user.id] = (Number(bonusMap[user.id]) || 0) - item.cost;
-      writeStore('pcpk_spin_pts_v1', bonusMap);
-
-      const invMap = readStore('pcpk_store_inv_v1', {});
-      const list = Array.isArray(invMap[user.id]) ? invMap[user.id] : [];
-      list.unshift({
-        id: item.id,
-        title: item.title,
-        cost: item.cost,
-        date: new Date().toLocaleDateString('en-PK')
-      });
-      invMap[user.id] = list;
-      writeStore('pcpk_store_inv_v1', invMap);
-
-      if (item.id === 'vip_gold') {
-        const users = getUsers();
-        const u = users.find(x => x.id === user.id);
-        if (u) {
-          u.vipGold = true;
-          writeStore(STORAGE_KEYS.USERS, users);
-        }
-      }
+      writeStore(STORAGE_KEYS.BOOKINGS, bookings);
       fireFullConfetti();
-      showToast('🎉 Redeem Ho Gaya: ' + item.title + '!');
+      showToast('🎉 30 Min FREE Game Approved! Dashboard me PLAY NOW dabao');
       renderAll();
     }
+
+    /* PLAYCLOUD STORE (REDEEM POINTS) */
+    const STORE_ITEMS = [
+      { id: 'free_15m', title: '⏱️ 15 Min Free Gaming', cost: 200, desc: 'Instant 15 Min Approved Cloud Slot' },
+      { id: 'free_30m', title: '🔥 30 Min Free Gaming', cost: 350, desc: 'Instant 30 Min Approved Cloud Slot' },
+      { id: 'free_1h', title: '⚡ 1 Hour Free Gaming', cost: 600, desc: 'Instant 1 Hour Approved Cloud Slot' },
+      { id: 'vip_gold', title: '👑 VIP Gold Badge', cost: 1000, desc: 'Profile aur Leaderboard par Royal Gold Crown' }
+    ];
 
     function renderStore() {
       const box = document.getElementById('storeContent');
       const badge = document.getElementById('storePointsBadge');
       if (!box) return;
       const user = getCurrentUser();
-      const pts = user ? getUserStats(user).points : 0;
-      if (badge) badge.textContent = pts + ' Pts';
-
-      const cardsHtml = STORE_ITEMS.map(item => {
-        const canBuy = user && pts >= item.cost;
+      if (!user || user.isGuest) {
+        if (badge) badge.textContent = 'Login Required';
+        box.innerHTML =
+          '<div class="glass-card" style="padding:26px;text-align:center;">' +
+            '<p style="font-size:1.1rem;font-weight:700;margin-bottom:14px;">Points se Rewards khareedne ke liye Free Account Banao / Login Karo!</p>' +
+            '<button class="btn" onclick="openAuthModal(\'join\')">ACCOUNT BANAO (+100 PTS FREE)</button>' +
+          '</div>';
+        return;
+      }
+      const st = getUserStats(user);
+      if (badge) badge.textContent = st.points + ' Pts Available';
+      box.innerHTML = '<div class="store-grid">' + STORE_ITEMS.map(item => {
+        const ownedGold = item.id === 'vip_gold' && user.vipGold;
         return (
           '<div class="glass-card store-card">' +
-            '<span class="discount-offer-pill">' + escapeHtml(item.badge) + '</span>' +
-            '<div style="font-weight:900;font-size:1.05rem;">' + escapeHtml(item.title) + '</div>' +
+            '<div style="font-weight:900;font-size:1.08rem;">' + escapeHtml(item.title) + '</div>' +
+            '<div class="pass-price">' + item.cost + ' Pts</div>' +
             '<div style="color:var(--muted);font-size:0.86rem;">' + escapeHtml(item.desc) + '</div>' +
-            '<div class="pass-price">' + item.cost + ' Points</div>' +
-            '<button type="button" class="btn btn-sm" ' + (user && !canBuy ? 'style="opacity:0.65;"' : '') + ' onclick="redeemStoreItem(\'' + escapeJs(item.id) + '\')">REDEEM NOW</button>' +
+            '<button type="button" class="btn btn-sm" ' + (ownedGold ? 'disabled' : '') + ' onclick="redeemStoreItem(\'' + item.id + '\')">' +
+              (ownedGold ? '✅ ACTIVATED' : 'REDEEM NOW') +
+            '</button>' +
           '</div>'
         );
-      }).join('');
-
-      let invHtml = '';
-      if (user) {
-        const inv = getStoreInventory(user.id);
-        if (inv.length) {
-          invHtml =
-            '<div class="glass-card" style="padding:18px;margin-top:18px;">' +
-              '<h3 style="margin-bottom:10px;font-size:1rem;">🎁 TUMHARE REDEEMED REWARDS</h3>' +
-              inv.map(r => '<div style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.1);font-size:0.9rem;">✅ <strong>' + escapeHtml(r.title) + '</strong> &mdash; ' + escapeHtml(r.date) + '</div>').join('') +
-            '</div>';
-        }
-      }
-
-      box.innerHTML =
-        (!user ? '<div class="glass-card" style="padding:14px;margin-bottom:14px;text-align:center;">Login karo aur apne Points se Free Gaming Time &amp; Coupons khareedo!</div>' : '') +
-        '<div class="store-grid">' + cardsHtml + '</div>' +
-        invHtml;
+      }).join('') + '</div>';
     }
 
+    function redeemStoreItem(itemId) {
+      const user = getCurrentUser();
+      if (!user || user.isGuest) return;
+      const item = STORE_ITEMS.find(x => x.id === itemId);
+      if (!item) return;
+      const st = getUserStats(user);
+      if (st.points < item.cost) {
+        showToast('Itne Points nahi hain! Abhi ' + st.points + ' Pts hain.');
+        return;
+      }
+      const bonusMap = readStore('pcpk_spin_pts_v1', {});
+      bonusMap[user.id] = (Number(bonusMap[user.id]) || 0) - item.cost;
+      writeStore('pcpk_spin_pts_v1', bonusMap);
+
+      if (item.id === 'vip_gold') {
+        const users = getUsers();
+        const target = users.find(u => u.id === user.id);
+        if (target) {
+          target.vipGold = true;
+          writeStore(STORAGE_KEYS.USERS, users);
+        }
+        fireFullConfetti();
+        showToast('👑 VIP Gold Badge Activate ho gaya!');
+        renderAll();
+        return;
+      }
+
+      const hrs = item.id === 'free_15m' ? 0.25 : (item.id === 'free_30m' ? 0.5 : 1);
+      const bookings = getBookings();
+      bookings.push({
+        id: 'STORE-' + Date.now(),
+        userId: user.id,
+        userName: user.name,
+        userPhone: user.phone,
+        game: 'GTA 5 (' + item.title + ')',
+        timeLabel: item.title,
+        hours: hrs,
+        price: 0,
+        slot: 'Instant Store Reward',
+        playType: 'SINGLE',
+        players: [user.name],
+        screenshotName: 'POINTS_REDEEMED',
+        screenshotData: '',
+        status: 'APPROVED',
+        date: new Date().toISOString().slice(0, 10)
+      });
+      writeStore(STORAGE_KEYS.BOOKINGS, bookings);
+      fireFullConfetti();
+      showToast('🎉 ' + item.title + ' Unlocked! Dashboard me PLAY NOW dabao');
+      renderAll();
+    }
+
+    /* GAME PASS BOOKING */
+    function bookGamePass(passName, priceRs) {
+      const user = getCurrentUser();
+      if (!user) {
+        openAuthModal('join');
+        showToast('Game Pass ke liye pehle Account Banao');
+        return;
+      }
+      const hrs = passName.includes('Daily') ? 24 : (passName.includes('Weekly') ? 168 : 720);
+      bookingState = {
+        game: '🎟️ ' + passName,
+        hours: hrs,
+        price: priceRs,
+        timeLabel: passName + ' - Rs ' + priceRs,
+        slot: 'All Day Pass',
+        playType: 'SINGLE',
+        gameMode: 'single',
+        roomCode: '',
+        players: [user.name]
+      };
+      document.getElementById('duoToggleSection').style.display = 'none';
+      document.getElementById('duoPlayersSection').style.display = 'none';
+      document.getElementById('bookingGameTitle').textContent = passName + ' (Rs ' + priceRs + ')';
+      document.getElementById('timeOptions').innerHTML =
+        '<button type="button" class="choice-btn selected">' + escapeHtml(passName) + ' - Rs ' + priceRs + '</button>';
+      document.querySelectorAll('#slotOptions .choice-btn').forEach(b => b.classList.remove('selected'));
+      const firstSlot = document.querySelector('#slotOptions .choice-btn');
+      if (firstSlot) {
+        firstSlot.classList.add('selected');
+        bookingState.slot = firstSlot.getAttribute('data-slot');
+      }
+      document.getElementById('screenshotInput').value = '';
+      document.getElementById('ssReceivedBadge').classList.remove('show');
+      document.getElementById('sendingSpinnerBox').classList.remove('show');
+      document.getElementById('sendBookingBtn').disabled = false;
+      document.getElementById('bookingModal').classList.add('open');
+    }
+
+    /* DAILY SPIN WHEEL */
+    let wheelRotation = 0;
+    let spinCountdownInterval = null;
+    function openSpinModal() {
+      const user = getCurrentUser();
+      if (!user) {
+        openAuthModal('login');
+        showToast('Spin ke liye pehle Login karo');
+        return;
+      }
+      updateSpinCooldownUI(user.id);
+      if (spinCountdownInterval) clearInterval(spinCountdownInterval);
+      spinCountdownInterval = setInterval(() => updateSpinCooldownUI(user.id), 1000);
+      document.getElementById('spinModal').classList.add('open');
+    }
+
+    function updateSpinCooldownUI(userId) {
+      const spinMap = readStore('pcpk_spin_v1', {});
+      const lastSpinMs = Number(spinMap[userId]) || 0;
+      const diff = Date.now() - lastSpinMs;
+      const btn = document.getElementById('spinNowBtn');
+      const timerTxt = document.getElementById('spinTimerText');
+      if (!btn || !timerTxt) return;
+      if (lastSpinMs > 0 && diff < 86400000) {
+        const rem = 86400000 - diff;
+        const hrs = Math.floor(rem / 3600000);
+        const mins = Math.floor((rem % 3600000) / 60000);
+        const secs = Math.floor((rem % 60000) / 1000);
+        btn.disabled = true;
+        timerTxt.textContent = 'Agla Spin: ' + hrs + 'h ' + mins + 'm ' + secs + 's baad';
+      } else {
+        btn.disabled = false;
+        timerTxt.textContent = '✅ Free Spin Ready Hai!';
+      }
+    }
+
+    function closeSpinModal() {
+      if (spinCountdownInterval) clearInterval(spinCountdownInterval);
+      document.getElementById('spinModal').classList.remove('open');
+    }
+
+    function spinDailyWheel() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const spinMap = readStore('pcpk_spin_v1', {});
+      const lastSpinMs = Number(spinMap[user.id]) || 0;
+      if (lastSpinMs > 0 && (Date.now() - lastSpinMs) < 86400000) {
+        showToast('Agla spin kal milega!');
+        return;
+      }
+
+      const roll = Math.random() * 100;
+      let prizeLabel = '5 Points';
+      let ptsWon = 5;
+      if (roll < 35) { prizeLabel = '5 Points'; ptsWon = 5; }
+      else if (roll < 60) { prizeLabel = '20 Points'; ptsWon = 20; }
+      else if (roll < 78) { prizeLabel = '50 Points'; ptsWon = 50; }
+      else if (roll < 90) { prizeLabel = '10% OFF Coupon (Code: SPIN10)'; ptsWon = 15; }
+      else if (roll < 97) { prizeLabel = 'FREE 15 Min Extra Time!'; ptsWon = 30; }
+      else { prizeLabel = '🏆 JACKPOT! FREE 1 Hour Game!'; ptsWon = 100; }
+
+      const btn = document.getElementById('spinNowBtn');
+      btn.disabled = true;
+      wheelRotation += 1440 + Math.floor(Math.random() * 360);
+      document.getElementById('spinWheelDisc').style.transform = 'rotate(' + wheelRotation + 'deg)';
+
+      setTimeout(() => {
+        spinMap[user.id] = Date.now();
+        writeStore('pcpk_spin_v1', spinMap);
+        const bonusMap = readStore('pcpk_spin_pts_v1', {});
+        bonusMap[user.id] = (Number(bonusMap[user.id]) || 0) + ptsWon;
+        writeStore('pcpk_spin_pts_v1', bonusMap);
+        if (ptsWon >= 100) {
+          const bookings = getBookings();
+          bookings.push({
+            id: 'JACKPOT-' + Date.now(),
+            userId: user.id,
+            userName: user.name,
+            userPhone: user.phone,
+            game: 'GTA 5 (JACKPOT FREE 1 HR)',
+            timeLabel: '1 Hour - JACKPOT FREE',
+            hours: 1,
+            price: 0,
+            slot: 'Instant Jackpot',
+            playType: 'SINGLE',
+            players: [user.name],
+            screenshotName: 'SPIN_JACKPOT',
+            screenshotData: '',
+            status: 'APPROVED',
+            date: new Date().toISOString().slice(0, 10)
+          });
+          writeStore(STORAGE_KEYS.BOOKINGS, bookings);
+        }
+        document.getElementById('spinResultText').textContent = 'Jeeta: ' + prizeLabel + ' (+' + ptsWon + ' Pts)';
+        fireFullConfetti();
+        if (window.pcpkFirebase) window.pcpkFirebase.log('daily_spin_won', { prize: prizeLabel, points: ptsWon });
+        showToast('🎡 Jeeta: ' + prizeLabel);
+        updateSpinCooldownUI(user.id);
+        renderAll();
+      }, 3250);
+    }
+
+    /* VOTE FOR NEXT GAME */
+    const VOTE_OPTIONS = ['GTA 6', 'EA FC 25', 'Tekken 8', 'PUBG PC', 'Cyberpunk 2077'];
+    function renderGameVotes() {
+      const container = document.getElementById('gameVoteButtons');
+      if (!container) return;
+      const votes = readStore('pcpk_votes_v1', { counts: {}, voters: {} });
+      container.innerHTML = VOTE_OPTIONS.map(g => {
+        const count = votes.counts[g] || 0;
+        return '<button type="button" class="btn btn-outline btn-sm" onclick="voteForGame(\'' + escapeJs(g) + '\')">' + escapeHtml(g) + ' (' + count + ')</button>';
+      }).join('');
+    }
+
+    function voteForGame(gameName) {
+      const user = getCurrentUser();
+      if (!user) {
+        openAuthModal('join');
+        showToast('Vote ke liye pehle Account Banao');
+        return;
+      }
+      const votes = readStore('pcpk_votes_v1', { counts: {}, voters: {} });
+      if (votes.voters[user.id]) {
+        showToast('Aap pehle hi ' + votes.voters[user.id] + ' ko vote de chuke hain!');
+        return;
+      }
+      votes.voters[user.id] = gameName;
+      votes.counts[gameName] = (votes.counts[gameName] || 0) + 1;
+      writeStore('pcpk_votes_v1', votes);
+
+      const bonusMap = readStore('pcpk_spin_pts_v1', {});
+      bonusMap[user.id] = (Number(bonusMap[user.id]) || 0) + 10;
+      writeStore('pcpk_spin_pts_v1', bonusMap);
+
+      fireMiniConfetti();
+      showToast(gameName + ' ko Vote mil gaya! +10 Points');
+      renderAll();
+    }
+
+    /* PAKISTANI BANKS MARQUEE */
+    const PAK_BANKS = [
+      { name: 'Meezan Bank', bg: '#4C1D95', fg: '#FFFFFF', text: 'MEEZAN' },
+      { name: 'Easypaisa', bg: '#16A34A', fg: '#FFFFFF', text: 'easypaisa' },
+      { name: 'JazzCash', bg: '#DC2626', fg: '#FACC15', text: 'JazzCash' },
+      { name: 'SadaPay', bg: '#0D9488', fg: '#FFFFFF', text: 'SadaPay' },
+      { name: 'NayaPay', bg: '#EA580C', fg: '#FFFFFF', text: 'NayaPay' },
+      { name: 'HBL', bg: '#047857', fg: '#FFFFFF', text: 'HBL' },
+      { name: 'UBL', bg: '#1D4ED8', fg: '#FFFFFF', text: 'UBL' },
+      { name: 'Allied Bank', bg: '#1E3A8A', fg: '#F97316', text: 'ABL' },
+      { name: 'MCB', bg: '#15803D', fg: '#FDE047', text: 'MCB' },
+      { name: 'Bank Alfalah', bg: '#B91C1C', fg: '#FFFFFF', text: 'ALFALAH' },
+      { name: 'Faysal Bank', bg: '#4338CA', fg: '#FFFFFF', text: 'FAYSAL' },
+      { name: 'Askari Bank', bg: '#1E40AF', fg: '#FACC15', text: 'ASKARI' },
+      { name: 'Bank Al Habib', bg: '#065F46', fg: '#FFFFFF', text: 'AL HABIB' },
+      { name: 'Standard Chartered', bg: '#0369A1', fg: '#86EFAC', text: 'SCB' }
+    ];
+
+    function renderBanksMarquee() {
+      const track = document.getElementById('banksMarqueeTrack');
+      if (!track || track.children.length > 0) return;
+      const allItems = PAK_BANKS.concat(PAK_BANKS);
+      track.innerHTML = allItems.map(b =>
+        '<div class="bank-card">' +
+          '<div class="bank-text-logo" style="background:' + b.bg + ';color:' + b.fg + ';border-radius:8px;width:100%;padding:10px 6px;">' + escapeHtml(b.text) + '</div>' +
+          '<div class="bank-card-name">' + escapeHtml(b.name) + '</div>' +
+        '</div>'
+      ).join('');
+    }
+
+    /* ============================================================
+       AUTO EVENT THEME & DISCOUNT ENGINE (21 EVENTS - 2026)
+       ============================================================ */
+    const EVENT_CONFIG = {
+      newyear:     { title: '🎆 HAPPY NEW YEAR - 30% OFF', pct: 30, label: '30% OFF NEW YEAR', fx: ['🎆', '✨', '🎊'] },
+      ramzan:      { title: '🌙 RAMZAN MUBARAK - SEHRI PACK 50% OFF', pct: 50, label: '50% OFF SEHRI PACK', fx: ['🌙', '⭐', '✨'] },
+      eid:         { title: '🌙 EID MUBARAK - 40% OFF + EIDI POINTS', pct: 40, label: '40% OFF EID SPECIAL', fx: ['🌙', '✨', '🎁'] },
+      pakistan:    { title: '🇵🇰 JASHN-E-AZADI MUBARAK - 50% OFF', pct: 50, label: '50% OFF 14 AUGUST', fx: ['🇵🇰', '💚', '✨'] },
+      pakistan23:  { title: '🇵🇰 PAKISTAN DAY - 30% OFF', pct: 30, label: '30% OFF 23 MARCH', fx: ['🇵🇰', '💚', '⭐'] },
+      easter:      { title: '🐣 HAPPY EASTER - 20% OFF', pct: 20, label: '20% OFF EASTER', fx: ['🐣', '🌸', '✨'] },
+      eidazha:     { title: '🐐 EID-UL-AZHA MUBARAK - 35% OFF', pct: 35, label: '35% OFF EID-UL-AZHA', fx: ['🌙', '✨', '🎉'] },
+      rabi:        { title: '🕌 EID MILAD-UN-NABI ﷺ - 20% OFF', pct: 20, label: '20% OFF 12 RABI-UL-AWWAL', fx: ['🕌', '💚', '✨'] },
+      halloween:   { title: '🎃 HALLOWEEN HORROR NIGHT - 25% OFF', pct: 25, label: '25% OFF HALLOWEEN', fx: ['🎃', '👻', '🕸️'] },
+      blackfriday: { title: '⚡ BLACK FRIDAY MEGA SALE - 50% OFF', pct: 50, label: '50% OFF BLACK FRIDAY', fx: ['⚡', '🔥', '💥'] },
+      christmas:   { title: '🎄 MERRY CHRISTMAS - 25% OFF', pct: 25, label: '25% OFF CHRISTMAS', fx: ['❄️', '🎄', '✨'] },
+      shabemeraj:  { title: '🌙 SHAB-E-MERAJ MUBARAK - 20% OFF', pct: 20, label: '20% OFF SHAB-E-MERAJ', fx: ['🌙', '✨', '⭐'] },
+      shabebarat:  { title: '🌙 SHAB-E-BARAT MUBARAK - 20% OFF', pct: 20, label: '20% OFF SHAB-E-BARAT', fx: ['🌙', '✨', '🕯️'] },
+      kashmir:     { title: '🇵🇰 YOUM-E-KASHMIR - 30% OFF', pct: 30, label: '30% OFF KASHMIR DAY', fx: ['🇵🇰', '💚', '🕊️'] },
+      valentine:   { title: '❤️ VALENTINE DUO SPECIAL - 25% OFF', pct: 25, label: '25% OFF VALENTINE', fx: ['❤️', '💖', '✨'] },
+      mothers:     { title: '💐 HAPPY MOTHERS DAY - 25% OFF', pct: 25, label: '25% OFF MOTHERS DAY', fx: ['💐', '🌸', '💖'] },
+      fathers:     { title: '👔 HAPPY FATHERS DAY - 25% OFF', pct: 25, label: '25% OFF FATHERS DAY', fx: ['👔', '🏆', '⭐'] },
+      ashura:      { title: '🖤 MUHARRAM - YOUM-E-ASHURA - 15% OFF', pct: 15, label: '15% OFF MUHARRAM', fx: ['🖤', '🕊️'] },
+      friendship:  { title: '🤝 FRIENDSHIP DAY DUO - 30% OFF', pct: 30, label: '30% OFF FRIENDSHIP DAY', fx: ['🤝', '🎮', '🔥'] },
+      pakwin:      { title: '🏏 PAKISTAN JEET GAYA - 40% OFF', pct: 40, label: '40% OFF PAKISTAN WIN', fx: ['🏏', '🇵🇰', '🏆'] },
+      birthday:    { title: '🎂 PLAYCLOUD PK BIRTHDAY - 50% OFF', pct: 50, label: '50% OFF BIRTHDAY', fx: ['🎂', '🎉', '🎈'] }
+    };
+
+    const REAL_EVENTS_2026 = [
+      { key: 'newyear', start: '2026-01-01', end: '2026-01-03' },
+      { key: 'shabemeraj', start: '2026-01-16', end: '2026-01-18' },
+      { key: 'shabebarat', start: '2026-02-03', end: '2026-02-05' },
+      { key: 'kashmir', start: '2026-02-05', end: '2026-02-05' },
+      { key: 'valentine', start: '2026-02-14', end: '2026-02-14' },
+      { key: 'ramzan', start: '2026-02-18', end: '2026-03-19' },
+      { key: 'eid', start: '2026-03-20', end: '2026-03-22' },
+      { key: 'pakistan23', start: '2026-03-23', end: '2026-03-23' },
+      { key: 'easter', start: '2026-04-05', end: '2026-04-06' },
+      { key: 'mothers', start: '2026-05-10', end: '2026-05-10' },
+      { key: 'eidazha', start: '2026-05-27', end: '2026-05-29' },
+      { key: 'fathers', start: '2026-06-21', end: '2026-06-21' },
+      { key: 'ashura', start: '2026-06-25', end: '2026-06-26' },
+      { key: 'friendship', start: '2026-08-02', end: '2026-08-02' },
+      { key: 'pakistan', start: '2026-08-14', end: '2026-08-15' },
+      { key: 'rabi', start: '2026-08-25', end: '2026-08-26' },
+      { key: 'halloween', start: '2026-10-31', end: '2026-11-01' },
+      { key: 'blackfriday', start: '2026-11-27', end: '2026-11-29' },
+      { key: 'christmas', start: '2026-12-24', end: '2026-12-26' }
+    ];
+
+    function getActiveEventKey() {
+      const preview = localStorage.getItem('pcpk_event_preview_v1') || '';
+      if (preview && EVENT_CONFIG[preview]) return preview;
+      const now = new Date();
+      const todayStr = now.toISOString().slice(0, 10);
+      const found = REAL_EVENTS_2026.find(e => todayStr >= e.start && todayStr <= e.end);
+      return found ? found.key : '';
+    }
+
+    function getActiveEventDiscount() {
+      const key = getActiveEventKey();
+      if (!key || !EVENT_CONFIG[key]) return { key: '', pct: 0, label: '' };
+      return { key: key, pct: EVENT_CONFIG[key].pct, label: EVENT_CONFIG[key].label };
+    }
+
+    function setAdminEventPreview(val) {
+      localStorage.setItem('pcpk_event_preview_v1', val || '');
+      applyEventThemeAndFx();
+      renderAll();
+      showToast(val ? ('Event Preview Active: ' + EVENT_CONFIG[val].title) : 'AUTO Real Date Event Mode');
+    }
+
+    let lastRenderedFxKey = '__init__';
+    function applyEventThemeAndFx() {
+      const key = getActiveEventKey();
+      const banner = document.getElementById('eventCountdownBanner');
+      const fxLayer = document.getElementById('eventFxLayer');
+      const adminSel = document.getElementById('adminEventPreviewSelect');
+      const adminStat = document.getElementById('adminEventStatus');
+      const previewVal = localStorage.getItem('pcpk_event_preview_v1') || '';
+
+      if (adminSel && adminSel.value !== previewVal) adminSel.value = previewVal;
+      if (adminStat) {
+        adminStat.textContent = previewVal
+          ? ('PREVIEW: ' + EVENT_CONFIG[previewVal].title)
+          : (key ? ('LIVE TODAY: ' + EVENT_CONFIG[key].title) : 'AUTO (Aaj koi event nahi)');
+      }
+
+      if (key && EVENT_CONFIG[key]) {
+        document.body.setAttribute('data-event-theme', key);
+        const cfg = EVENT_CONFIG[key];
+        const endOfDay = new Date();
+        endOfDay.setHours(23, 59, 59, 999);
+        const remMs = Math.max(0, endOfDay.getTime() - Date.now());
+        const hrs = Math.floor(remMs / 3600000);
+        const mins = Math.floor((remMs % 3600000) / 60000);
+        const secs = Math.floor((remMs % 60000) / 1000);
+        if (banner) {
+          banner.style.display = 'block';
+          banner.innerHTML =
+            '<div class="event-countdown-title">' + escapeHtml(cfg.title) + '</div>' +
+            '<div class="event-countdown-sub">⏳ Offer Ends In: ' + hrs + 'h ' + mins + 'm ' + secs + 's &bull; Sab Games par Automatic Discount!</div>';
+        }
+        if (fxLayer && lastRenderedFxKey !== key) {
+          lastRenderedFxKey = key;
+          let html = '';
+          for (let i = 0; i < 16; i++) {
+            const sym = cfg.fx[i % cfg.fx.length];
+            const left = ((i * 6.3) % 96).toFixed(1);
+            const dur = (7 + (i % 5) * 1.4).toFixed(1);
+            const delay = ((i * 0.65) % 6).toFixed(2);
+            html += '<span class="event-fx-item" style="left:' + left + '%;animation-duration:' + dur + 's;animation-delay:' + delay + 's;">' + sym + '</span>';
+          }
+          fxLayer.innerHTML = html;
+        }
+      } else {
+        document.body.removeAttribute('data-event-theme');
+        if (banner) banner.style.display = 'none';
+        if (fxLayer && lastRenderedFxKey !== '') {
+          lastRenderedFxKey = '';
+          fxLayer.innerHTML = '';
+        }
+      }
+    }
+
+    /* ESCAPE HELPERS */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeJs(str) {
+      return String(str || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/"/g, '\\"');
+    }
+
+    function renderAll() {
+      applyEventThemeAndFx();
+      renderHeader();
+      renderLiveStatus();
+      renderHomeStats();
+      renderGameVotes();
+      renderBanksMarquee();
+      renderGames();
+      renderDashboard();
+      renderProfile();
+      renderStore();
+      renderLeaderboard();
+      renderAchievements();
+      renderAdmin();
+    }
+
+    const savedRegion = getRegion();
+    document.querySelectorAll('#regionSelectorBar .region-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-region') === savedRegion);
+    });
+    renderAll();
+    setInterval(() => {
+      applyEventThemeAndFx();
+      renderLiveStatus();
+      renderHomeStats();
+    }, 1000);
+
+    window.addEventListener('storage', (e) => {
+      if (e.key && e.key.startsWith('pcpk_')) {
+        renderAll();
+      }
+    });
   </script>
 
+  <!-- Firebase Realtime Sync & Analytics -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
-    import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyAwik2keXY25s2BHBg9HwdNrsdkT_YvEl8",
-      authDomain: "playcloudpk-d2861.firebaseapp.com",
-      projectId: "playcloudpk-d2861",
-      storageBucket: "playcloudpk-d2861.firebasestorage.app",
-      messagingSenderId: "159496676428",
-      appId: "1:159496676428:web:72e98195bd1984cf2ec0e9",
-      measurementId: "G-KKCT3W5PNB"
+      apiKey: "AIzaSyA53762536932215636895331591632502",
+      authDomain: "playcloud-pk.firebaseapp.com",
+      databaseURL: "https://playcloud-pk-default-rtdb.firebaseio.com",
+      projectId: "playcloud-pk",
+      storageBucket: "playcloud-pk.firebasestorage.app",
+      messagingSenderId: "537625369322",
+      appId: "1:537625369322:web:81f3915a79333e79b28091",
+      measurementId: "G-9051212101"
     };
 
-    const app = initializeApp(firebaseConfig);
-    let analytics = null;
     try {
-      analytics = getAnalytics(app);
-    } catch (e) {
-      console.warn("Firebase Analytics init skipped:", e);
-    }
-    const db = getFirestore(app);
+      const app = initializeApp(firebaseConfig);
+      const analytics = getAnalytics(app);
+      const db = getDatabase(app);
 
-    const SHARED_CLOUD_KEYS = new Set([
-      "pcpk_users_v3",
-      "pcpk_bookings_v3",
-      "pcpk_games_v6",
-      "pcpk_live_v3",
-      "pcpk_notify_v3",
-      "pcpk_free_trials_v1",
-      "pcpk_spin_pts_v1",
-      "pcpk_ref_counts_v1",
-      "pcpk_free_minutes_v1",
-      "pcpk_game_votes_v1",
-      "pcpk_voted_users_v1",
-      "pcpk_store_inv_v1",
-      "pcpk_active_tabs_v1",
-      "pcpk_streak_v1",
-      "pcpk_spin_usage_v2",
-      "pcpk_spin_rewards_v1",
-      "pcpk_queue_v3"
-    ]);
+      const SHARED_CLOUD_KEYS = [
+        'pcpk_users_v3',
+        'pcpk_games_v6',
+        'pcpk_bookings_v3',
+        'pcpk_live_v3',
+        'pcpk_votes_v1',
+        'pcpk_spin_pts_v1',
+        'pcpk_ref_counts_v1',
+        'pcpk_free_minutes_v1',
+        'pcpk_free_trials_v1',
+        'pcpk_cloud_url_shared_v1'
+      ];
 
-    const pendingWrites = new Set();
-
-    async function syncKeyToCloud(key, value) {
-      if (!SHARED_CLOUD_KEYS.has(key)) return;
-      try {
-        const serialized = JSON.stringify(value);
-        pendingWrites.add(key + ":" + serialized.length);
-        await setDoc(doc(db, "playcloud_state", key), {
-          key,
-          payload: serialized,
-          updatedAt: Date.now()
-        });
-      } catch (e) {
-        console.warn("Firestore sync skipped for", key, e);
-      }
-    }
-
-    function log(eventName, params = {}) {
-      if (!analytics) return;
-      try {
-        logEvent(analytics, eventName, params);
-      } catch (e) {}
-    }
-
-    window.pcpkFirebase = { app, analytics, db, syncKeyToCloud, log };
-
-    // Real-time Firestore listener to keep all users & Admin Panel in sync
-    try {
-      onSnapshot(collection(db, "playcloud_state"), (snapshot) => {
-        let changed = false;
-        snapshot.docChanges().forEach((change) => {
-          if (change.type === "removed") return;
-          const data = change.doc.data();
-          const key = data && data.key;
-          if (!key || !SHARED_CLOUD_KEYS.has(key) || typeof data.payload !== "string") return;
-          const sig = key + ":" + data.payload.length;
-          if (pendingWrites.has(sig)) {
-            pendingWrites.delete(sig);
-            return;
-          }
-          try {
-            const parsed = JSON.parse(data.payload);
-            const currentVal = typeof readStore === "function" ? readStore(key, null) : null;
-            if (JSON.stringify(currentVal) !== data.payload) {
-              if (typeof writeStore === "function") {
-                writeStore(key, parsed, true);
-                changed = true;
-              }
+      SHARED_CLOUD_KEYS.forEach((storeKey) => {
+        onValue(ref(db, 'playcloud_state/' + storeKey), (snap) => {
+          const val = snap.val();
+          if (val !== null && val !== undefined) {
+            if (storeKey === 'pcpk_cloud_url_shared_v1' && typeof val === 'string') {
+              CLOUD_SERVER_ORIGIN = val;
+              try { localStorage.setItem('pcpk_cloud_url_v1', val); } catch (e) {}
             }
-          } catch (e) {}
+            const curRaw = localStorage.getItem(storeKey);
+            const nextEnc = encryptPayload(JSON.stringify(val));
+            if (curRaw !== nextEnc) {
+              writeStore(storeKey, val, true);
+              renderAll();
+            }
+          }
         });
-        if (changed && typeof renderAll === "function") {
-          renderAll();
-        }
-      }, (err) => {
-        console.warn("Firestore listener paused:", err);
       });
-    } catch (e) {
-      console.warn("Firestore setup warning:", e);
+
+      window.pcpkFirebase = {
+        log: (name, params) => {
+          try { logEvent(analytics, name, params || {}); } catch (e) {}
+        },
+        syncKeyToCloud: (key, value) => {
+          if (!SHARED_CLOUD_KEYS.includes(key)) return;
+          set(ref(db, 'playcloud_state/' + key), value).catch(() => {});
+        }
+      };
+
+      logEvent(analytics, 'page_view', { page_title: 'PlayCloud PK' });
+    } catch (err) {
+      console.warn('Firebase init skipped:', err);
     }
   </script>
 </body>
