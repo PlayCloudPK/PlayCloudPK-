@@ -3730,6 +3730,10 @@
       };
 
       videoEl.addEventListener('click', () => {
+        if (videoEl.muted) {
+          videoEl.muted = false;
+          videoEl.play().catch(() => {});
+        }
         if (videoEl.requestPointerLock) {
           try { videoEl.requestPointerLock(); } catch (e) {}
         }
@@ -3805,12 +3809,22 @@
         if (pStatus) pStatus.textContent = 'WebRTC 60 FPS Video + Audio Stream ban raha hai...';
 
         const pc = new RTCPeerConnection({
-          iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]
+          iceServers: [
+            { urls: 'stun:stun.l.google.com:19302' },
+            { urls: 'stun:stun1.l.google.com:19302' }
+          ]
         });
         activePcPeer = pc;
 
         pc.addTransceiver('video', { direction: 'recvonly' });
         pc.addTransceiver('audio', { direction: 'recvonly' });
+
+        pc.onconnectionstatechange = () => {
+          if (!hudEl) return;
+          if (pc.connectionState === 'disconnected' || pc.connectionState === 'failed') {
+            hudEl.textContent = '🔴 STREAM DISCONNECTED — RELOAD DABAO';
+          }
+        };
 
         const dc = pc.createDataChannel('controls', { ordered: false, maxRetransmits: 0 });
         activePcControlChannel = dc;
@@ -3821,7 +3835,12 @@
         pc.ontrack = (event) => {
           if (videoEl && event.streams && event.streams[0]) {
             videoEl.srcObject = event.streams[0];
-            videoEl.play().catch(() => {});
+            videoEl.muted = false;
+            videoEl.play().catch(() => {
+              videoEl.muted = true;
+              videoEl.play().catch(() => {});
+              showToast('🔊 Awaz on karne ke liye screen par tap/click karo');
+            });
             const bg = document.getElementById('game-screen');
             if (bg) bg.style.display = 'none';
             if (pFill) pFill.style.width = '100%';
@@ -3954,7 +3973,7 @@
                 '<div style="font-size:2.4rem;margin-bottom:10px;">⏰</div>' +
                 '<h3 class="font-orbitron" style="color:#FDE68A;margin-bottom:10px;">Trail Khatam!</h3>' +
                 '<p style="font-size:1.05rem;font-weight:700;margin-bottom:18px;">Ab Booking Karo - 1 Ghanta Sirf 250 Rs</p>' +
-                '<button type="button" class="btn" onclick="closePlayerModal();openBookingModal('' + escapeJs(booking.game) + '')">BOOK NOW</button>' +
+                '<button type="button" class="btn" onclick="closePlayerModal();openBookingModal(\'' + escapeJs(booking.game) + '\')">BOOK NOW</button>' +
               '</div>';
           } else {
             showToast('Session time khatam ho gaya!');
