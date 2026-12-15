@@ -2620,6 +2620,119 @@
       user-select: none;
     }
 
+  
+    /* PCPK AI CHAT & FEEDBACK (CHERRY COLA ONLY) */
+    .pcpk-chat-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 22px;
+      z-index: 96;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1.5px solid #FF6B7A;
+      background: linear-gradient(145deg, #D4193C, #8F001A 65%, #540012);
+      color: #FFE7EA;
+      font-family: 'Chakra Petch', 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(43, 1, 11, 0.78), 0 0 18px rgba(212, 25, 60, 0.55);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, bottom 0.3s ease;
+    }
+    body.user-signed-in .pcpk-chat-fab {
+      bottom: 112px;
+    }
+    .pcpk-chat-fab:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(43, 1, 11, 0.85), 0 0 24px #FF6B7A;
+    }
+    .pcpk-chat-box {
+      position: fixed;
+      right: 18px;
+      bottom: 76px;
+      width: min(92vw, 355px);
+      height: 430px;
+      max-height: 72vh;
+      z-index: 98;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1.5px solid #FF6B7A;
+      background: linear-gradient(155deg, #8F001A 0%, #540012 58%, #2B010B 100%);
+      box-shadow: 0 16px 40px rgba(43, 1, 11, 0.88), 0 0 26px rgba(212, 25, 60, 0.48);
+    }
+    body.user-signed-in .pcpk-chat-box {
+      bottom: 164px;
+    }
+    .pcpk-chat-box.open {
+      display: flex;
+    }
+    .pcpk-chat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: #540012;
+      border-bottom: 1px solid rgba(255, 107, 122, 0.45);
+      color: #FFE7EA;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .pcpk-chat-msgs {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: #2B010B;
+    }
+    .pcpk-msg {
+      max-width: 84%;
+      padding: 9px 12px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.4;
+      word-wrap: break-word;
+    }
+    .pcpk-msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #D4193C, #8F001A);
+      color: #FFE7EA;
+      border: 1px solid #FF6B7A;
+    }
+    .pcpk-msg.ai {
+      align-self: flex-start;
+      background: #540012;
+      color: #FFE7EA;
+      border: 1px solid rgba(255, 107, 122, 0.5);
+    }
+    .pcpk-chat-form {
+      display: flex;
+      gap: 8px;
+      padding: 10px;
+      background: #540012;
+      border-top: 1px solid rgba(255, 107, 122, 0.45);
+    }
+    .pcpk-chat-form input {
+      flex: 1;
+      padding: 8px 11px;
+      border-radius: 999px;
+      border: 1px solid #FF6B7A;
+      background: #2B010B;
+      color: #FFE7EA;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+    .pcpk-chat-form input:focus {
+      outline: none;
+      border-color: #FFE7EA;
+    }
+
   </style>
 </head>
 <body class="v22-intro-active">
@@ -3051,6 +3164,7 @@
       <div class="glass-card" style="padding: 20px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
         <a class="btn" href="https://wa.me/923103046660" target="_blank" rel="noopener">WhatsApp (03** ******45)</a>
         <a class="btn btn-outline" href="https://instagram.com/shadow.ayz" target="_blank" rel="noopener">Instagram @shadow.ayz</a>
+        <button type="button" class="btn btn-outline" onclick="openFeedbackModal()">💬 FEEDBACK</button>
       </div>
     </section>
 
@@ -3131,7 +3245,8 @@
       <div style="margin-top: 6px; font-weight: 700; color: #FFE7EA;">
         PlayCloud PK © 2026 - Play. Pay. Repeat. -
         <a href="https://wa.me/923103046660" target="_blank" rel="noopener" style="color: var(--muted);">WhatsApp: 03** ******45</a> -
-        <a href="https://instagram.com/playcloudpk" target="_blank" rel="noopener" style="color: var(--muted);">Instagram: @playcloudpk</a>
+        <a href="https://instagram.com/playcloudpk" target="_blank" rel="noopener" style="color: var(--muted);">Instagram: @playcloudpk</a> -
+        <a href="javascript:void(0)" onclick="openFeedbackModal()" style="color: #FF6B7A;">Feedback</a>
       </div>
     </div>
   </footer>
@@ -3449,6 +3564,58 @@
       </div>
       <div id="roomVerifyBody"></div>
     </div>
+  </div>
+
+  <!-- FEEDBACK MODAL -->
+  <div class="modal-backdrop" id="feedbackModal">
+    <div class="glass-card modal-box" style="max-width:480px;">
+      <div class="modal-header">
+        <h3 style="margin:0;color:#FFE7EA;">💬 PLAYCLOUD PK FEEDBACK</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeFeedbackModal()">CLOSE</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="fbName">Naam</label>
+        <input type="text" id="fbName" class="input-field" placeholder="Apna Naam likho" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="fbContact">WhatsApp / Email (Optional)</label>
+        <input type="text" id="fbContact" class="input-field" placeholder="03001234567 ya email" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="fbRating">Rating</label>
+        <select id="fbRating" class="input-field">
+          <option value="5">⭐⭐⭐⭐⭐ 5 - Zabardast</option>
+          <option value="4">⭐⭐⭐⭐ 4 - Bohat Acha</option>
+          <option value="3">⭐⭐⭐ 3 - Theek Hai</option>
+          <option value="2">⭐⭐ 2 - Behtar Ho Sakta Hai</option>
+          <option value="1">⭐ 1 - Masla Aa Raha Hai</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="fbMessage">Feedback / Suggestion</label>
+        <textarea id="fbMessage" class="input-field" rows="3" placeholder="Apna feedback likho..."></textarea>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn" id="fbSubmitBtn" onclick="submitFeedbackForm()">SEND FEEDBACK</button>
+        <button type="button" class="btn btn-outline" onclick="closeFeedbackModal()">CANCEL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI CHAT "PCPK" FLOATING WIDGET -->
+  <button type="button" class="pcpk-chat-fab" id="pcpkChatToggleBtn" onclick="togglePcpkChat()">🤖 PCPK AI</button>
+  <div class="pcpk-chat-box" id="pcpkChatBox" aria-label="PCPK AI Chat">
+    <div class="pcpk-chat-head">
+      <span>🤖 PCPK AI ASSISTANT</span>
+      <button type="button" class="btn btn-outline btn-sm" onclick="togglePcpkChat()">✕</button>
+    </div>
+    <div class="pcpk-chat-msgs" id="pcpkChatMessages">
+      <div class="pcpk-msg ai">Assalam-o-Alaikum! Main PCPK hoon. PlayCloud PK games, prices, Meezan Bank payment ya Room Code ke baray me poochho!</div>
+    </div>
+    <form class="pcpk-chat-form" onsubmit="event.preventDefault(); sendPcpkChatMessage();">
+      <input type="text" id="pcpkChatInput" placeholder="PCPK se poochho..." autocomplete="off" />
+      <button type="submit" class="btn btn-sm">SEND</button>
+    </form>
   </div>
 
   <div class="toast" id="toastBox"></div>
@@ -4152,7 +4319,12 @@
         applyDailyStreak(newUser.id);
         fireFullConfetti();
         if (typeof window.launchFireworksShow === 'function') window.launchFireworksShow(4);
-        if (window.pcpkFirebase) window.pcpkFirebase.log('sign_up', { country: country });
+        if (window.pcpkFirebase) {
+          if (typeof window.pcpkFirebase.registerAuth === 'function') {
+            window.pcpkFirebase.registerAuth(email, pin, name, newUser.id);
+          }
+          window.pcpkFirebase.log('sign_up', { country: country });
+        }
         closeAuthModal();
         showToast(hasUsedFreeTrial(newUser) ? ('Account ban gaya! +' + startPts + ' Hard-Mode Points Starter!') : '🎁 Mubarak Ho! Tumhe 10 Min FREE Trail + ' + startPts + ' Pts Mila!');
         if (pendingGameToBook) {
@@ -4180,7 +4352,12 @@
           showToast('Welcome back, Gamer!');
         }
         fireFullConfetti();
-        if (window.pcpkFirebase) window.pcpkFirebase.log('login', { method: 'pin' });
+        if (window.pcpkFirebase) {
+          if (typeof window.pcpkFirebase.loginAuth === 'function') {
+            window.pcpkFirebase.loginAuth(found.email || '', pin, found.name);
+          }
+          window.pcpkFirebase.log('login', { method: 'pin' });
+        }
         closeAuthModal();
         if (pendingGameToBook) {
           const gName = pendingGameToBook;
@@ -4193,6 +4370,9 @@
     }
 
     function logoutUser() {
+      if (window.pcpkFirebase && typeof window.pcpkFirebase.logoutAuth === 'function') {
+        window.pcpkFirebase.logoutAuth();
+      }
       writeStore(STORAGE_KEYS.CURRENT_USER, null);
       syncSignedInDockState();
       showToast('Logout ho gaya');
@@ -5162,6 +5342,33 @@
           points: points
         };
       });
+
+      const remoteList = Array.isArray(window._firestoreLeaderboard) ? window._firestoreLeaderboard : [];
+      if (remoteList.length) {
+        const mergedMap = new Map();
+        remoteList.forEach(item => {
+          if (item && item.id) {
+            mergedMap.set(item.id, {
+              id: item.id,
+              name: item.name || 'Player',
+              vipGold: Boolean(item.vipGold),
+              bookingsCount: Number(item.bookingsCount || 0),
+              spent: Number(item.spent || 0),
+              hours: Number(item.hours || 0),
+              points: Number(item.points || 0)
+            });
+          }
+        });
+        list.forEach(localItem => {
+          const existing = mergedMap.get(localItem.id);
+          if (!existing || localItem.points >= existing.points) {
+            mergedMap.set(localItem.id, localItem);
+          }
+        });
+        const merged = Array.from(mergedMap.values());
+        merged.sort((a, b) => b.points - a.points || b.spent - a.spent);
+        return merged;
+      }
 
       list.sort((a, b) => b.points - a.points || b.spent - a.spent);
       return list;
@@ -7600,6 +7807,140 @@
         .replace(/"/g, '\\"');
     }
 
+    /* FEEDBACK FORM & AI CHAT "PCPK" (FIRESTORE) */
+    function openFeedbackModal() {
+      const user = getCurrentUser();
+      const nameEl = document.getElementById('fbName');
+      const contactEl = document.getElementById('fbContact');
+      if (nameEl && user && !nameEl.value) nameEl.value = user.name || '';
+      if (contactEl && user && !contactEl.value) contactEl.value = user.email || user.phone || '';
+      const modal = document.getElementById('feedbackModal');
+      if (modal) modal.classList.add('open');
+    }
+
+    function closeFeedbackModal() {
+      const modal = document.getElementById('feedbackModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    async function submitFeedbackForm() {
+      const name = (document.getElementById('fbName')?.value || '').trim();
+      const contact = (document.getElementById('fbContact')?.value || '').trim();
+      const rating = Number(document.getElementById('fbRating')?.value || 5);
+      const message = (document.getElementById('fbMessage')?.value || '').trim();
+      if (!name || !message) {
+        showToast('Naam aur Feedback message likho!');
+        return;
+      }
+      const btn = document.getElementById('fbSubmitBtn');
+      if (btn) btn.disabled = true;
+      const user = getCurrentUser();
+      try {
+        if (window.pcpkFirebase && typeof window.pcpkFirebase.submitFeedback === 'function') {
+          await window.pcpkFirebase.submitFeedback({
+            name,
+            contact,
+            rating,
+            message,
+            userId: user ? user.id : 'guest'
+          });
+        }
+        if (document.getElementById('fbMessage')) document.getElementById('fbMessage').value = '';
+        closeFeedbackModal();
+        showToast('Shukriya! Tumhara Feedback save ho gaya.');
+      } catch (e) {
+        showToast('Feedback save karne me masla aya, dobara try karo.');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function getPcpkChatSessionId() {
+      let sid = sessionStorage.getItem('pcpk_chat_sid');
+      if (!sid) {
+        sid = 'chat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+        sessionStorage.setItem('pcpk_chat_sid', sid);
+      }
+      return sid;
+    }
+
+    function togglePcpkChat() {
+      const box = document.getElementById('pcpkChatBox');
+      if (!box) return;
+      const willOpen = !box.classList.contains('open');
+      box.classList.toggle('open', willOpen);
+      if (willOpen && window.pcpkFirebase && typeof window.pcpkFirebase.subscribeChats === 'function') {
+        window.pcpkFirebase.subscribeChats(getPcpkChatSessionId(), renderPcpkChatMessages);
+      }
+    }
+
+    function renderPcpkChatMessages(msgs) {
+      const wrap = document.getElementById('pcpkChatMessages');
+      if (!wrap || !Array.isArray(msgs) || !msgs.length) return;
+      wrap.innerHTML =
+        '<div class="pcpk-msg ai">Assalam-o-Alaikum! Main PCPK hoon. PlayCloud PK games, prices, Meezan Bank payment ya Room Code ke baray me poochho!</div>' +
+        msgs.map(m =>
+          '<div class="pcpk-msg ' + (m.sender === 'user' ? 'user' : 'ai') + '">' + escapeHtml(m.text || '') + '</div>'
+        ).join('');
+      wrap.scrollTop = wrap.scrollHeight;
+    }
+
+    function generatePcpkReply(text) {
+      const q = String(text || '').toLowerCase();
+      if (q.includes('price') || q.includes('rate') || q.includes('kitne') || q.includes('rs')) {
+        return 'Rates: 30 Min = Rs 100 | 1 Hour = Rs 250 | 2 Hours = Rs 500 | 3 Hours = Rs 750. Split Screen par 2X rate hota hai.';
+      }
+      if (q.includes('bank') || q.includes('pay') || q.includes('meezan') || q.includes('iban')) {
+        return 'Payment Meezan Bank (ALI AAYAN) IBAN PK97 MEZN 0099 6701 1301 0180 par bhej kar Screenshot upload karo.';
+      }
+      if (q.includes('free') || q.includes('trial') || q.includes('trail')) {
+        return 'Naye Account par 10 Min FREE Trail milta hai! Games tab me kisi bhi game par "FREE 10 Min Khelo" dabao.';
+      }
+      if (q.includes('room') || q.includes('split') || q.includes('friend') || q.includes('dost')) {
+        return 'Split Screen book karke apna Room Code dost ko bhejo, woh Home page ke ROOM CODE box me paste karke join karega!';
+      }
+      if (q.includes('whatsapp') || q.includes('admin') || q.includes('contact')) {
+        return 'Admin WhatsApp: 03103046660 aur Instagram: @shadow.ayz / @playcloudpk.';
+      }
+      return 'PlayCloud PK par 150+ games direct browser me 60 FPS par chalti hain! Koi game book karne ke liye GAMES tab kholo.';
+    }
+
+    async function sendPcpkChatMessage() {
+      const inp = document.getElementById('pcpkChatInput');
+      if (!inp) return;
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      const wrap = document.getElementById('pcpkChatMessages');
+      if (wrap) {
+        wrap.innerHTML += '<div class="pcpk-msg user">' + escapeHtml(text) + '</div>';
+        wrap.scrollTop = wrap.scrollHeight;
+      }
+      const user = getCurrentUser();
+      const sid = getPcpkChatSessionId();
+      const reply = generatePcpkReply(text);
+      if (wrap) {
+        wrap.innerHTML += '<div class="pcpk-msg ai">' + escapeHtml(reply) + '</div>';
+        wrap.scrollTop = wrap.scrollHeight;
+      }
+      if (window.pcpkFirebase && typeof window.pcpkFirebase.saveChatMessage === 'function') {
+        await window.pcpkFirebase.saveChatMessage({
+          sessionId: sid,
+          userId: user ? user.id : 'guest',
+          userName: user ? user.name : 'Guest',
+          sender: 'user',
+          text: text
+        });
+        await window.pcpkFirebase.saveChatMessage({
+          sessionId: sid,
+          userId: user ? user.id : 'guest',
+          userName: 'PCPK AI',
+          sender: 'ai',
+          text: reply
+        });
+      }
+    }
+
     function renderAll() {
       applyEventThemeAndFx();
       renderHeader();
@@ -7635,27 +7976,49 @@
     });
   </script>
 
-  <!-- Firebase Realtime Sync & Analytics -->
+  <!-- Firebase Realtime Sync, Firestore, Auth & Analytics (playcloudpkfinal) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
-    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      addDoc,
+      onSnapshot,
+      query,
+      where,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signInAnonymously,
+      updateProfile,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyA53762536932215636895331591632502",
-      authDomain: "playcloud-pk.firebaseapp.com",
-      databaseURL: "https://playcloud-pk-default-rtdb.firebaseio.com",
-      projectId: "playcloud-pk",
-      storageBucket: "playcloud-pk.firebasestorage.app",
-      messagingSenderId: "537625369322",
-      appId: "1:537625369322:web:81f3915a79333e79b28091",
-      measurementId: "G-9051212101"
+      apiKey: "AIzaSyCZuRkiK6PLM-kIZNRi_uARH2Gon1TvI78",
+      authDomain: "playcloudpkfinal.firebaseapp.com",
+      projectId: "playcloudpkfinal",
+      storageBucket: "playcloudpkfinal.firebasestorage.app",
+      messagingSenderId: "194022238342",
+      appId: "1:194022238342:web:7045b3923624d3c165c907",
+      measurementId: "G-H1P97PBWHL"
     };
 
     try {
       const app = initializeApp(firebaseConfig);
       const analytics = getAnalytics(app);
-      const db = getDatabase(app);
+      const db = getFirestore(app);
+      const auth = getAuth(app);
+
+      console.log("Firebase Connected - playcloudpkfinal");
 
       const SHARED_CLOUD_KEYS = [
         'pcpk_users_v3',
@@ -7672,8 +8035,10 @@
       ];
 
       SHARED_CLOUD_KEYS.forEach((storeKey) => {
-        onValue(ref(db, 'playcloud_state/' + storeKey), (snap) => {
-          const val = snap.val();
+        onSnapshot(doc(db, 'playcloud_state', storeKey), (snap) => {
+          if (!snap.exists()) return;
+          const data = snap.data();
+          const val = data ? data.value : undefined;
           if (val !== null && val !== undefined) {
             if (storeKey === 'pcpk_cloud_url_shared_v1' && typeof val === 'string') {
               CLOUD_SERVER_ORIGIN = val;
@@ -7686,16 +8051,124 @@
               renderAll();
             }
           }
-        });
+        }, () => {});
       });
 
+      // Read Leaderboard from Firestore collection "leaderboard"
+      onSnapshot(query(collection(db, 'leaderboard'), orderBy('points', 'desc')), (snap) => {
+        const rows = [];
+        snap.forEach((d) => rows.push(Object.assign({ id: d.id }, d.data())));
+        window._firestoreLeaderboard = rows;
+        if (typeof renderLeaderboard === 'function') renderLeaderboard();
+      }, () => {});
+
+      onAuthStateChanged(auth, (fbUser) => {
+        window._firebaseAuthUser = fbUser || null;
+      });
+
+      let activeChatUnsub = null;
+
       window.pcpkFirebase = {
+        app,
+        analytics,
+        db,
+        auth,
         log: (name, params) => {
           try { logEvent(analytics, name, params || {}); } catch (e) {}
         },
         syncKeyToCloud: (key, value) => {
           if (!SHARED_CLOUD_KEYS.includes(key)) return;
-          set(ref(db, 'playcloud_state/' + key), value).catch(() => {});
+          setDoc(doc(db, 'playcloud_state', key), { value, updatedAt: Date.now() }).catch(() => {});
+          if (key === 'pcpk_bookings_v3' || key === 'pcpk_spin_pts_v1' || key === 'pcpk_users_v3') {
+            const curUser = typeof getCurrentUser === 'function' ? getCurrentUser() : null;
+            if (curUser && !curUser.isGuest && typeof getUserStats === 'function') {
+              const st = getUserStats(curUser);
+              setDoc(doc(db, 'leaderboard', curUser.id), {
+                id: curUser.id,
+                name: curUser.name,
+                vipGold: Boolean(curUser.vipGold),
+                bookingsCount: st.totalBookings,
+                spent: st.totalSpent,
+                hours: st.totalHours,
+                points: st.points,
+                updatedAt: serverTimestamp()
+              }, { merge: true }).catch(() => {});
+            }
+          }
+        },
+        submitFeedback: async ({ name, contact, rating, message, userId }) => {
+          return addDoc(collection(db, 'feedback'), {
+            name,
+            contact: contact || '',
+            rating: Number(rating || 5),
+            message,
+            userId: userId || 'guest',
+            createdAt: serverTimestamp()
+          });
+        },
+        saveChatMessage: async ({ sessionId, userId, userName, sender, text }) => {
+          try {
+            await addDoc(collection(db, 'chats'), {
+              sessionId,
+              userId: userId || 'guest',
+              userName: userName || 'Guest',
+              sender,
+              text,
+              createdAt: serverTimestamp(),
+              clientTs: Date.now()
+            });
+          } catch (e) {}
+        },
+        subscribeChats: (sessionId, callback) => {
+          if (activeChatUnsub) {
+            try { activeChatUnsub(); } catch (e) {}
+          }
+          const q = query(collection(db, 'chats'), where('sessionId', '==', sessionId));
+          activeChatUnsub = onSnapshot(q, (snap) => {
+            const msgs = [];
+            snap.forEach((d) => msgs.push(d.data()));
+            msgs.sort((a, b) => (a.clientTs || 0) - (b.clientTs || 0));
+            if (typeof callback === 'function') callback(msgs);
+          }, () => {});
+        },
+        registerAuth: async (email, pin, displayName, localId) => {
+          const pass = 'PCPK_' + String(pin || '0000');
+          try {
+            const cred = await createUserWithEmailAndPassword(auth, email, pass);
+            if (cred.user && displayName) {
+              await updateProfile(cred.user, { displayName }).catch(() => {});
+            }
+            if (localId) {
+              setDoc(doc(db, 'leaderboard', localId), {
+                id: localId,
+                name: displayName,
+                vipGold: false,
+                bookingsCount: 0,
+                spent: 0,
+                hours: 0,
+                points: 15,
+                uid: cred.user.uid,
+                updatedAt: serverTimestamp()
+              }, { merge: true }).catch(() => {});
+            }
+          } catch (err) {
+            try { await signInAnonymously(auth); } catch (e) {}
+          }
+        },
+        loginAuth: async (email, pin) => {
+          const pass = 'PCPK_' + String(pin || '0000');
+          try {
+            if (email) {
+              await signInWithEmailAndPassword(auth, email, pass);
+            } else {
+              await signInAnonymously(auth);
+            }
+          } catch (err) {
+            try { await signInAnonymously(auth); } catch (e) {}
+          }
+        },
+        logoutAuth: async () => {
+          try { await signOut(auth); } catch (e) {}
         }
       };
 
